@@ -2,7 +2,6 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/tabs",
-	"version": "1.0.0",
 	"title": "Tabs",
 	"category": "codexa-blocks",
 	"description": "Content in tabs: visitors click a tab to show its content. Tabs run across the top or down the side; on a narrow screen they wrap onto more lines.",

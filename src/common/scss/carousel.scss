@@ -52,8 +52,7 @@ $carousel: ".codexa-carousel";
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--codexa-focus);
-		outline-offset: 2px;
+		@include focus-ring;
 	}
 }
 
@@ -90,8 +89,7 @@ $carousel: ".codexa-carousel";
 	place-items: center;
 
 	&:focus-visible {
-		outline: 2px solid var(--codexa-focus);
-		outline-offset: 2px;
+		@include focus-ring;
 	}
 
 	&[hidden] {

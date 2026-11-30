@@ -3,6 +3,8 @@
  * column outlines while editing. Loaded through block.json "editorStyle".
  */
 
+@use "../../common/scss/mixins" as *;
+
 .wp-block-codexa-blocks-row__layouts {
 	display: grid;
 	gap: 12px;
@@ -15,7 +17,7 @@
 
 .wp-block-codexa-blocks-row__layout.components-button {
 	align-items: center;
-	color: #1e1e1e; // WordPress admin's text color
+	color: $gray-900;
 	flex-direction: column;
 	gap: 6px;
 	height: auto;
@@ -165,7 +167,7 @@
 
 // The two widths, shown while hovering, focusing or dragging the handle.
 .wp-block-codexa-blocks-row__handle-label {
-	background: #1e1e1e;
+	background: $gray-900;
 	border-radius: 2px;
 	color: #fff;
 	font-family:

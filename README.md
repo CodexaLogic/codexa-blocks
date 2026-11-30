@@ -32,8 +32,8 @@ Every block is included in the free plugin.
 | **Icon List**      | Feature lists, service highlights and benefits with an icon for each item, in columns or side by side, with dividers.                                                                                              |
 | **Advanced Text**  | Paragraphs and headings with an icon on the left or right, their own typography, colors, background and border, spacing and alignment for each device, and an optional link.                                       |
 | **Count Up**       | Animated statistics and milestones, with a prefix, suffix and your choice of separators.                                                                                                                           |
-| **Gallery**        | Grid or masonry galleries for portfolios and projects, with captions, links and a lightbox.                                                                                                                        |
-| **Posts**          | Recent posts or pages as cards, filtered by category or tag.                                                                                                                                                       |
+| **Gallery**        | Grid, masonry or carousel galleries for portfolios and projects, with captions, links and a lightbox.                                                                                                              |
+| **Posts**          | Recent posts or pages as cards in a grid or carousel, filtered by category or tag.                                                                                                                                 |
 
 ## Designed to belong on your site
 

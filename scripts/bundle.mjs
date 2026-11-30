@@ -2,9 +2,9 @@
  * Builds the plugin and packs it into the zip that goes to WordPress.org.
  *
  * 1. Checks that every version number matches (the plugin header, the
- *    CODEXA_BLOCKS_VERSION constant, readme.txt's Stable tag,
- *    package.json and every block.json) and that readme.txt and LICENSE
- *    exist. Anything wrong stops it before the build.
+ *    CODEXA_BLOCKS_VERSION constant, readme.txt's Stable tag and
+ *    package.json) and that readme.txt and LICENSE exist. Anything
+ *    wrong stops it before the build.
  * 2. Runs npm run build, then npm run pot to write the translation
  *    template from the build, then checks the build's main files and the
  *    template exist.
@@ -110,7 +110,7 @@ function find(text, pattern, label) {
  */
 function readVersions() {
 	const plugin = read(`${SLUG}.php`);
-	const versions = {
+	return {
 		"codexa-blocks.php header": find(
 			plugin,
 			/^\s*\*\s*Version:\s*(.+)$/m,
@@ -128,16 +128,6 @@ function readVersions() {
 		),
 		"package.json": JSON.parse(read("package.json")).version,
 	};
-
-	for (const block of readdirSync("src/blocks")) {
-		const file = `src/blocks/${block}/block.json`;
-
-		if (existsSync(file)) {
-			versions[file] = JSON.parse(read(file)).version;
-		}
-	}
-
-	return versions;
 }
 
 /**

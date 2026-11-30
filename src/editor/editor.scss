@@ -4,6 +4,14 @@
  * canvas, where these controls live.
  */
 
+@use "../common/scss/mixins" as *;
+
+// Help text under a control, as WordPress sizes and colors its own.
+@mixin help-text {
+	color: $gray-700;
+	font-size: 12px;
+}
+
 .codexa-device-switcher {
 	display: inline-flex;
 	gap: 2px;
@@ -35,12 +43,15 @@
 	display: contents;
 }
 
-.codexa-color-control {
+.codexa-color-control,
+.codexa-shadow-control {
 	border: 0;
 	margin: 0 0 16px;
 	min-width: 0;
 	padding: 0;
+}
 
+.codexa-color-control {
 	legend {
 		margin-bottom: 8px;
 		padding: 0;
@@ -80,9 +91,9 @@
 .codexa-size-field__toggle {
 	align-items: center;
 	background: #fff;
-	border: 1px solid #949494;
+	border: 1px solid $gray-600;
 	border-radius: 2px;
-	color: #1e1e1e;
+	color: $gray-900;
 	cursor: pointer;
 	display: flex;
 	font: inherit;
@@ -95,7 +106,7 @@
 	width: 100%;
 
 	&:hover {
-		border-color: #1e1e1e;
+		border-color: $gray-900;
 	}
 
 	&:focus-visible,
@@ -106,7 +117,7 @@
 	}
 
 	&.is-inherited .codexa-size-field__value {
-		color: #757575;
+		color: $gray-700;
 		font-weight: 400;
 	}
 }
@@ -129,8 +140,7 @@
 }
 
 .codexa-size-field__size {
-	color: #757575;
-	font-size: 12px;
+	@include help-text;
 }
 
 // The custom size below the presets.
@@ -173,7 +183,7 @@
 }
 
 .codexa-box-fields__icon {
-	color: #1e1e1e;
+	color: $gray-900;
 	flex: none;
 }
 
@@ -201,7 +211,7 @@
 
 .codexa-box-fields__caption {
 	align-items: center;
-	color: #757575;
+	color: $gray-700;
 	display: flex;
 	font-size: 10px;
 	gap: 2px;
@@ -249,9 +259,9 @@
 }
 
 .codexa-border-control__style.components-button {
-	border: 1px solid #949494;
+	border: 1px solid $gray-600;
 	border-radius: 2px;
-	color: #1e1e1e;
+	color: $gray-900;
 	height: 40px;
 	justify-content: center;
 	min-width: 0;
@@ -284,13 +294,13 @@
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.codexa-layout-choices__choice.components-button {
-	border: 1px solid #949494;
+// Layout and type choices, filled with the admin color when chosen.
+.codexa-layout-choices__choice.components-button,
+.codexa-type-picker__choice.components-button {
+	border: 1px solid $gray-600;
 	border-radius: 2px;
-	color: #949494;
 	height: auto;
 	justify-content: center;
-	padding: 8px;
 
 	&:hover:not(.is-pressed) {
 		border-color: var(--wp-admin-theme-color);
@@ -303,6 +313,11 @@
 		border-color: var(--wp-admin-theme-color);
 		color: #fff;
 	}
+}
+
+.codexa-layout-choices__choice.components-button {
+	color: $gray-600;
+	padding: 8px;
 
 	svg {
 		display: block;
@@ -361,8 +376,7 @@
 
 // A short note beside an add-on's link.
 .codexa-icon-picker__actions-note {
-	color: #757575;
-	font-size: 12px;
+	@include help-text;
 }
 
 .codexa-icon-picker__filters {
@@ -398,8 +412,7 @@
 }
 
 .codexa-icon-picker__count {
-	color: #757575;
-	font-size: 12px;
+	@include help-text;
 	margin: 0 0 8px;
 }
 
@@ -452,8 +465,7 @@
 // A sentence at the top of a panel saying what its settings do, styled
 // like a control's help text.
 .codexa-panel-description {
-	color: #757575;
-	font-size: 12px;
+	@include help-text;
 	margin: 0 0 16px;
 }
 
@@ -477,26 +489,10 @@
 }
 
 .codexa-type-picker__choice.components-button {
-	border: 1px solid #949494;
-	border-radius: 2px;
-	color: #1e1e1e;
+	color: $gray-900;
 	flex-direction: column;
 	gap: 6px;
-	height: auto;
-	justify-content: center;
 	padding: 10px 8px 8px;
-
-	&:hover:not(.is-pressed) {
-		border-color: var(--wp-admin-theme-color);
-		color: var(--wp-admin-theme-color);
-	}
-
-	&.is-pressed,
-	&.is-pressed:hover {
-		background: var(--wp-admin-theme-color);
-		border-color: var(--wp-admin-theme-color);
-		color: #fff;
-	}
 }
 
 .codexa-type-picker__picture svg {
@@ -558,8 +554,7 @@
 }
 
 .codexa-gallery-images__note {
-	color: #757575;
-	font-size: 12px;
+	@include help-text;
 	margin: 4px 0 0;
 }
 
@@ -599,8 +594,7 @@
 	flex: none;
 
 	&.is-empty {
-		color: #757575;
-		font-size: 12px;
+		@include help-text;
 	}
 }
 
@@ -663,7 +657,7 @@
 // The state names (Normal, Hover…) above the circles, one per column.
 // Wider gaps leave room for a name longer than its circle.
 .codexa-color-rows__states {
-	color: #757575;
+	color: $gray-700;
 	display: flex;
 	font-size: 11px;
 	gap: 12px;
@@ -709,7 +703,7 @@
 			linear-gradient(
 				-45deg,
 				transparent calc(50% - 1px),
-				#949494 calc(50% - 1px) calc(50% + 1px),
+				$gray-600 calc(50% - 1px) calc(50% + 1px),
 				transparent calc(50% + 1px)
 			),
 			#fff;
@@ -747,7 +741,7 @@
 // admin color, like WordPress's own lists.
 .codexa-link-search__results {
 	background: #fff;
-	border: 1px solid #949494;
+	border: 1px solid $gray-600;
 	border-radius: 2px;
 	list-style: none;
 	margin: 4px 0 0;
@@ -777,9 +771,9 @@
 }
 
 .codexa-link-search__type {
-	color: #757575;
+	@include help-text;
+
 	flex-shrink: 0;
-	font-size: 12px;
 
 	[aria-selected="true"] > & {
 		color: inherit;
@@ -897,7 +891,7 @@
 // The number and unit as one field, like core's unit fields, with one
 // border, the unit on the right and focus on the whole field.
 .codexa-length-input__number {
-	border: 1px solid #949494;
+	border: 1px solid $gray-600;
 	border-radius: 2px;
 	display: flex;
 	flex: 0 0 112px;
@@ -969,28 +963,20 @@
 // The only unit, as a label where a dropdown would be (border widths).
 .codexa-length-input__unit {
 	align-items: center;
-	color: #1e1e1e;
+	color: $gray-900;
 	display: flex;
 	font-size: 13px;
 	padding: 0 12px 0 4px;
 }
 
 .codexa-length-input__note {
-	color: #757575;
-	font-size: 12px;
+	@include help-text;
 	margin: 8px 0 0;
 }
 
 // Shadow presets as a row of buttons, each a small tile wearing its
 // shadow (ShadowControl.jsx). The chosen one is filled with the admin
 // color around its tile.
-.codexa-shadow-control {
-	border: 0;
-	margin: 0 0 16px;
-	min-width: 0;
-	padding: 0;
-}
-
 .codexa-shadow-control__choices {
 	display: grid;
 	gap: 6px;
@@ -1027,7 +1013,7 @@
 			#cc1818 calc(50% - 0.75px) calc(50% + 0.75px),
 			#fff calc(50% + 0.75px)
 		);
-		box-shadow: inset 0 0 0 1px #949494;
+		box-shadow: inset 0 0 0 1px $gray-600;
 	}
 }
 
@@ -1042,9 +1028,10 @@
 }
 
 .codexa-shadow-control__chosen,
-.codexa-shadow-control__help {
-	color: #757575;
-	font-size: 12px;
+.codexa-shadow-control__help,
+.codexa-divider-control__chosen {
+	@include help-text;
+
 	margin: 6px 0 0;
 }
 
@@ -1081,7 +1068,7 @@
 	&.is-pressed,
 	&.is-pressed:hover:not(:disabled) {
 		background: #f0f0f0;
-		color: #757575;
+		color: $gray-700;
 	}
 
 	border-radius: 2px;
@@ -1127,14 +1114,8 @@
 		#cc1818 calc(50% - 0.75px) calc(50% + 0.75px),
 		transparent calc(50% + 0.75px)
 	);
-	box-shadow: inset 0 0 0 1px #949494;
+	box-shadow: inset 0 0 0 1px $gray-600;
 	display: block;
 	height: 18px;
 	width: 18px;
-}
-
-.codexa-divider-control__chosen {
-	color: #757575;
-	font-size: 12px;
-	margin: 6px 0 0;
 }

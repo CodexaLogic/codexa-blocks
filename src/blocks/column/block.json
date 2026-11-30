@@ -2,7 +2,6 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/column",
-	"version": "1.0.0",
 	"title": "Column",
 	"category": "codexa-blocks",
 	"parent": ["codexa-blocks/row"],

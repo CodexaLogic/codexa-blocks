@@ -2,7 +2,6 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/row",
-	"version": "1.0.0",
 	"title": "Row",
 	"category": "codexa-blocks",
 	"description": "Columns side by side, up to six per line; more columns continue on the next line. Set how they are laid out, spaced and ordered on desktop, tablet and mobile.",

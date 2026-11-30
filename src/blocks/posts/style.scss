@@ -173,8 +173,7 @@ $sides: top, right, bottom, left;
 	display: block;
 
 	&:focus-visible {
-		outline: 2px solid var(--codexa-focus);
-		outline-offset: 2px;
+		@include focus-ring;
 	}
 }
 
@@ -280,8 +279,7 @@ $sides: top, right, bottom, left;
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--codexa-focus);
-		outline-offset: 2px;
+		@include focus-ring;
 	}
 }
 

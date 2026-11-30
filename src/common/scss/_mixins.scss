@@ -21,6 +21,11 @@
 $bp-tablet: 48rem;
 $bp-desktop: 62rem;
 
+// WordPress's admin grays, so editor controls match core's.
+$gray-900: #1e1e1e;
+$gray-700: #757575;
+$gray-600: #949494;
+
 // Tablet and wider
 @mixin bp-tablet {
 	@media (width >= #{$bp-tablet}) {
@@ -278,6 +283,18 @@ $image-shapes: (
 			object-fit: cover;
 		}
 	}
+}
+
+// The keyboard focus ring. A negative $offset draws it inside the edge,
+// where clipping can't cut it off. $halo adds a light ring inside it, so it
+// shows on dark backgrounds too.
+@mixin focus-ring($offset: 2px, $halo: false) {
+	@if $halo {
+		box-shadow: inset 0 0 0 4px var(--codexa-focus-halo);
+	}
+
+	outline: 2px solid var(--codexa-focus);
+	outline-offset: $offset;
 }
 
 // Hidden on screen but read by screen readers, e.g. "opens in a new tab".

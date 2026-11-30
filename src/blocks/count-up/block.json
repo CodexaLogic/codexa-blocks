@@ -2,7 +2,6 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/count-up",
-	"version": "1.0.0",
 	"title": "Count Up",
 	"category": "codexa-blocks",
 	"description": "An animated number that counts up when it scrolls into view, with an optional title. For stats, milestones and results.",

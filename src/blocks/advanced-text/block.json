@@ -2,7 +2,6 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/advanced-text",
-	"version": "1.0.0",
 	"title": "Advanced Text",
 	"category": "codexa-blocks",
 	"description": "Text as a paragraph, heading or other element, with an optional icon before or after it, its own typography, colors, spacing per device and a link.",

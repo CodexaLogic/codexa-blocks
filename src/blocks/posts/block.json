@@ -2,7 +2,6 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/posts",
-	"version": "1.0.0",
 	"title": "Posts",
 	"category": "codexa-blocks",
 	"description": "The latest posts or pages in a grid or carousel, each with its image, title, date and excerpt, filtered by category or tag.",

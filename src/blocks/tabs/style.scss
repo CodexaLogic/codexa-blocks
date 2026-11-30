@@ -213,8 +213,7 @@ $vertical-below: 30rem;
 	text-align: start;
 
 	&:focus-visible {
-		outline: 2px solid var(--codexa-focus);
-		outline-offset: 2px;
+		@include focus-ring;
 	}
 }
 
@@ -284,8 +283,7 @@ $vertical-below: 30rem;
 
 	// Focusable from the tab bar (Tab key), so it shows where focus is.
 	&:focus-visible {
-		outline: 2px solid var(--codexa-focus);
-		outline-offset: 2px;
+		@include focus-ring;
 	}
 
 	// A closed panel. hidden="until-found" hides only the content (so

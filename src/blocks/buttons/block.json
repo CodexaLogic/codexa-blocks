@@ -2,7 +2,6 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/buttons",
-	"version": "1.0.0",
 	"title": "Buttons",
 	"category": "codexa-blocks",
 	"description": "One or more buttons side by side, wrapping onto the next line when they don't fit, or one per line, per device.",
