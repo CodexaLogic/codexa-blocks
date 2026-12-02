@@ -30,9 +30,11 @@
 /vite.config.js
 /webpack.config.js
 
-# GitHub's readme. WordPress reads readme.txt instead.
+# GitHub's readme and its screenshots. WordPress reads readme.txt and
+# the plugin's assets instead.
 
 /README.md
+/.github
 
 # Patches and notes
 

@@ -6,6 +6,14 @@ Codexa Blocks gives you customizable Gutenberg blocks for building polished, res
 
 Start with your theme's design, then make it your own. Adjust layouts and styles for desktop, tablet and mobile, with controls for the details that make a page feel complete. Build a business homepage, a campaign landing page, a portfolio or a content-rich resource page with blocks designed to work together.
 
+![Resizing columns by dragging in the block editor](.github/screenshots/screenshot-1.jpg)
+
+|                                                                                                |                                                                                                 |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| ![Theme color presets styling a two-column introduction](.github/screenshots/screenshot-2.jpg) | ![Services in three columns with images, text and links](.github/screenshots/screenshot-3.jpg)  |
+| ![Recent posts as cards in a three-column grid](.github/screenshots/screenshot-4.jpg)          | ![A design process organized into styled tabs](.github/screenshots/screenshot-5.jpg)            |
+| ![An FAQ accordion with one question open](.github/screenshots/screenshot-6.jpg)               | ![Count Up statistics with a replay button in the editor](.github/screenshots/screenshot-7.jpg) |
+
 **[Install Codexa Blocks](https://wordpress.org/plugins/codexa-blocks/) · [Read the documentation](https://codexalogic.com/documentation/) · [Get support](https://wordpress.org/support/plugin/codexa-blocks/)**
 
 This repository holds the readable source. To use the plugin on your site, install it from WordPress.org.
