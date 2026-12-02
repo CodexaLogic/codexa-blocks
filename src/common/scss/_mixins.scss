@@ -26,6 +26,9 @@ $gray-900: #1e1e1e;
 $gray-700: #757575;
 $gray-600: #949494;
 
+// Lighter than WordPress's hover gray, so a hover still shows on it.
+$gray-50: #f9f9f9;
+
 // Tablet and wider
 @mixin bp-tablet {
 	@media (width >= #{$bp-tablet}) {

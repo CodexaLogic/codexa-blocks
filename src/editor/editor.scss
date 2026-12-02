@@ -629,6 +629,18 @@
 	padding-inline: 4px;
 }
 
+// Section titles on a light tint, so each section is easy to spot.
+// WordPress's Advanced section gets it too while a Codexa block is
+// selected. On hover, WordPress's own gray takes over.
+.codexa-inspector-tabs .components-panel__body > .components-panel__body-title,
+.block-editor-block-inspector:has(.codexa-inspector-tabs)
+	.block-editor-block-inspector__advanced
+	.components-panel__body-title {
+	&:not(:hover) {
+		background: $gray-50;
+	}
+}
+
 // Color settings as rows of circles (ColorRows.jsx).
 .codexa-color-rows {
 	border: 1px solid #e0e0e0;
