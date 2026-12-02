@@ -101,7 +101,7 @@ export function Edit({ attributes, setAttributes, isSelected }) {
 		ref: setElement,
 	});
 	const unpublishedNotice = __(
-		"The linked post isn't published, so the button isn't shown on the page.",
+		"The linked post isn't published, so the button shows without its link on the page.",
 		"codexa-blocks"
 	);
 	const iconElement = (

@@ -4,7 +4,7 @@ Tags: gutenberg blocks, page builder, accordion, tabs, layout
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,9 @@ Yes. Every label can be translated at translate.wordpress.org.
 Ask in the [support forum](https://wordpress.org/support/plugin/codexa-blocks/). Include the system check from **Codexa Blocks > Overview**, the steps that cause the problem, and your theme. Guides for each block are in the [documentation](https://codexalogic.com/documentation/).
 
 == Changelog ==
+
+= 1.0.2 =
+* Fixed: A button whose link can't be used, such as a link to an unpublished page, now shows without its link instead of disappearing.
 
 = 1.0.1 =
 * Fixed: The cards on the Codexa Blocks > Colors page no longer touch.

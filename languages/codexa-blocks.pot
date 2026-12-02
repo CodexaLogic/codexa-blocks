@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Codexa Blocks 1.0.1\n"
+"Project-Id-Version: Codexa Blocks 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/codexa-blocks\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,7 +95,7 @@ msgstr ""
 
 #: includes/Admin/AdminPage.php:306
 #: includes/Blocks/Render/AdvancedText.php:94
-#: includes/Blocks/Render/Button.php:108
+#: includes/Blocks/Render/Button.php:104
 #: includes/Blocks/Render/IconListItem.php:85
 #: build/editor/index.js:15
 msgid "(opens in a new tab)"
@@ -1021,7 +1021,7 @@ msgid "Large"
 msgstr ""
 
 #: build/blocks/button/index.js:1
-msgid "The linked post isn't published, so the button isn't shown on the page."
+msgid "The linked post isn't published, so the button shows without its link on the page."
 msgstr ""
 
 #: build/blocks/button/index.js:1

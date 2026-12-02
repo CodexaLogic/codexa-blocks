@@ -28,7 +28,8 @@ if (!defined('ABSPATH')) {
  *
  * Without a link the button is a <button type="button"> for a script to
  * use, found by its HTML anchor. A button whose link can't be used (a
- * post no longer public, a scheme that isn't allowed) or that has no text
+ * post no longer public, a scheme that isn't allowed) shows the same way,
+ * without its link, like the other linked blocks. A button with no text
  * prints nothing.
  */
 final class Button {
@@ -54,7 +55,7 @@ final class Button {
 	 * Renders the block.
 	 *
 	 * @param  array  $attributes Block attributes.
-	 * @return string Block HTML, or '' when the button has no text or its link can't be used.
+	 * @return string Block HTML, or '' when the button has no text.
 	 */
 	public function render(array $attributes): string {
 		$text = trim(wp_kses((string) ($attributes['text'] ?? ''), self::TEXT_INLINE_TAGS));
@@ -63,14 +64,9 @@ final class Button {
 			return '';
 		}
 
-		$hasLink = Link::has($attributes);
-		$href    = $hasLink ? Link::href($attributes) : '';
-
-		if ($hasLink && $href === '') {
-			return '';
-		}
-
-		$newTab = $hasLink && ($attributes['linkOpensInNewTab'] ?? false) === true;
+		$href    = Link::has($attributes) ? Link::href($attributes) : '';
+		$hasLink = $href !== '';
+		$newTab  = $hasLink && ($attributes['linkOpensInNewTab'] ?? false) === true;
 
 		$styles   = $this->buttonStyles($attributes);
 		$iconHtml = Icons::svg($attributes['icon'] ?? '', 'wp-block-codexa-blocks-button__icon');

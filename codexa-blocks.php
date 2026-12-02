@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Codexa Blocks
  * Description:       Create beautiful, cohesive pages with accessible blocks, flexible layouts, engaging content and effortless styling for desktop, tablet and mobile.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.7
  * Requires PHP:      8.0
  * Author:            Codexa
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 
 // Define plugin constants before registering the autoloader.
 if (!defined('CODEXA_BLOCKS_VERSION')) {
-	define('CODEXA_BLOCKS_VERSION', '1.0.1');
+	define('CODEXA_BLOCKS_VERSION', '1.0.2');
 }
 if (!defined('CODEXA_BLOCKS_FILE')) {
 	define('CODEXA_BLOCKS_FILE', __FILE__);
