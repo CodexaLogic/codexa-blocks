@@ -28,14 +28,15 @@ final class CountUp {
 
 	/**
 	 * Longest animation in seconds. WCAG 2.2.2 says motion that starts by
-	 * itself must stop within five seconds. Must match MAX_DURATION in counter.js.
+	 * itself must stop within five seconds. Must match MAX_DURATION in
+	 * src/common/js/counter.js.
 	 *
 	 * @var float
 	 */
 	private const MAX_DURATION = 5.0;
 
 	/**
-	 * Most decimal places. Must match MAX_DECIMALS in counter.js.
+	 * Most decimal places. Must match MAX_DECIMALS in src/common/js/counter.js.
 	 *
 	 * @var int
 	 */
@@ -165,7 +166,7 @@ final class CountUp {
 	}
 
 	/**
-	 * Formats a value the same way as formatNumber() in counter.js.
+	 * Formats a value the same way as formatNumber() in src/common/js/counter.js.
 	 *
 	 * @param  float  $value    The number.
 	 * @param  array  $settings Validated settings.

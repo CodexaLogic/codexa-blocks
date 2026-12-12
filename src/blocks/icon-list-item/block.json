@@ -2,13 +2,16 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/icon-list-item",
-	"title": "Icon List Item",
+	"title": "List Item",
 	"category": "codexa-blocks",
 	"parent": ["codexa-blocks/icon-list"],
-	"description": "One item of an Icon List: its text, and its own icon or link when it needs one.",
+	"description": "One item of a List with Icons: its text, and its own icon or link when it needs one.",
 	"keywords": ["list item", "icon"],
 	"textdomain": "codexa-blocks",
-	"usesContext": ["codexa-blocks/iconListIcon"],
+	"usesContext": [
+		"codexa-blocks/iconListIcon",
+		"codexa-blocks/iconListIconBackground"
+	],
 	"attributes": {
 		"anchor": {
 			"type": "string"
@@ -23,6 +26,9 @@
 			"default": ""
 		},
 		"iconColor": {
+			"type": "string"
+		},
+		"iconBackgroundColor": {
 			"type": "string"
 		},
 		"iconLabel": {

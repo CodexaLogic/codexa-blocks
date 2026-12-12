@@ -141,6 +141,8 @@
 
 .codexa-size-field__size {
 	@include help-text;
+
+	white-space: nowrap;
 }
 
 // The custom size below the presets.
@@ -621,12 +623,18 @@
 
 .codexa-inspector-tabs .components-tab-panel__tabs-item.components-button {
 	flex: 1 1 0;
-	flex-direction: column;
 	font-size: 12px;
-	gap: 2px;
 	justify-content: center;
 	line-height: 16px;
 	padding-inline: 4px;
+}
+
+// Icon above name (TabTitle).
+.codexa-inspector-tabs__title {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
 }
 
 // Section titles on a light tint, so each section is easy to spot.
@@ -639,6 +647,18 @@
 	&:not(:hover) {
 		background: $gray-50;
 	}
+}
+
+// Room between an open section's title and its first setting, the same as
+// the section's own padding. WordPress leaves 5px.
+.codexa-inspector-tabs
+	.components-panel__body.is-opened
+	> .components-panel__body-title,
+.block-editor-block-inspector:has(.codexa-inspector-tabs)
+	.block-editor-block-inspector__advanced
+	.components-panel__body.is-opened
+	> .components-panel__body-title {
+	margin-block-end: 16px;
 }
 
 // Color settings as rows of circles (ColorRows.jsx).
@@ -732,6 +752,16 @@
 .codexa-color-swatch__popover {
 	padding: 16px;
 	width: 260px;
+}
+
+// A gradient's stop colors, under the picker. Many stops wrap.
+.codexa-color-swatch__popover .codexa-color-rows {
+	margin: 16px 0 0;
+
+	.codexa-color-row__swatches {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+	}
 }
 
 // The block icons' brand color (blockIcon()) is an inline style. On the
@@ -1130,4 +1160,23 @@
 	display: block;
 	height: 18px;
 	width: 18px;
+}
+
+// The text contrast check (TextContrastNotice.jsx). In WordPress's Color
+// panel it spans the panel's grid, below the colors.
+.codexa-text-contrast {
+	grid-column: 1 / -1;
+	margin: 0;
+
+	&.is-pass,
+	&.is-unknown {
+		color: $gray-700;
+		font-size: 12px;
+		line-height: 1.5;
+	}
+
+	.codexa-color-rows + &,
+	* + & {
+		margin-top: 12px;
+	}
 }

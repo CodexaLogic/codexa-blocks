@@ -309,3 +309,63 @@ $image-shapes: (
 	position: absolute;
 	white-space: nowrap;
 }
+
+/**
+ * The room between an icon and the edge of its circle: the block's Circle
+ * padding, or a third of the icon's size.
+ *
+ * @param {string} $size    The block's icon size variable.
+ * @param {string} $padding The block's circle padding variable.
+ * @return The padding.
+ */
+@function icon-circle-padding($size, $padding) {
+	@return var(#{$padding}, calc(var(#{$size}) / 3));
+}
+
+/**
+ * A filled circle behind a block's icon (Icon background: Circle). The icon
+ * keeps its size, and the circle adds its Circle padding on every side.
+ * Without a color, the circle is a light tint of the icon's color, so the
+ * icon still shows on it. A hover rule can use --codexa-icon-circle as the
+ * fallback for its own color.
+ *
+ * @param {string} $size       The block's icon size variable.
+ * @param {string} $background The circle's color variable.
+ * @param {string} $padding    The block's circle padding variable.
+ */
+@mixin icon-circle($size, $background, $padding) {
+	--codexa-icon-circle: var(
+		#{$background},
+		color-mix(in srgb, currentcolor 15%, transparent)
+	);
+
+	background: var(--codexa-icon-circle);
+	border-radius: 50%;
+	box-sizing: content-box;
+	padding: icon-circle-padding($size, $padding);
+}
+
+/**
+ * Lines up a circled icon with the first line of the text beside it. The
+ * circle is usually taller than the line, so the text moves down to the
+ * circle's middle; a short circle moves down to the line's middle instead.
+ *
+ * @param {string} $size    The block's icon size variable.
+ * @param {string} $padding The block's circle padding variable.
+ * @param {string} $icon    The icon's selector.
+ * @param {string} $text    The text's selector.
+ */
+@mixin icon-circle-first-line($size, $padding, $icon, $text) {
+	// Named first, so the sums below don't nest a calc() in a fallback.
+	--codexa-icon-circle-gap: #{icon-circle-padding($size, $padding)};
+
+	$circle: calc(var(#{$size}) + 2 * var(--codexa-icon-circle-gap));
+
+	#{$icon} {
+		margin-block-start: max(0rem, (1lh - #{$circle}) / 2);
+	}
+
+	#{$text} {
+		padding-block-start: max(0rem, (#{$circle} - 1lh) / 2);
+	}
+}

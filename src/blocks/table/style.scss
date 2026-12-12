@@ -1,0 +1,197 @@
+/**
+ * Table block (CodexaBlocks\Blocks\Render\Table): front end and editor.
+ *
+ * Settings arrive as has-codexa-* classes and --codexa-* variables:
+ *   table-cell-padding, table-line-width  per device
+ *   table-*-color, table-*-background     colors; each falls back below
+ *   table-header-*, table-body-*          typography (TypographyStyles in PHP)
+ *
+ * The block's own classes: has-lines-{all|rows|outer|none}, is-striped,
+ * has-fixed-layout and is-stacked-on-mobile. Without colors, the header,
+ * stripes and lines are tints of the text color, so they suit light and
+ * dark backgrounds.
+ */
+
+@use "../../common/scss/mixins" as *;
+
+$block: ".wp-block-codexa-blocks-table";
+$tint: color-mix(in srgb, currentcolor 6%, transparent);
+$line: var(--codexa-table-line) solid
+	var(
+		--codexa-table-line-color,
+		color-mix(in srgb, currentcolor 20%, transparent)
+	);
+
+// Defaults, inheriting from the next larger device like the shared rules
+// in _responsive.scss.
+:where(#{$block}) {
+	@include typography-defaults(--codexa-tbl-header);
+	@include typography-defaults(--codexa-tbl-body);
+
+	--codexa-tbl-header-font-weight: var(--codexa-font-weight-bold);
+	--codexa-table-padding: 0.75rem;
+	--codexa-table-line: 1px;
+}
+
+@include typography-variables("table-header", --codexa-tbl-header);
+@include typography-variables("table-body", --codexa-tbl-body);
+@include device-variable("table-cell-padding", --codexa-table-padding);
+@include device-variable("table-line-width", --codexa-table-line);
+
+// Scrolls sideways when the table is wider than the page. The keyboard can
+// scroll it too, since it takes focus. Its width is the caption's limit.
+#{$block}__scroll {
+	container-type: inline-size;
+	overflow-x: auto;
+
+	&:focus-visible {
+		@include focus-ring;
+	}
+}
+
+#{$block}__table {
+	background: var(--codexa-table-body-background, transparent);
+	border: 0;
+	border-collapse: collapse;
+	color: var(--codexa-table-body-color, inherit);
+	inline-size: 100%;
+	margin: 0;
+
+	// Cells start bare, so a theme's table borders don't add to the block's.
+	:is(th, td) {
+		@include typography(--codexa-tbl-body);
+
+		border: 0;
+		overflow-wrap: break-word;
+		padding: var(--codexa-table-padding);
+		text-align: start;
+		vertical-align: top;
+	}
+
+	th {
+		@include typography(--codexa-tbl-header);
+	}
+
+	:is(thead, tfoot) :is(th, td) {
+		background: var(--codexa-table-header-background, #{$tint});
+		color: var(--codexa-table-header-color, inherit);
+	}
+
+	.has-text-align-center {
+		text-align: center;
+	}
+
+	.has-text-align-right {
+		text-align: end;
+	}
+}
+
+#{$block}.has-fixed-layout #{$block}__table {
+	table-layout: fixed;
+}
+
+// The caption stays in view and wraps within the visible width while a wide
+// table scrolls sideways under it.
+#{$block}__caption {
+	caption-side: top;
+	color: var(--codexa-table-caption-color, inherit);
+	font-weight: var(--codexa-font-weight-bold);
+	inset-inline-start: 0;
+	max-inline-size: 100cqi;
+	padding-block-end: var(--codexa-space-2);
+	position: sticky;
+	text-align: start;
+}
+
+#{$block}.is-striped tbody tr:nth-child(even) {
+	background: var(--codexa-table-stripe-color, #{$tint});
+}
+
+// Lines.
+#{$block}.has-lines-all #{$block}__table :is(th, td) {
+	border: $line;
+}
+
+// Between rows: under every row but the last, and under the header.
+#{$block}.has-lines-rows #{$block}__table {
+	tr:not(:last-child) > *,
+	thead tr > *,
+	tbody:not(:last-child) tr:last-child > * {
+		border-block-end: $line;
+	}
+}
+
+#{$block}.has-lines-outer #{$block}__table {
+	border: $line;
+}
+
+// Stack rows: below tablet width, each row becomes a card of label and
+// value pairs. The header row stays for screen readers only, and Render\Table
+// gives every part its table role.
+@include bp-below-tablet {
+	#{$block}.is-stacked-on-mobile {
+		#{$block}__scroll {
+			overflow: visible;
+		}
+
+		#{$block}__table,
+		tbody,
+		tfoot,
+		tr {
+			display: block;
+		}
+
+		thead {
+			@include visually-hidden;
+		}
+
+		tr {
+			border: $line;
+			margin-block-end: var(--codexa-space-3);
+		}
+
+		#{$block}__caption {
+			display: block;
+		}
+
+		// Label and value side by side, both from the start, whatever the
+		// column's alignment on wider screens. Long words and links wrap, so
+		// a card never runs past the screen's edge.
+		#{$block}__table :is(th, td) {
+			border: 0;
+			display: grid;
+			gap: var(--codexa-space-3);
+			grid-template-columns: minmax(6rem, 40%) minmax(0, 1fr);
+			overflow-wrap: anywhere;
+			text-align: start;
+		}
+
+		// The card's border closes it, so its last cell needs no line of its own.
+		#{$block}__table tr > :last-child {
+			border-block-end: 0;
+		}
+
+		// The row's heading spans the card, without its column's label.
+		:is(tbody, tfoot) th {
+			display: block;
+		}
+
+		// The label is only for sight: screen readers already announce the
+		// column's header, so the second content hides it from them where
+		// browsers support it.
+		[data-label]::before {
+			content: attr(data-label);
+			content: attr(data-label) / "";
+			font-weight: var(--codexa-tbl-header-font-weight);
+		}
+
+		:is(tbody, tfoot) th[data-label]::before {
+			content: none;
+		}
+
+		// An empty cell has nothing to label.
+		td:empty {
+			display: none;
+		}
+	}
+}

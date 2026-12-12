@@ -1,9 +1,10 @@
 /**
- * Number formatting and the count animation, shared by the editor preview
- * (edit.jsx) and the front end (view.js) so both count the same way.
+ * Number formatting and the count animation, shared by the Count Up and
+ * Progress Bar blocks, in the editor preview and on the page, so both
+ * count the same way.
  *
- * The server prints the final value (CodexaBlocks\Blocks\Render\CountUp),
- * formatted by the same rules as formatNumber() below.
+ * The server prints the final value (CodexaBlocks\Blocks\Render\CountUp
+ * and ProgressBar), formatted by the same rules as formatNumber() below.
  */
 
 /**
@@ -42,7 +43,9 @@ export function formatNumber(
 }
 
 /**
- * Ease-out, fast at first and slowing into the final number.
+ * Ease-out, fast at first and slowing into the final number. The same
+ * curve as cubic-bezier(0.33, 1, 0.68, 1) in CSS, which the Progress Bar's
+ * fill uses so it ends with its number.
  *
  * @param {number} progress 0 to 1.
  * @return {number} Eased progress, 0 to 1.
@@ -113,12 +116,3 @@ export function animateCount(element, options) {
 
 	return finish;
 }
-
-/**
- * Whether the visitor asked the system for reduced motion.
- *
- * @param {Window} view The window to check (the editor canvas is an iframe).
- * @return {boolean} True to skip the animation.
- */
-export const prefersReducedMotion = (view) =>
-	view.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;

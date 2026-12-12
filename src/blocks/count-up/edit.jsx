@@ -49,8 +49,8 @@ import {
 	MAX_DURATION,
 	animateCount,
 	formatNumber,
-	prefersReducedMotion,
-} from "./counter.js";
+} from "../../common/js/counter.js";
+import { prefersReducedMotion } from "../../common/js/motion.js";
 
 const TEXT_ALIGN_OPTIONS = [
 	{ label: __("Left", "codexa-blocks"), value: "left" },

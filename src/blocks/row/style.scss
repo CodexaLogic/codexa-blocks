@@ -50,7 +50,7 @@ $max-columns: 12; // Must match MAX_COLUMNS in layouts.js.
 	column-gap: var(--codexa-row-column-gap);
 	display: grid;
 	grid-template-columns: 1fr;
-	margin-inline: auto;
+	margin-inline: var(--codexa-row-content-margin);
 	row-gap: var(--codexa-row-row-gap);
 
 	// Fill the band's height; the full width, up to the content width
@@ -64,11 +64,18 @@ $max-columns: 12; // Must match MAX_COLUMNS in layouts.js.
 	--codexa-reversed: 0;
 	--codexa-first-span: auto;
 	--codexa-last-span: auto;
+
+	// Centered in the band unless Content position says otherwise.
+	--codexa-row-content-margin: auto;
 }
 
 // The Custom content width per device (see device-variable() in
 // _mixins.scss). Its own name, so the variable never refers to itself.
 @include device-variable("content-width", --codexa-row-content-width);
+
+// Content position per device: the grid's inline margins, "0 auto" for
+// left, "auto" for center and "auto 0" for right (Row::CONTENT_MARGINS).
+@include device-variable("content-position", --codexa-row-content-margin);
 
 .wp-block-codexa-blocks-row__inner {
 	// The theme's widths (theme.json layout.wideSize and contentSize), or
@@ -87,11 +94,12 @@ $max-columns: 12; // Must match MAX_COLUMNS in layouts.js.
 		max-width: var(--codexa-row-content-width, none);
 	}
 
-	// Equal height makes every column as tall as the tallest, on every line,
-	// and the lines share the Row's minimum height (lineAlignment()).
+	// Equal height makes each column as tall as its line, and the lines share
+	// the Row's minimum height (lineAlignment()). Lines of several columns
+	// are also equal to each other, through has-codexa-auto-rows; where
+	// columns stack one per line, each keeps its own height (equalLines()).
 	&.is-equal-height {
 		align-items: stretch;
-		grid-auto-rows: 1fr;
 	}
 
 	&.is-vertically-aligned-center {

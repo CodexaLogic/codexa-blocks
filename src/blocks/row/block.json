@@ -48,6 +48,9 @@
 		"customContentWidth": {
 			"type": "object"
 		},
+		"contentPosition": {
+			"type": "object"
+		},
 		"tagName": {
 			"type": "string",
 			"enum": ["div", "section", "header", "footer", "aside"],

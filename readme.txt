@@ -2,9 +2,9 @@
 Contributors: codexalogic
 Tags: gutenberg blocks, page builder, accordion, tabs, layout
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,13 +31,15 @@ Full documentation and setup guide: [https://codexalogic.com/documentation/getti
 
 = Blocks =
 
-* **Row and Column.** Pick a layout, then drag the column edges to any width (hold Shift to snap to thirds, quarters and halves) or type exact percentages. Choose how many columns sit side by side on tablet and mobile, reverse their order on smaller screens, give columns equal height, and stretch the first or last column to fill a short line. Place a column's blocks side by side on any device instead of stacked. Make a whole column clickable, with hover effects like an overlay, a background zoom, a border color and a shadow.
+* **Row and Column.** Pick a layout, then drag the column edges to any width (hold Shift to snap to thirds, quarters and halves) or type exact percentages. Choose how many columns sit side by side on tablet and mobile, reverse their order on smaller screens, give columns equal height, and let the first or last column widen to fill a row that isn't full. Set the row's width and its content's width in one place, and place narrower content on the left, center or right of each device. Give a column a minimum height on each device, such as for a photo panel with no text. Place a column's blocks side by side on any device instead of stacked. Make a whole column clickable, with hover effects like an overlay, a background zoom, a border color and a shadow.
 * **Accordion.** Collapsible sections for FAQs and details, with the option to keep only one open at a time. Choose a chevron or plus icon, its position, which item starts open, and the heading level of each title.
 * **Tabs.** Tabs across the top or down the side. On a narrow screen the tabs wrap onto more lines, side tabs move to the top, and links can open a specific tab.
-* **Buttons.** Link to a post, page, web address, email address or phone number, or jump to a section of a page. Fill, outline, text link and underline styles, a searchable icon picker, three sizes, side by side or one per line on each device, and an option to go full width on mobile.
-* **Icon List.** Feature lists, service highlights and benefits with an icon beside each item, one per line, in columns or side by side on each device, with dividers. Each item can have its own icon, color and link, and an icon that means something (such as a cross for "not included") can say so to screen readers.
-* **Advanced Text.** A paragraph, heading, div or span with an optional icon on its left or right. Set its typography, text and icon colors, a solid background and border, and its padding, margin and alignment on each device, or make the whole block a link.
+* **Buttons.** Link to a post, page, web address, email address or phone number, or jump to a section of a page. Fill, outline, text link and underline styles, a searchable icon picker with an optional colored circle behind the icon, three sizes, side by side or one per line on each device, and an option to go full width on mobile.
+* **List with Icons.** Feature lists, service highlights and benefits with an icon beside each item, one per line, in columns or side by side on each device, with dividers. Icons can sit in a colored circle. Each item can have its own icon, color, circle color and link, and an icon that means something (such as a cross for "not included") can say so to screen readers.
+* **Advanced Text.** A paragraph, heading, div or span with an optional icon on its left or right, in a colored circle if you like. Set its typography, text and icon colors, a solid background and border, and its padding, margin and alignment on each device, or make the whole block a link.
 * **Count Up.** Animated numbers with a prefix, suffix, decimals and your choice of separators, plus an optional title.
+* **Progress Bar.** Skill levels, goals and results as a line, circle or half circle that fills when it scrolls into view, with a label and the percentage beside it or inside. Set the value out of 100 or out of any goal, the size, thickness and colors, and how long it takes to fill.
+* **Table.** Prices, specs, schedules and comparisons. Edit each cell in place with bold, italic, links and color, and add or remove rows and columns from the toolbar. Add a header row, a footer row, row headings in the first column and a caption, align each column, and choose striped rows, lines between rows or around every cell, and the colors and typography. On phones, wide tables scroll sideways or stack each row as a card.
 * **Gallery.** Images from the Media Library as a grid, as masonry where each image keeps its own shape, or as a carousel with arrows, dots and swiping, with captions, links, a lightbox that opens each image over the page in a backdrop color and opacity of your choice, and columns for every screen size.
 * **Posts.** Your latest posts or pages as cards in a grid or a carousel, each with its featured image, title, date, excerpt and a Read more link or button. Filter posts by category or tag, and sort by date, last update, title or page order.
 
@@ -59,7 +61,7 @@ Codexa Blocks offers your theme's colors, font sizes and corner radius presets f
 
 = Site-wide colors =
 
-Set the five colors every block starts with under **Codexa Blocks > Colors**, with a live preview on your theme's background, or fill them from your theme in one click. Hover and open colors follow from them, and the page warns you when two colors that appear together are hard to read. Colors from your theme's palette follow the theme when it changes. A block's own color settings still take their place for that block. The lightbox's backdrop color and opacity are set here too, and a gallery can have its own.
+Set the colors every block starts with under **Codexa Blocks > Colors**, with a live preview on your theme's background, or fill them from your theme in one click. You don't pick hover colors: a button's color when you point at it, and the color of an open accordion item or selected tab, are made from these automatically. The page warns you when two colors that appear together are hard to read. Colors from your theme's palette follow the theme when it changes. If you set a color on a single block, that block uses its own color instead. The lightbox's backdrop color and opacity are set here too, and a gallery can have its own.
 
 = Built with accessibility in mind =
 
@@ -69,6 +71,8 @@ Set the five colors every block starts with under **Codexa Blocks > Colors**, wi
 * Buttons that open a new tab say so to screen reader users.
 * Clickable columns keep the links and buttons inside them working, and have a name for screen readers and a visible keyboard focus ring.
 * A row set to a section can be given a name, so screen reader users can jump to it.
+* Progress bars tell screen readers their label and value, and tables mark their header cells and can scroll with the keyboard.
+* In the editor, text over a background image, video, gradient or overlay is checked against the picture behind it, with a warning when it's hard to read.
 
 = Fast and private =
 
@@ -82,7 +86,7 @@ Set the five colors every block starts with under **Codexa Blocks > Colors**, wi
 
 = Codexa Blocks Pro =
 
-Codexa Blocks Pro adds category filters and Load more for galleries, filters for post grids, your own SVG icons, any post type in the Posts block with Load more and infinite scroll, custom shadows, and more shape dividers with a gentle drift. Every block above is free and stays free.
+Codexa Blocks Pro adds category filters and Load more for galleries, filters for post grids, your own SVG icons, any post type in the Posts block with Load more and infinite scroll, tables visitors can sort and search, a reading progress bar and richer progress bars, custom shadows, and more shape dividers with a gentle drift. Every block above is free and stays free.
 
 [Documentation](https://codexalogic.com/documentation/) | [Support forum](https://wordpress.org/support/plugin/codexa-blocks/) | [Source code on GitHub](https://github.com/CodexaLogic/codexa-blocks)
 
@@ -123,11 +127,11 @@ Go to **Codexa Blocks > Colors**. Pick each color, or click **Use my theme's col
 
 = Are the blocks accessible? =
 
-Yes. Accordions use the browser's own disclosure element, tabs follow the WAI-ARIA tabs pattern, counters and background videos respect reduced motion, and clickable columns and links have names for screen readers. Alt text for images, heading order and color contrast are still up to you, and the Colors page warns about hard-to-read color pairs.
+Yes. Accordions use the browser's own disclosure element, tabs follow the WAI-ARIA tabs pattern, counters and background videos respect reduced motion, and clickable columns and links have names for screen readers. Alt text for images, heading order and color contrast are still up to you. The Colors page warns about hard-to-read color pairs, and the editor warns when text over a background image, video, gradient or overlay is hard to read.
 
 = What happens to my content if I deactivate the plugin? =
 
-Your content stays in your posts. While the plugin is off, the text and images inside rows, tabs and accordions still show, without their layout, and buttons, counters and Advanced Text blocks don't show. Reactivate the plugin and everything comes back as it was.
+Your content stays in your posts. While the plugin is off, the text and images inside rows, tabs and accordions still show, without their layout, and buttons, counters, progress bars, tables and Advanced Text blocks don't show. Reactivate the plugin and everything comes back as it was.
 
 = What happens when I delete the plugin? =
 
@@ -151,6 +155,23 @@ Ask in the [support forum](https://wordpress.org/support/plugin/codexa-blocks/).
 
 == Changelog ==
 
+= 1.0.3 =
+* New: Progress Bar block. Show skill levels, goals and results as a line, circle or half circle that fills as it scrolls into view.
+* New: Table block. Edit cells in place, add or remove rows and columns from the toolbar, and add a header row, footer row, row headings and a caption. On phones, wide tables scroll sideways or stack each row as a card.
+* New: Buttons, List with Icons and Advanced Text can show their icon in a colored circle, with its own hover color and padding.
+* New: Row width (None, Wide or Full) is now in the Row's Size settings too, beside Content width.
+* New: Content position places a Row's content on the left, center or right when it's narrower than the row, on each device.
+* New: Columns have a minimum height on each device.
+* New: The editor checks the contrast of text over a background image, video, gradient or overlay by measuring the picture behind the text, and warns when it's hard to read. The warning appears next to the text color setting.
+* New: Each color in a gradient can be picked from your theme's palette, in the Colors row under the gradient bar.
+* Changed: Equal height now matches only columns that sit side by side. Once columns stack, on phones for example, each keeps its own height instead of matching the tallest, so a column with only a background image needs a minimum height to stay visible.
+* Changed: Icons in buttons, lists and Advanced Text are 1rem by default, so they no longer grow with the text size. Blocks with an icon size set don't change.
+* Improved: The font size menu shows sizes that scale with the screen as a short range, such as 18–24px, instead of the full CSS formula.
+* Improved: Sidebar section titles are tinted and have more room below them, so each section is easier to spot.
+* Fixed: The sidebar's Settings, Styles and Advanced tabs show their icons above their names again in WordPress 7.2.
+* Fixed: Pressing Tab no longer stops on a Tabs block's closed panels, which keyboard users couldn't see.
+* Fixed: WordPress's own contrast warning no longer misjudges text over a Codexa background image, video, gradient or overlay. It compared the text with the page behind the section, so it warned about readable text and missed unreadable text.
+
 = 1.0.2 =
 * Fixed: A button whose link can't be used, such as a link to an unpublished page, now shows without its link instead of disappearing.
 
@@ -160,6 +181,11 @@ Ask in the [support forum](https://wordpress.org/support/plugin/codexa-blocks/).
 
 = 1.0.0 =
 * New: First release, with the Row, Column, Accordion, Tabs, Buttons, Icon List, Advanced Text, Count Up, Gallery and Posts blocks, and a Colors page for the site's default block colors.
+
+== Upgrade Notice ==
+
+= 1.0.3 =
+Adds the Progress Bar and Table blocks, and a contrast check for text over background images. Equal height no longer stretches columns once they stack on phones, so a column with only a background image needs a minimum height to stay visible there.
 
 == Source Code ==
 

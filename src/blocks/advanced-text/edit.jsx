@@ -27,6 +27,7 @@ import {
 	ColorRow,
 	ColorRows,
 	DesignControls,
+	IconBackgroundControl,
 	IconPicker,
 	IconSvg,
 	InspectorTabs,
@@ -34,6 +35,7 @@ import {
 	LinkControls,
 	ResponsiveControl,
 	SpacingControl,
+	TextContrastNotice,
 	TypographyControl,
 	VisibilityControls,
 	attributeColor,
@@ -101,9 +103,10 @@ const LINKED_FORMATS = FORMATS.filter((format) => format !== "core/link");
  * @param {Object}                       props               Block edit props.
  * @param {Object}                       props.attributes    Block attributes.
  * @param {(attributes: Object) => void} props.setAttributes Updates attributes.
+ * @param {string}                       props.clientId      The block's client ID, for the text contrast check.
  * @return {Element} The editor view.
  */
-export function Edit({ attributes, setAttributes }) {
+export function Edit({ attributes, setAttributes, clientId }) {
 	const color = (name, label) =>
 		attributeColor(attributes, setAttributes, name, label);
 	const {
@@ -114,6 +117,8 @@ export function Edit({ attributes, setAttributes }) {
 		iconPosition,
 		iconSize,
 		iconGap,
+		iconBackground,
+		iconBackgroundPadding,
 		iconLabel,
 		typography,
 		padding,
@@ -237,7 +242,7 @@ export function Edit({ attributes, setAttributes }) {
 									<LengthControl
 										label={__("Icon size", "codexa-blocks")}
 										help={__(
-											"Leave empty for 1.25em: a little larger than the text, and growing with it.",
+											"Leave empty for 1rem.",
 											"codexa-blocks"
 										)}
 										presets={false}
@@ -255,6 +260,20 @@ export function Edit({ attributes, setAttributes }) {
 										value={iconGap}
 										onChange={(next) =>
 											setAttributes({ iconGap: next })
+										}
+									/>
+									<IconBackgroundControl
+										value={iconBackground}
+										padding={iconBackgroundPadding}
+										onPaddingChange={(next) =>
+											setAttributes({
+												iconBackgroundPadding: next,
+											})
+										}
+										onChange={(next) =>
+											setAttributes({
+												iconBackground: next,
+											})
 										}
 									/>
 									<TextControl
@@ -388,7 +407,36 @@ export function Edit({ attributes, setAttributes }) {
 										]}
 									/>
 								)}
+								{hasIcon && iconBackground === "circle" && (
+									<ColorRow
+										label={__(
+											"Icon background",
+											"codexa-blocks"
+										)}
+										colors={[
+											color(
+												"iconBackgroundColor",
+												__(
+													"Icon background",
+													"codexa-blocks"
+												)
+											),
+											...(isLinked
+												? [
+														color(
+															"iconBackgroundHoverColor",
+															__(
+																"Hover icon background",
+																"codexa-blocks"
+															)
+														),
+													]
+												: []),
+										]}
+									/>
+								)}
 							</ColorRows>
+							<TextContrastNotice clientId={clientId} />
 						</PanelBody>
 						<PanelBody
 							title={__("Typography", "codexa-blocks")}
@@ -406,6 +454,7 @@ export function Edit({ attributes, setAttributes }) {
 							setAttributes={setAttributes}
 							withColors={false}
 							withMedia={false}
+							withTextContrast={false}
 						/>
 					</>
 				}

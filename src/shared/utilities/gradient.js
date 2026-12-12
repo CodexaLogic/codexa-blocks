@@ -20,6 +20,9 @@ const SAVED_GRADIENT = new RegExp(
 	`^(?:linear-gradient\\((?:\\d{1,3}deg,)?|radial-gradient\\()${STOP}(?:,${STOP}){1,19}\\)$`
 );
 
+/** Every color stop of a saved gradient, its color and its position. */
+const STOPS = /(#[0-9a-f]{3,8}) (\d{1,3}(?:\.\d+)?%)/g;
+
 const RGB = /rgba?\((\d{1,3}),(\d{1,3}),(\d{1,3})(?:,([\d.]+))?\)/g;
 
 /**
@@ -81,4 +84,35 @@ export function cssGradient(value) {
  */
 export function cssOverlayGradient(value) {
 	return value === "none" ? "none" : cssGradient(value);
+}
+
+/**
+ * A saved gradient's color stops, in order.
+ *
+ * @param {string|undefined} value Saved gradient.
+ * @return {Array<{color: string, position: string}>} The stops, none when the value isn't a saved gradient.
+ */
+export function gradientStops(value) {
+	return [...cssGradient(value).matchAll(STOPS)].map(
+		([, color, position]) => ({ color, position })
+	);
+}
+
+/**
+ * A saved gradient with one stop's color changed.
+ *
+ * @param {string} value Saved gradient.
+ * @param {number} index The stop, counted from 0.
+ * @param {string} color Hex color, e.g. "#00606b".
+ * @return {string|undefined} The gradient to save, or undefined when the result isn't a saved gradient.
+ */
+export function withStopColor(value, index, color) {
+	let stop = -1;
+	const next = cssGradient(value).replace(
+		STOPS,
+		(match, current, position) =>
+			++stop === index ? `${color} ${position}` : match
+	);
+
+	return cssGradient(next) || undefined;
 }

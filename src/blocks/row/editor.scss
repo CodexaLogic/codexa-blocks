@@ -1,6 +1,8 @@
 /**
  * Row and Column in the editor canvas only, the new Row's layout picker and
- * column outlines while editing. Loaded through block.json "editorStyle".
+ * column outlines while editing. Loaded through block.json "editorStyle",
+ * which WordPress loads in the canvas for every block, so it also holds the
+ * contrast check rule shared by all Codexa backgrounds.
  */
 
 @use "../../common/scss/mixins" as *;
@@ -188,4 +190,20 @@
 	.is-resizing > & {
 		opacity: 1;
 	}
+}
+
+// WordPress's contrast check compares text with the nearest solid
+// background color, so it can't see an image, gradient, video or overlay
+// and judges the text against the page instead. A see-through color on
+// what's inside such a background stops the check there, and WordPress
+// skips see-through backgrounds. Codexa's own check measures these
+// (text-contrast.js). 0.4% is the faintest alpha a browser keeps (1/255).
+:where(.block-editor-block-list__block):where(
+		[class*="has-codexa-background-image"],
+		.has-codexa-background-gradient,
+		.has-codexa-background-video,
+		[class*="has-codexa-overlay-"]
+	)
+	> :where(*) {
+	background-color: rgb(0 0 0 / 0.4%);
 }

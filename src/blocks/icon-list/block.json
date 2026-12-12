@@ -2,14 +2,15 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "codexa-blocks/icon-list",
-	"title": "Icon List",
+	"title": "List with Icons",
 	"category": "codexa-blocks",
 	"description": "A list with an icon beside each item: stacked, in columns or side by side, per device.",
 	"keywords": ["list", "icon", "icons", "features", "checklist", "bullets"],
 	"textdomain": "codexa-blocks",
 	"allowedBlocks": ["codexa-blocks/icon-list-item"],
 	"providesContext": {
-		"codexa-blocks/iconListIcon": "icon"
+		"codexa-blocks/iconListIcon": "icon",
+		"codexa-blocks/iconListIconBackground": "iconBackground"
 	},
 	"attributes": {
 		"anchor": {
@@ -50,6 +51,20 @@
 		},
 		"iconHoverColor": {
 			"type": "string"
+		},
+		"iconBackground": {
+			"type": "string",
+			"enum": ["none", "circle"],
+			"default": "none"
+		},
+		"iconBackgroundColor": {
+			"type": "string"
+		},
+		"iconBackgroundHoverColor": {
+			"type": "string"
+		},
+		"iconBackgroundPadding": {
+			"type": "object"
 		},
 		"divider": {
 			"type": "string",

@@ -25,23 +25,25 @@ This repository holds the readable source. To use the plugin on your site, insta
 - **Keep your design consistent.** Use your theme's color, font size and corner radius presets. Headings keep your theme's styles until you change them.
 - **Give content room to breathe.** Turn long sections into accordions or tabs, build image galleries, and show recent posts as cards.
 - **Add the finishing touches.** Use icons, animated numbers, video backgrounds and shape dividers to give pages personality.
-- **Build with accessibility in mind.** Accordions use the browser's own disclosure element, and tabs follow the WAI-ARIA tabs pattern.
+- **Build with accessibility in mind.** Accordions use the browser's own disclosure element, tabs follow the WAI-ARIA tabs pattern, and the editor warns when text over a background image, video or gradient is hard to read.
 
 ## Blocks
 
 Every block is included in the free plugin.
 
-| Block              | What you can create                                                                                                                                                                                                |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Row and Column** | Page sections with columns you resize by dragging. Set how columns stack on each device, reverse their order and give them equal height. Add backgrounds, video and shape dividers, or make a whole column a link. |
-| **Accordion**      | FAQs and expandable content that keep long pages easy to scan, built on the browser's own disclosure element, with an option to keep one section open at a time.                                                   |
-| **Tabs**           | Related content in tabs across the top or down the side. Link visitors straight to a specific tab, with keyboard support that follows the WAI-ARIA tabs pattern.                                                   |
-| **Buttons**        | Calls to action in fill, outline, text link and underline styles, with icons in outline and solid.                                                                                                                 |
-| **Icon List**      | Feature lists, service highlights and benefits with an icon for each item, in columns or side by side, with dividers.                                                                                              |
-| **Advanced Text**  | Paragraphs and headings with an icon on the left or right, their own typography, colors, background and border, spacing and alignment for each device, and an optional link.                                       |
-| **Count Up**       | Animated statistics and milestones, with a prefix, suffix and your choice of separators.                                                                                                                           |
-| **Gallery**        | Grid, masonry or carousel galleries for portfolios and projects, with captions, links and a lightbox.                                                                                                              |
-| **Posts**          | Recent posts or pages as cards in a grid or carousel, filtered by category or tag.                                                                                                                                 |
+| Block               | What you can create                                                                                                                                                                                                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Row and Column**  | Page sections with columns you resize by dragging. Set how columns stack on each device, reverse their order and give them equal height. Set the content's width and position, give columns a minimum height, add backgrounds, video and shape dividers, or make a whole column a link. |
+| **Accordion**       | FAQs and expandable content that keep long pages easy to scan, built on the browser's own disclosure element, with an option to keep one section open at a time.                                                                                                                        |
+| **Tabs**            | Related content in tabs across the top or down the side. Link visitors straight to a specific tab, with keyboard support that follows the WAI-ARIA tabs pattern.                                                                                                                        |
+| **Buttons**         | Calls to action in fill, outline, text link and underline styles, with icons in outline and solid.                                                                                                                                                                                      |
+| **List with Icons** | Feature lists, service highlights and benefits with an icon for each item, in columns or side by side, with dividers.                                                                                                                                                                   |
+| **Advanced Text**   | Paragraphs and headings with an icon on the left or right, their own typography, colors, background and border, spacing and alignment for each device, and an optional link.                                                                                                            |
+| **Count Up**        | Animated statistics and milestones, with a prefix, suffix and your choice of separators.                                                                                                                                                                                                |
+| **Progress Bar**    | Skill levels, goals and results as a line, circle or half circle that fills when it scrolls into view, with a label and the percentage.                                                                                                                                                 |
+| **Table**           | Prices, specs, schedules and comparisons, with a header row, striped rows and lines, that scroll sideways or stack as cards on phones.                                                                                                                                                  |
+| **Gallery**         | Grid, masonry or carousel galleries for portfolios and projects, with captions, links and a lightbox.                                                                                                                                                                                   |
+| **Posts**           | Recent posts or pages as cards in a grid or carousel, filtered by category or tag.                                                                                                                                                                                                      |
 
 ## Designed to belong on your site
 
@@ -49,7 +51,7 @@ Codexa Blocks follows your theme first. Its controls offer your theme's presets 
 
 ## Take your blocks further with Pro
 
-Codexa Blocks Pro adds category filters and a Load more button to the Gallery block, filters to the Posts block, your own SVG icons for buttons, icon lists and text, any post type in the Posts block with a Load more button and infinite scroll, custom shadows, and more shape dividers with a gentle drift. Pro needs Codexa Blocks installed and active, and every block above stays free.
+Codexa Blocks Pro adds category filters and a Load more button to the Gallery block, filters to the Posts block, your own SVG icons for buttons, icon lists and text, any post type in the Posts block with a Load more button and infinite scroll, tables visitors can sort and search, a reading progress bar and richer progress bars, custom shadows, and more shape dividers with a gentle drift. Pro needs Codexa Blocks installed and active, and every block above stays free.
 
 ## Requirements
 
@@ -69,7 +71,7 @@ Codexa Blocks Pro adds category filters and a Load more button to the Gallery bl
 
 ### Do I need Pro to use the blocks listed here?
 
-No. Row and Column, Accordion, Tabs, Buttons, Icon List, Advanced Text, Count Up, Gallery and Posts are all in the free plugin.
+No. Row and Column, Accordion, Tabs, Buttons, List with Icons, Advanced Text, Count Up, Progress Bar, Table, Gallery and Posts are all in the free plugin.
 
 ### Can I change layouts for mobile?
 

@@ -1,0 +1,273 @@
+/**
+ * Progress Bar, front end and editor.
+ *
+ * The wrapper's settings use the shared per-device rules. This file styles
+ * the label, the percentage and the bar, and adds the settings only this
+ * block has.
+ *   progress-height, progress-radius, progress-label-gap  per device
+ *   progress-ring-size, progress-ring-thickness  per device, circles only
+ *   progress-ring  on for a circle or half circle
+ *   progress-fill-color, progress-track-color  one value each
+ *   progress-label-color, progress-value-color  one value each
+ *   progress-label-*, progress-value-*  typography (TypographyStyles in PHP)
+ * --codexa-progress, the filled percent from 0 to 100, comes from the
+ * renderer and the editor preview, and --codexa-progress-duration from
+ * progress.js while it plays.
+ */
+@use "../../common/scss/mixins" as *;
+
+$block: ".wp-block-codexa-blocks-progress-bar";
+
+// The filled share as a number that can move, so a circle can animate to
+// it. Browsers without @property show the circle filled, without motion.
+@property --codexa-progress-ring-shown {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
+// Defaults, inheriting from the next larger device like the shared rules
+// in _responsive.scss.
+:where(#{$block}) {
+	@include typography-defaults(--codexa-progress-bar-label);
+	@include typography-defaults(--codexa-progress-bar-value);
+
+	--codexa-progress-bar-label-font-weight: var(--codexa-font-weight-bold);
+	--codexa-progress-bar-height: 0.75rem;
+	--codexa-progress-bar-radius: var(--codexa-radius-pill);
+	--codexa-progress-bar-gap: var(--codexa-space-2);
+	--codexa-progress-ring-box: 8rem;
+	--codexa-progress-ring-line: 0.75rem;
+}
+
+@include typography-variables("progress-label", --codexa-progress-bar-label);
+@include typography-variables("progress-value", --codexa-progress-bar-value);
+@include device-variable("progress-height", --codexa-progress-bar-height);
+@include device-variable("progress-radius", --codexa-progress-bar-radius);
+@include device-variable("progress-label-gap", --codexa-progress-bar-gap);
+@include device-variable("progress-ring-size", --codexa-progress-ring-box);
+@include device-variable(
+	"progress-ring-thickness",
+	--codexa-progress-ring-line
+);
+
+#{$block}__header {
+	align-items: baseline;
+	display: flex;
+	gap: var(--codexa-space-4);
+	justify-content: space-between;
+	margin-block: 0 var(--codexa-progress-bar-gap);
+
+	&:last-child {
+		margin-block: var(--codexa-progress-bar-gap) 0;
+	}
+}
+
+#{$block}__label {
+	@include typography(--codexa-progress-bar-label);
+
+	margin: 0;
+	min-inline-size: 0;
+}
+
+#{$block}__value {
+	@include typography(--codexa-progress-bar-value);
+
+	// Every digit the same width, so the number doesn't wobble as it counts.
+	font-variant-numeric: tabular-nums;
+	margin-inline-start: auto;
+	white-space: nowrap;
+}
+
+#{$block}__track {
+	background: var(--codexa-progress-track-color, var(--codexa-surface));
+	block-size: var(--codexa-progress-bar-height);
+	border-radius: var(--codexa-progress-bar-radius);
+	display: flex;
+	overflow: hidden;
+}
+
+#{$block}__fill {
+	background: var(--codexa-progress-fill-color, var(--codexa-primary));
+	border-radius: inherit;
+	// A size container, so the percentage inside can tell when it no
+	// longer fits (below). Its width comes from the percent, never its text.
+	container: codexa-progress-fill / inline-size;
+	inline-size: calc(var(--codexa-progress, 0) * 1%);
+}
+
+// Empty until it scrolls into view, then filling on the same curve as the
+// number counting beside it (easeOutCubic in common/js/counter.js).
+#{$block}.is-progress-waiting #{$block}__fill {
+	inline-size: 0;
+}
+
+#{$block}.is-progress-playing #{$block}__fill {
+	transition: inline-size var(--codexa-progress-duration, 1.5s)
+		cubic-bezier(0.33, 1, 0.68, 1);
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+// The colors a block sets, kept apart from the defaults above so they
+// reach only this block's own parts.
+.has-codexa-progress-label-color #{$block}__label {
+	color: var(--codexa-progress-label-color);
+}
+
+.has-codexa-progress-value-color #{$block}__value {
+	color: var(--codexa-progress-value-color);
+}
+
+// The percentage inside the bar, at the end of the fill. The bar grows to
+// fit it.
+#{$block}.is-value-inside {
+	#{$block}__track {
+		block-size: auto;
+		min-block-size: var(--codexa-progress-bar-height);
+		overflow: visible;
+		position: relative;
+	}
+
+	#{$block}__fill {
+		align-items: center;
+		display: flex;
+		justify-content: flex-end;
+		min-block-size: max(var(--codexa-progress-bar-height), 1.75em);
+		position: relative;
+	}
+
+	#{$block}__value {
+		color: var(--codexa-progress-value-color, var(--codexa-on-primary));
+		font-size: var(--codexa-progress-bar-value-font-size, 0.75em);
+		padding-inline: var(--codexa-space-2);
+	}
+
+	// Too short a fill for the number, so it sits just past the fill, on
+	// the track, in the text color.
+	@container codexa-progress-fill (inline-size < 3.5em) {
+		#{$block}__value {
+			color: var(--codexa-progress-value-color, currentColor);
+			inset-block-start: 50%;
+			inset-inline-start: 100%;
+			position: absolute;
+			translate: 0 -50%;
+		}
+	}
+}
+
+// Circle and half circle: two rings in one box, the track and the fill.
+// Both are masks, so the fill can be a color or an add-on's gradient.
+#{$block}__ring {
+	--codexa-progress-ring-shown: var(--codexa-progress, 0);
+
+	aspect-ratio: 1;
+	inline-size: min(100%, var(--codexa-progress-ring-box));
+	margin-inline: auto;
+	position: relative;
+
+	&.is-half-circle {
+		aspect-ratio: 2;
+		overflow: hidden;
+	}
+}
+
+#{$block}__ring-track,
+#{$block}__ring-fill {
+	aspect-ratio: 1;
+	border-radius: 50%;
+	inset: 0 0 auto;
+	position: absolute;
+	// A circle with its middle cut out.
+	mask: radial-gradient(
+		farthest-side,
+		transparent calc(100% - var(--codexa-progress-ring-line)),
+		#000 calc(100% - var(--codexa-progress-ring-line) + 0.5px)
+	);
+}
+
+#{$block}__ring-track {
+	background: var(--codexa-progress-track-color, var(--codexa-surface));
+}
+
+// The ring, cut to the filled angle from the top, clockwise.
+#{$block}__ring-fill {
+	background: var(--codexa-progress-fill-color, var(--codexa-primary));
+	mask:
+		radial-gradient(
+			farthest-side,
+			transparent calc(100% - var(--codexa-progress-ring-line)),
+			#000 calc(100% - var(--codexa-progress-ring-line) + 0.5px)
+		),
+		conic-gradient(
+			#000 calc(var(--codexa-progress-ring-shown) * 1%),
+			transparent 0
+		);
+	mask-composite: intersect;
+}
+
+// The half circle starts at the left and sweeps over the top to the right.
+#{$block}__ring.is-half-circle #{$block}__ring-fill {
+	mask:
+		radial-gradient(
+			farthest-side,
+			transparent calc(100% - var(--codexa-progress-ring-line)),
+			#000 calc(100% - var(--codexa-progress-ring-line) + 0.5px)
+		),
+		conic-gradient(
+			from 270deg,
+			#000 calc(var(--codexa-progress-ring-shown) * 1.8deg),
+			transparent 0
+		);
+	mask-composite: intersect;
+}
+
+// A circle's label and percentage sit together, centered above or below it.
+.has-codexa-progress-ring #{$block}__header {
+	justify-content: center;
+
+	#{$block}__value {
+		margin-inline-start: 0;
+	}
+}
+
+// The percentage in the middle of a circle, or at the bottom of a half
+// circle.
+#{$block}__ring-value {
+	display: grid;
+	inset: 0;
+	padding: var(--codexa-progress-ring-line);
+	place-items: center;
+	position: absolute;
+	text-align: center;
+}
+
+#{$block}__ring.is-half-circle #{$block}__ring-value {
+	align-items: end;
+	padding-block-end: 0;
+}
+
+// Larger than in a line, and in the text color, since it sits on the page
+// rather than on the fill.
+#{$block}.is-value-inside #{$block}__ring-value #{$block}__value {
+	color: var(--codexa-progress-value-color, currentColor);
+	font-size: var(--codexa-progress-bar-value-font-size, 1.5em);
+	margin: 0;
+	padding: 0;
+}
+
+// Empty until it plays, then filling on the same curve as the line.
+#{$block}.is-progress-waiting #{$block}__ring {
+	--codexa-progress-ring-shown: 0;
+}
+
+#{$block}.is-progress-playing #{$block}__ring {
+	transition: --codexa-progress-ring-shown
+		var(--codexa-progress-duration, 1.5s) cubic-bezier(0.33, 1, 0.68, 1);
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}

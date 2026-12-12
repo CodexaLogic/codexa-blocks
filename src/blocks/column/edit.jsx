@@ -134,6 +134,7 @@ export function Edit({ attributes, setAttributes, clientId }) {
 	const styles = responsiveStyles()
 		.box("padding", padding, cssLength)
 		.box("margin", margin, cssLength)
+		.add("min-height", attributes.minHeight, cssLength)
 		.add("text-align", attributes.textAlign, textAlign)
 		.add("content-align", contentAlign, validContentAlign);
 	const hoverClasses = columnStyles(styles, attributes);
@@ -331,6 +332,20 @@ export function Edit({ attributes, setAttributes, clientId }) {
 									/>
 								)}
 							</ResponsiveControl>
+
+							<LengthControl
+								label={__("Minimum height", "codexa-blocks")}
+								help={__(
+									"The column grows past this when its content is taller. Vertical alignment places the content inside it.",
+									"codexa-blocks"
+								)}
+								presets={false}
+								units="height"
+								value={attributes.minHeight}
+								onChange={(next) =>
+									setAttributes({ minHeight: next })
+								}
+							/>
 						</PanelBody>
 
 						<PanelBody title={__("Spacing", "codexa-blocks")}>

@@ -141,6 +141,28 @@ export const PLUGIN_FONT_SIZES = Object.freeze([
 	},
 ]);
 
+/**
+ * A preset's size as short text for a menu: a plain size as it is, a fluid
+ * size as its range, e.g. "0.96rem – 1.13rem" for clamp(0.96rem, …,
+ * 1.13rem), or "" for anything longer, which would crowd the menu.
+ *
+ * @param {string|undefined} size The preset's size.
+ * @return {string} The text.
+ */
+export function sizeLabel(size) {
+	const value = String(size ?? "").trim();
+
+	if (/^-?[\d.]+[a-z%]*$/i.test(value)) {
+		return value;
+	}
+
+	const range = /^clamp\(\s*([^,()]+?)\s*,[^()]+,\s*([^,()]+?)\s*\)$/i.exec(
+		value
+	);
+
+	return range ? `${range[1]} – ${range[2]}` : "";
+}
+
 /** Most buttons in one row; a setting with more presets gets the slider. */
 const MAX_BUTTONS = 7;
 

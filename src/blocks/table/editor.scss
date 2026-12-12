@@ -1,0 +1,22 @@
+/**
+ * Table, editor canvas only. Loaded through block.json "editorStyle".
+ */
+
+// The size form for a new table, its fields and button in a row.
+.codexa-table-new {
+	align-items: flex-end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+
+	.components-base-control {
+		inline-size: 7rem;
+	}
+}
+
+// The cell being edited, outlined so the toolbar's row and column tools
+// clearly act on it.
+.wp-block-codexa-blocks-table :is(th, td).is-selected {
+	outline: 2px solid var(--wp-admin-theme-color);
+	outline-offset: -2px;
+}

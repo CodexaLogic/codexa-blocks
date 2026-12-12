@@ -5,7 +5,16 @@
 	"title": "Posts",
 	"category": "codexa-blocks",
 	"description": "The latest posts or pages in a grid or carousel, each with its image, title, date and excerpt, filtered by category or tag.",
-	"keywords": ["posts", "latest", "blog", "news", "pages", "grid", "carousel", "slider"],
+	"keywords": [
+		"posts",
+		"latest",
+		"blog",
+		"news",
+		"pages",
+		"grid",
+		"carousel",
+		"slider"
+	],
 	"textdomain": "codexa-blocks",
 	"attributes": {
 		"anchor": {

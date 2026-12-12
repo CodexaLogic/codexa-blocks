@@ -38,6 +38,14 @@ final class Icons {
 	public const DEFAULT_SET = 'codexa';
 
 	/**
+	 * What can sit behind an icon. Must match ICON_BACKGROUNDS in
+	 * IconBackgroundControl.jsx.
+	 *
+	 * @var string[]
+	 */
+	public const BACKGROUNDS = ['none', 'circle'];
+
+	/**
 	 * Drawing elements an icon may use. Must match SHAPES in build-icons.mjs.
 	 *
 	 * @var string[]
@@ -208,6 +216,18 @@ final class Icons {
 		}
 
 		return ['set' => $match[1], 'name' => $match[2]];
+	}
+
+	/**
+	 * The class for a block whose icon sits in a circle, from its
+	 * iconBackground setting. Mirrors iconBackgroundClass() in
+	 * IconBackgroundControl.jsx.
+	 *
+	 * @param  array  $attributes Block attributes.
+	 * @return string "has-icon-circle", or ''.
+	 */
+	public static function backgroundClass(array $attributes): string {
+		return ($attributes['iconBackground'] ?? 'none') === 'circle' ? 'has-icon-circle' : '';
 	}
 
 	/**

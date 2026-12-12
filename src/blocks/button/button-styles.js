@@ -7,6 +7,7 @@ import {
 	CORNERS,
 	cssColor,
 	cssLength,
+	iconBackgroundClass,
 	parseIcon,
 	responsiveStyles,
 	typographyStyles,
@@ -48,6 +49,17 @@ export function buttonStyles(attributes) {
 		.box("button-padding", attributes.buttonPadding, cssLength)
 		.add("button-icon-color", single("iconColor"), cssColor)
 		.add("button-icon-hover-color", single("iconHoverColor"), cssColor)
+		.add("button-icon-background", single("iconBackgroundColor"), cssColor)
+		.add(
+			"button-icon-hover-background",
+			single("iconBackgroundHoverColor"),
+			cssColor
+		)
+		.add(
+			"button-icon-circle-padding",
+			attributes.iconBackgroundPadding,
+			cssLength
+		)
 		.add("button-icon-size", attributes.iconSize, cssLength);
 
 	typographyStyles(styles, "button", attributes.buttonTypography);
@@ -63,6 +75,7 @@ export function buttonStyles(attributes) {
 			`is-size-${size}`,
 			hasIcon &&
 				`has-icon-${attributes.iconPosition === "start" ? "start" : "end"}`,
+			hasIcon && iconBackgroundClass(attributes),
 			attributes.fullWidthOnMobile && "is-full-width-on-mobile",
 		]
 			.filter(Boolean)

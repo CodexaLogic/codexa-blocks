@@ -21,6 +21,7 @@ import { __, isRTL } from "@wordpress/i18n";
 import {
 	ColorRow,
 	ColorRows,
+	IconBackgroundControl,
 	IconPicker,
 	IconSvg,
 	InspectorTabs,
@@ -32,6 +33,7 @@ import {
 	TypographyControl,
 	VisibilityControls,
 	attributeColor,
+	hasIconCircle,
 	hasLink,
 	hiddenInEditor,
 	parseIcon,
@@ -87,6 +89,8 @@ export function Edit({ attributes, setAttributes, isSelected }) {
 		buttonPadding,
 		buttonTypography,
 		iconSize,
+		iconBackground,
+		iconBackgroundPadding,
 	} = attributes;
 
 	const [previewDevice] = useDevice();
@@ -185,7 +189,7 @@ export function Edit({ attributes, setAttributes, isSelected }) {
 									<LengthControl
 										label={__("Icon size", "codexa-blocks")}
 										help={__(
-											"Leave empty for 1.25em: a little larger than the text, and growing with it.",
+											"Leave empty for 1rem.",
 											"codexa-blocks"
 										)}
 										presets={false}
@@ -193,6 +197,20 @@ export function Edit({ attributes, setAttributes, isSelected }) {
 										value={iconSize}
 										onChange={(next) =>
 											setAttributes({ iconSize: next })
+										}
+									/>
+									<IconBackgroundControl
+										value={iconBackground}
+										padding={iconBackgroundPadding}
+										onPaddingChange={(next) =>
+											setAttributes({
+												iconBackgroundPadding: next,
+											})
+										}
+										onChange={(next) =>
+											setAttributes({
+												iconBackground: next,
+											})
 										}
 									/>
 								</>
@@ -275,6 +293,31 @@ export function Edit({ attributes, setAttributes, isSelected }) {
 										]}
 									/>
 								)}
+								{parseIcon(icon) &&
+									hasIconCircle(attributes) && (
+										<ColorRow
+											label={__(
+												"Icon background",
+												"codexa-blocks"
+											)}
+											colors={[
+												color(
+													"iconBackgroundColor",
+													__(
+														"Icon background",
+														"codexa-blocks"
+													)
+												),
+												color(
+													"iconBackgroundHoverColor",
+													__(
+														"Hover icon background",
+														"codexa-blocks"
+													)
+												),
+											]}
+										/>
+									)}
 							</ColorRows>
 						</PanelBody>
 						<PanelBody

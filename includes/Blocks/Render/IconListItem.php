@@ -97,7 +97,8 @@ final class IconListItem {
 		}
 
 		$styles = (new ResponsiveStyles())
-			->add('icon-list-item-icon-color', ['desktop' => $attributes['iconColor'] ?? ''], [Style::class, 'color']);
+			->add('icon-list-item-icon-color', ['desktop' => $attributes['iconColor'] ?? ''], [Style::class, 'color'])
+			->add('icon-list-item-icon-background', ['desktop' => $attributes['iconBackgroundColor'] ?? ''], [Style::class, 'color']);
 
 		return sprintf(
 			'<li %1$s>%2$s</li>',

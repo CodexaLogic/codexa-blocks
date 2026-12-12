@@ -17,6 +17,9 @@
 		"margin": {
 			"type": "object"
 		},
+		"minHeight": {
+			"type": "object"
+		},
 		"textAlign": {
 			"type": "object"
 		},

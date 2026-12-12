@@ -114,6 +114,7 @@ final class AdvancedText {
 		$classes = array_filter([
 			$styles->classNames(),
 			$iconHtml !== '' ? ($atEnd ? 'has-icon-end' : 'has-icon-start') : '',
+			$iconHtml !== '' ? Icons::backgroundClass($attributes) : '',
 			...$hidden,
 		]);
 
@@ -148,6 +149,9 @@ final class AdvancedText {
 			->add('advanced-text-hover-color', $single('textHoverColor'), $color)
 			->add('advanced-text-icon-color', $single('iconColor'), $color)
 			->add('advanced-text-icon-hover-color', $single('iconHoverColor'), $color)
+			->add('advanced-text-icon-background', $single('iconBackgroundColor'), $color)
+			->add('advanced-text-icon-hover-background', $single('iconBackgroundHoverColor'), $color)
+			->add('advanced-text-icon-circle-padding', $attributes['iconBackgroundPadding'] ?? [], $length)
 			->add('advanced-text-icon-size', $attributes['iconSize'] ?? [], $length)
 			->add('advanced-text-icon-gap', $attributes['iconGap'] ?? [], $length);
 

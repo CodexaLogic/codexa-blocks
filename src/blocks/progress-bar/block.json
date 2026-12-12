@@ -1,0 +1,141 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "codexa-blocks/progress-bar",
+	"title": "Progress Bar",
+	"category": "codexa-blocks",
+	"description": "A bar or circle that fills as it scrolls into view, with a label and the percentage. For skills, goals and results.",
+	"keywords": [
+		"progress",
+		"bar",
+		"circle",
+		"skill",
+		"percent",
+		"goal",
+		"animated"
+	],
+	"textdomain": "codexa-blocks",
+	"attributes": {
+		"anchor": {
+			"type": "string"
+		},
+		"label": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"value": {
+			"type": "number",
+			"default": 70
+		},
+		"max": {
+			"type": "number",
+			"default": 100
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": true
+		},
+		"showValue": {
+			"type": "boolean",
+			"default": true
+		},
+		"labelPosition": {
+			"type": "string",
+			"enum": ["above", "below"],
+			"default": "above"
+		},
+		"valuePosition": {
+			"type": "string",
+			"enum": ["label", "inside"],
+			"default": "label"
+		},
+		"animate": {
+			"type": "boolean",
+			"default": true
+		},
+		"duration": {
+			"type": "number",
+			"default": 1.5
+		},
+		"barHeight": {
+			"type": "object"
+		},
+		"barRadius": {
+			"type": "object"
+		},
+		"barShape": {
+			"type": "string",
+			"enum": ["line", "circle", "half-circle"],
+			"default": "line"
+		},
+		"ringSize": {
+			"type": "object"
+		},
+		"ringThickness": {
+			"type": "object"
+		},
+		"labelGap": {
+			"type": "object"
+		},
+		"fillColor": {
+			"type": "string"
+		},
+		"trackColor": {
+			"type": "string"
+		},
+		"labelColor": {
+			"type": "string"
+		},
+		"valueColor": {
+			"type": "string"
+		},
+		"labelTypography": {
+			"type": "object"
+		},
+		"valueTypography": {
+			"type": "object"
+		},
+		"padding": {
+			"type": "object"
+		},
+		"margin": {
+			"type": "object"
+		},
+		"backgroundColor": {
+			"type": "string"
+		},
+		"backgroundGradient": {
+			"type": "string"
+		},
+		"borderWidth": {
+			"type": "object"
+		},
+		"borderStyle": {
+			"type": "string",
+			"enum": ["solid", "dashed", "dotted", "double"]
+		},
+		"borderColor": {
+			"type": "string"
+		},
+		"borderRadius": {
+			"type": "object"
+		},
+		"hideOn": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	},
+	"example": {
+		"attributes": {
+			"label": "Web design",
+			"value": 85
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": ["codexa-blocks-common", "file:./style-index.css"],
+	"viewScript": "file:./view.js"
+}

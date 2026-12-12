@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Codexa Blocks 1.0.2\n"
+"Project-Id-Version: Codexa Blocks 1.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/codexa-blocks\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr ""
 
 #. Author of the plugin
 #: codexa-blocks.php:8
-#: includes/Utilities/Icons.php:130
+#: includes/Utilities/Icons.php:138
 msgid "Codexa"
 msgstr ""
 
@@ -50,7 +50,9 @@ msgstr ""
 #: build/blocks/advanced-text/index.js:1
 #: build/blocks/button/index.js:1
 #: build/blocks/icon-list-item/index.js:1
-#: build/editor/index.js:16
+#: build/blocks/table/index.js:1
+#: build/editor/index.js:2
+#: build/editor/index.js:21
 msgid "Colors"
 msgstr ""
 
@@ -95,9 +97,9 @@ msgstr ""
 
 #: includes/Admin/AdminPage.php:306
 #: includes/Blocks/Render/AdvancedText.php:94
-#: includes/Blocks/Render/Button.php:104
+#: includes/Blocks/Render/Button.php:105
 #: includes/Blocks/Render/IconListItem.php:85
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -216,11 +218,12 @@ msgid "Icons"
 msgstr ""
 
 #: includes/Admin/AdminPage.php:819
+#: build/blocks/progress-bar/index.js:3
 msgid "Fill"
 msgstr ""
 
 #: includes/Admin/AdminPage.php:819
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Outline"
 msgstr ""
 
@@ -276,7 +279,7 @@ msgid "Details"
 msgstr ""
 
 #. translators: %s: The link's name, e.g. "Our services".
-#: includes/Blocks/Render/Column.php:209
+#: includes/Blocks/Render/Column.php:210
 #: includes/Blocks/Render/Gallery.php:322
 #, php-format
 msgid "%s (opens in a new tab)"
@@ -301,7 +304,7 @@ msgstr ""
 
 #: includes/Blocks/Render/Posts.php:463
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:21
+#: build/editor/index.js:26
 msgid "(no title)"
 msgstr ""
 
@@ -309,8 +312,31 @@ msgstr ""
 msgid "The excerpt as the Posts block shows it, at most 100 words."
 msgstr ""
 
+#. translators: %s: A whole number from 0 to 100. Keep %% for the percent sign.
+#: includes/Blocks/Render/ProgressBar.php:290
+#: build/blocks/progress-bar/index.js:3
+#, php-format,js-format
+msgid "%s%%"
+msgstr ""
+
+#: includes/Blocks/Render/ProgressBar.php:305
+#: build/blocks/progress-bar/index.js:3
+msgid "Progress"
+msgstr ""
+
 #: includes/Blocks/Render/Tab.php:60
 msgid "Tab"
+msgstr ""
+
+#. translators: %s: The table's first column headings, separated by commas.
+#: includes/Blocks/Render/Table.php:246
+#, php-format
+msgid "Table: %s"
+msgstr ""
+
+#: includes/Blocks/Render/Table.php:247
+#: build/blocks/table/index.js:1
+msgid "Table"
 msgstr ""
 
 #: includes/Settings/BackdropSettings.php:46
@@ -346,8 +372,9 @@ msgstr ""
 #: build/blocks/gallery/index.js:7
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/posts/index.js:1
+#: build/blocks/progress-bar/index.js:3
 #: build/blocks/tabs/index.js:2
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Text"
 msgstr ""
 
@@ -376,24 +403,24 @@ msgid "Pause background video"
 msgstr ""
 
 #: includes/Utilities/Carousel.php:86
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Previous slide"
 msgstr ""
 
 #: includes/Utilities/Carousel.php:87
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Next slide"
 msgstr ""
 
 #. translators: 1: The slide's position, e.g. 2. 2: The number of slides, e.g. 4.
 #: includes/Utilities/Carousel.php:89
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 #, php-format,js-format
 msgid "Slide %1$d of %2$d"
 msgstr ""
 
 #: includes/Utilities/Carousel.php:176
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "carousel"
 msgstr ""
 
@@ -436,16 +463,16 @@ msgstr ""
 #: build/blocks/column/index.js:1
 #: build/blocks/count-up/index.js:1
 #: build/editor/index.js:1
-#: build/editor/index.js:8
-#: build/editor/index.js:26
+#: build/editor/index.js:9
+#: build/editor/index.js:31
 msgid "Default"
 msgstr ""
 
 #. translators: 1: A setting, e.g. "Primary", "Link hover" or "Padding (tablet), Top". 2: Its value, e.g. "Accent", "#3a3a3a", "not set" or "24px".
 #: build/admin/index.js:2
 #: build/editor/index.js:2
-#: build/editor/index.js:3
-#: build/editor/index.js:9
+#: build/editor/index.js:4
+#: build/editor/index.js:10
 #, js-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -463,7 +490,7 @@ msgid "The see-through color behind something opened over the page. Lower opacit
 msgstr ""
 
 #: build/admin/index.js:2
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "Opacity"
 msgstr ""
 
@@ -512,7 +539,7 @@ msgid "Brand colors"
 msgstr ""
 
 #: build/admin/index.js:3
-msgid "The colors every Codexa block starts with on this site. Hover and open colors follow from them. A block's own color settings still take their place for that block."
+msgid "The colors every Codexa block starts with on this site. Hover colors, and the colors of open accordion items and selected tabs, are made from them automatically. If you set a color on a single block, that block uses its own color instead."
 msgstr ""
 
 #. translators: %s: The minimum contrast, e.g. "4.5".
@@ -589,11 +616,14 @@ msgstr ""
 
 #: build/blocks/accordion/index.js:1
 #: build/blocks/icon-list/index.js:1
-#: build/editor/index.js:8
-#: build/editor/index.js:15
+#: build/blocks/row/index.js:17
+#: build/blocks/table/index.js:1
+#: build/editor/index.js:9
 #: build/editor/index.js:16
-#: build/editor/index.js:20
-#: build/editor/index.js:26
+#: build/editor/index.js:21
+#: build/editor/index.js:24
+#: build/editor/index.js:25
+#: build/editor/index.js:31
 msgid "None"
 msgstr ""
 
@@ -643,7 +673,9 @@ msgstr ""
 #: build/blocks/gallery/index.js:7
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/posts/index.js:1
-#: build/blocks/row/index.js:19
+#: build/blocks/progress-bar/index.js:3
+#: build/blocks/row/index.js:21
+#: build/blocks/table/index.js:1
 #: build/blocks/tabs/index.js:2
 msgid "Spacing"
 msgstr ""
@@ -661,7 +693,9 @@ msgstr ""
 #: build/blocks/gallery/index.js:7
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/posts/index.js:1
-#: build/blocks/row/index.js:19
+#: build/blocks/progress-bar/index.js:3
+#: build/blocks/row/index.js:21
+#: build/blocks/table/index.js:1
 #: build/blocks/tabs/index.js:2
 msgid "Padding"
 msgstr ""
@@ -674,7 +708,9 @@ msgstr ""
 #: build/blocks/gallery/index.js:7
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/posts/index.js:1
-#: build/blocks/row/index.js:19
+#: build/blocks/progress-bar/index.js:3
+#: build/blocks/row/index.js:21
+#: build/blocks/table/index.js:1
 #: build/blocks/tabs/index.js:2
 msgid "Margin"
 msgstr ""
@@ -716,7 +752,7 @@ msgstr ""
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
 #: build/blocks/tabs/index.js:2
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Background"
 msgstr ""
 
@@ -736,7 +772,7 @@ msgstr ""
 #: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:1
 #: build/blocks/tabs/index.js:2
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Border"
 msgstr ""
 
@@ -781,9 +817,9 @@ msgid "Position"
 msgstr ""
 
 #: build/blocks/accordion/index.js:1
-#: build/editor/index.js:3
-#: build/editor/index.js:15
+#: build/editor/index.js:4
 #: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Color"
 msgstr ""
 
@@ -811,8 +847,8 @@ msgstr ""
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/posts/index.js:1
 #: build/blocks/tabs/index.js:2
-#: build/editor/index.js:16
-#: build/editor/index.js:26
+#: build/editor/index.js:21
+#: build/editor/index.js:31
 msgid "Link"
 msgstr ""
 
@@ -883,8 +919,9 @@ msgstr ""
 #: build/blocks/column/index.js:1
 #: build/blocks/count-up/index.js:1
 #: build/blocks/icon-list/index.js:1
+#: build/blocks/row/index.js:12
 #: build/blocks/tabs/index.js:2
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Left"
 msgstr ""
 
@@ -893,6 +930,7 @@ msgstr ""
 #: build/blocks/column/index.js:1
 #: build/blocks/count-up/index.js:1
 #: build/blocks/icon-list/index.js:1
+#: build/blocks/row/index.js:12
 #: build/blocks/tabs/index.js:2
 msgid "Center"
 msgstr ""
@@ -902,8 +940,9 @@ msgstr ""
 #: build/blocks/column/index.js:1
 #: build/blocks/count-up/index.js:1
 #: build/blocks/icon-list/index.js:1
+#: build/blocks/row/index.js:12
 #: build/blocks/tabs/index.js:2
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Right"
 msgstr ""
 
@@ -918,7 +957,7 @@ msgid "Left of the text"
 msgstr ""
 
 #: build/blocks/advanced-text/index.js:1
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "HTML element"
 msgstr ""
 
@@ -945,7 +984,7 @@ msgstr ""
 #: build/blocks/advanced-text/index.js:1
 #: build/blocks/button/index.js:1
 #: build/blocks/icon-list/index.js:1
-msgid "Leave empty for 1.25em: a little larger than the text, and growing with it."
+msgid "Leave empty for 1rem."
 msgstr ""
 
 #: build/blocks/advanced-text/index.js:1
@@ -981,13 +1020,26 @@ msgstr ""
 
 #: build/blocks/advanced-text/index.js:1
 #: build/blocks/icon-list/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Link hover"
 msgstr ""
 
 #: build/blocks/advanced-text/index.js:1
 #: build/blocks/button/index.js:1
 msgid "Hover icon"
+msgstr ""
+
+#: build/blocks/advanced-text/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/editor/index.js:24
+msgid "Icon background"
+msgstr ""
+
+#: build/blocks/advanced-text/index.js:1
+#: build/blocks/button/index.js:1
+msgid "Hover icon background"
 msgstr ""
 
 #: build/blocks/advanced-text/index.js:1
@@ -1002,21 +1054,21 @@ msgid "Add text…"
 msgstr ""
 
 #: build/blocks/button/index.js:1
-#: build/editor/index.js:6
-#: build/editor/index.js:15
+#: build/editor/index.js:7
+#: build/editor/index.js:16
 msgid "Small"
 msgstr ""
 
 #: build/blocks/button/index.js:1
-#: build/editor/index.js:6
-#: build/editor/index.js:15
-#: build/editor/index.js:26
+#: build/editor/index.js:7
+#: build/editor/index.js:16
+#: build/editor/index.js:31
 msgid "Medium"
 msgstr ""
 
 #: build/blocks/button/index.js:1
-#: build/editor/index.js:6
-#: build/editor/index.js:15
+#: build/editor/index.js:7
+#: build/editor/index.js:16
 msgid "Large"
 msgstr ""
 
@@ -1034,8 +1086,9 @@ msgid "Button"
 msgstr ""
 
 #: build/blocks/button/index.js:1
-#: build/blocks/row/index.js:19
-#: build/editor/index.js:16
+#: build/blocks/progress-bar/index.js:3
+#: build/blocks/row/index.js:21
+#: build/editor/index.js:21
 msgid "Size"
 msgstr ""
 
@@ -1053,7 +1106,7 @@ msgid "Hover border"
 msgstr ""
 
 #: build/blocks/button/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Border and radius"
 msgstr ""
 
@@ -1082,7 +1135,7 @@ msgstr ""
 #: build/blocks/gallery/index.js:7
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/posts/index.js:1
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "Layout"
 msgstr ""
 
@@ -1102,7 +1155,7 @@ msgid "Space between buttons"
 msgstr ""
 
 #: build/blocks/column/index.js:1
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Overlay color"
 msgstr ""
 
@@ -1111,12 +1164,12 @@ msgid "Zoom the background image"
 msgstr ""
 
 #: build/blocks/column/index.js:1
-#: build/editor/index.js:14
+#: build/editor/index.js:15
 msgid "Border color"
 msgstr ""
 
 #: build/blocks/column/index.js:1
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Overlay"
 msgstr ""
 
@@ -1149,6 +1202,7 @@ msgid "Shown when the pointer is over the column, or the keyboard reaches its li
 msgstr ""
 
 #: build/blocks/column/index.js:1
+#: build/blocks/row/index.js:18
 msgid "Full width"
 msgstr ""
 
@@ -1161,14 +1215,14 @@ msgid "Horizontal"
 msgstr ""
 
 #: build/blocks/column/index.js:1
-#: build/editor/index.js:11
-#: build/editor/index.js:16
+#: build/editor/index.js:12
+#: build/editor/index.js:21
 msgid "Top"
 msgstr ""
 
 #: build/blocks/column/index.js:1
-#: build/editor/index.js:11
-#: build/editor/index.js:16
+#: build/editor/index.js:12
+#: build/editor/index.js:21
 msgid "Bottom"
 msgstr ""
 
@@ -1202,6 +1256,15 @@ msgstr ""
 
 #: build/blocks/column/index.js:1
 msgid "Vertical alignment"
+msgstr ""
+
+#: build/blocks/column/index.js:1
+#: build/blocks/row/index.js:21
+msgid "Minimum height"
+msgstr ""
+
+#: build/blocks/column/index.js:1
+msgid "The column grows past this when its content is taller. Vertical alignment places the content inside it."
 msgstr ""
 
 #: build/blocks/column/index.js:1
@@ -1305,6 +1368,7 @@ msgid "Decimal separator"
 msgstr ""
 
 #: build/blocks/count-up/index.js:1
+#: build/blocks/progress-bar/index.js:3
 msgid "Duration (seconds)"
 msgstr ""
 
@@ -1436,6 +1500,7 @@ msgid "Caption of image %d"
 msgstr ""
 
 #: build/blocks/gallery/index.js:6
+#: build/blocks/table/index.js:1
 msgid "Add a caption"
 msgstr ""
 
@@ -1460,7 +1525,8 @@ msgstr ""
 #: build/blocks/gallery/index.js:7
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/posts/index.js:1
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
+#: build/blocks/table/index.js:1
 msgid "Columns"
 msgstr ""
 
@@ -1525,30 +1591,31 @@ msgstr ""
 
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
+#: build/blocks/progress-bar/index.js:3
 msgid "Corner radius"
 msgstr ""
 
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Shadow"
 msgstr ""
 
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Shadow color"
 msgstr ""
 
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Hover shadow"
 msgstr ""
 
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Same as normal"
 msgstr ""
 
@@ -1558,19 +1625,19 @@ msgstr ""
 
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Hover shadow color"
 msgstr ""
 
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "same as normal"
 msgstr ""
 
 #: build/blocks/gallery/index.js:7
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Customize a shadow's direction, distance, blur and spread."
 msgstr ""
 
@@ -1623,18 +1690,18 @@ msgid "List item text"
 msgstr ""
 
 #: build/blocks/icon-list/index.js:1
-#: build/editor/index.js:12
-#: build/editor/index.js:19
+#: build/editor/index.js:13
+#: build/editor/index.js:24
 msgid "Solid"
 msgstr ""
 
 #: build/blocks/icon-list/index.js:1
-#: build/editor/index.js:12
+#: build/editor/index.js:13
 msgid "Dashed"
 msgstr ""
 
 #: build/blocks/icon-list/index.js:1
-#: build/editor/index.js:12
+#: build/editor/index.js:13
 msgid "Dotted"
 msgstr ""
 
@@ -1671,6 +1738,10 @@ msgid "Hover icon, on linked items"
 msgstr ""
 
 #: build/blocks/icon-list/index.js:1
+msgid "Hover icon background, on linked items"
+msgstr ""
+
+#: build/blocks/icon-list/index.js:1
 msgid "Divider"
 msgstr ""
 
@@ -1683,10 +1754,12 @@ msgid "Across, between items one per line and between rows in columns; up and do
 msgstr ""
 
 #: build/blocks/icon-list/index.js:1
+#: build/blocks/progress-bar/index.js:1
 msgid "Line"
 msgstr ""
 
 #: build/blocks/icon-list/index.js:1
+#: build/blocks/table/index.js:1
 msgid "Line width"
 msgstr ""
 
@@ -1723,13 +1796,13 @@ msgid "Replace image"
 msgstr ""
 
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Choose image"
 msgstr ""
 
 #: build/blocks/posts/index.js:1
-#: build/editor/index.js:6
-#: build/editor/index.js:20
+#: build/editor/index.js:7
+#: build/editor/index.js:25
 msgid "Remove"
 msgstr ""
 
@@ -1885,6 +1958,136 @@ msgstr ""
 msgid "No published posts match these settings, so the page shows nothing here."
 msgstr ""
 
+#: build/blocks/progress-bar/index.js:1
+#: build/editor/index.js:24
+msgid "Circle"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Half circle"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Above the bar"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Below the bar"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Beside the label"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Inside the bar"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Add a label"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Replay"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Value"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Out of"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "The value of a full bar, 100 for a percentage. For a goal, e.g. 50 out of 80 fills 63%."
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Show label"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Label position"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Show percentage"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Percentage position"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "The bar grows to fit it. On a short bar it moves just past the fill."
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Animation"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Fill when it scrolls into view"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Five seconds at most, so the motion stops on its own. Visitors who ask for reduced motion see the full bar straight away."
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Bar"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Shape"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Thickness"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+#: build/editor/index.js:22
+msgid "Height"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "A reading progress bar, segments, several values in one bar, an icon in a circle, stripes and gradient fills."
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Space between label and bar"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Fill color"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Track"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Track color"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Label"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Label color"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Percentage"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:3
+msgid "Percentage color"
+msgstr ""
+
 #. translators: %s: A layout, e.g. "Two per line".
 #: build/blocks/row/index.js:2
 #, js-format
@@ -2001,36 +2204,52 @@ msgstr ""
 
 #: build/blocks/row/index.js:16
 #: build/editor/index.js:1
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Custom"
 msgstr ""
 
-#: build/blocks/row/index.js:16
+#. translators: %s: The theme's content width, e.g. "645px".
+#: build/blocks/row/index.js:17
+#, js-format
+msgid "None (max %s)"
+msgstr ""
+
+#. translators: %s: The theme's wide width, e.g. "1340px".
+#: build/blocks/row/index.js:18
+#, js-format
+msgid "Wide (max %s)"
+msgstr ""
+
+#: build/blocks/row/index.js:18
+msgid "Wide"
+msgstr ""
+
+#: build/blocks/row/index.js:18
 msgid "Reverse column order on tablet"
 msgstr ""
 
-#: build/blocks/row/index.js:16
+#: build/blocks/row/index.js:18
 msgid "Reverse column order on mobile"
 msgstr ""
 
 #. translators: %d: Number of columns in the Row.
-#: build/blocks/row/index.js:17
+#: build/blocks/row/index.js:19
 #, js-format
 msgid "%d column in this Row."
 msgid_plural "%d columns in this Row."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/row/index.js:17
+#: build/blocks/row/index.js:19
 msgid "One per line on desktop."
 msgstr ""
 
-#: build/blocks/row/index.js:17
+#: build/blocks/row/index.js:19
 msgid "All side by side on desktop."
 msgstr ""
 
 #. translators: %d: Number of columns side by side on desktop, 2 or more.
-#: build/blocks/row/index.js:18
+#: build/blocks/row/index.js:20
 #, js-format
 msgid "%d goes across on desktop."
 msgid_plural "%d go across on desktop."
@@ -2038,55 +2257,231 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of columns left over, which continue on the next lines.
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 #, js-format
 msgid "%d more continues on the line below."
 msgid_plural "%d more continue on the lines below."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "How many fit across on desktop. Extra columns wrap below; none are removed."
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "Add column"
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "Equal height"
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
+msgid "Columns side by side match the tallest. Where they stack, each keeps its own height."
+msgstr ""
+
+#: build/blocks/row/index.js:21
 msgid "Column gap"
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "Row gap"
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
+msgid "Row width"
+msgstr ""
+
+#: build/blocks/row/index.js:21
+msgid "How far the row reaches across the page."
+msgstr ""
+
+#: build/blocks/row/index.js:21
 msgid "Content width"
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "Custom width"
 msgstr ""
 
-#: build/blocks/row/index.js:19
-msgid "Minimum height"
+#: build/blocks/row/index.js:21
+msgid "Content position"
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
+msgid "Where the columns sit when they're narrower than the row."
+msgstr ""
+
+#: build/blocks/row/index.js:21
 msgid "HTML"
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "Section name"
 msgstr ""
 
-#: build/blocks/row/index.js:19
+#: build/blocks/row/index.js:21
 msgid "Optional. Screen readers announce it and list the Row among the page's landmarks, e.g. Pricing. Leave out words like section: they announce the kind of landmark themselves."
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Between rows"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Around every cell"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Around the table only"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Scroll sideways"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Stack rows"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Header cell"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Body cell"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Footer cell"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "How many columns and rows? You can add and remove them later from the toolbar."
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Rows"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Create table"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Insert row before"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Insert row after"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Delete row"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Insert column before"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Insert column after"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Delete column"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Heading"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Align column"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Edit table"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Header row"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Footer row"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "First column as row headings"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Caption"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "A title for the table, also read by screen readers."
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Equal column widths"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "On small screens"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Stack rows shows each row as a card, with its column headings beside the values."
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Stacking needs a header row for each cell's label. Without one, the table scrolls."
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Sorting by any column, a search box and a header row that stays in view."
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Lines"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Striped rows"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Cell padding"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Header"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Header background"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Header text"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Row background"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Row text"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Stripes"
+msgstr ""
+
+#: build/blocks/table/index.js:1
+msgid "Stripe background"
 msgstr ""
 
 #. translators: %d: tab number.
@@ -2196,745 +2591,805 @@ msgid "Add tab"
 msgstr ""
 
 #: build/editor/index.js:1
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "not set"
 msgstr ""
 
+#. translators: 1: A gradient color's number, e.g. 1. 2: Its position on the gradient, e.g. "50%".
 #: build/editor/index.js:3
+#, js-format
+msgid "Color %1$d at %2$s"
+msgstr ""
+
+#: build/editor/index.js:4
 msgid "How much of the page shows through. Empty uses the site default."
 msgstr ""
 
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "Desktop"
 msgstr ""
 
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "Tablet"
 msgstr ""
 
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "Mobile"
 msgstr ""
 
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "Device"
 msgstr ""
 
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "desktop"
 msgstr ""
 
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "tablet"
 msgstr ""
 
-#: build/editor/index.js:3
+#: build/editor/index.js:4
 msgid "mobile"
 msgstr ""
 
 #. translators: 1: Setting name, e.g. "Padding". 2: Device name, e.g. "desktop".
-#: build/editor/index.js:4
+#: build/editor/index.js:5
 #, js-format
 msgid "%1$s: use the %2$s value"
 msgstr ""
 
 #. translators: 1: Setting name, e.g. "Padding". 2: Device name, e.g. "tablet".
-#: build/editor/index.js:5
+#: build/editor/index.js:6
 #, js-format
 msgctxt "setting name (device name)"
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: build/editor/index.js:5
+#: build/editor/index.js:6
 msgid "Image"
 msgstr ""
 
-#: build/editor/index.js:5
+#: build/editor/index.js:6
 msgid "Drag the circle to the part of the image that stays visible when it is cropped."
 msgstr ""
 
-#: build/editor/index.js:5
+#: build/editor/index.js:6
 msgid "Choose an image. A video goes in the Video setting."
 msgstr ""
 
 #. translators: %s: Setting label with its device, e.g. "Image (mobile)".
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 #, js-format
 msgid "%s: choose an image"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Replace"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "No image on this device"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Plays muted and looped on desktop and tablet. Phones, and visitors who prefer less motion, see the background image instead, so set one too. A short, small file loads fastest."
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Video"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Choose an MP4 or WebM video."
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Choose video"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "spacing size"
 msgid "XS"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Extra small"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "spacing size"
 msgid "SM"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "spacing size"
 msgid "MD"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "spacing size"
 msgid "LG"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "spacing size"
 msgid "XL"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Extra large"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "font size"
 msgid "XS"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "font size"
 msgid "SM"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "font size"
 msgid "MD"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "font size"
 msgid "LG"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "font size"
 msgid "XL"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgctxt "font size"
 msgid "2XL"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Huge"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Pill"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Pixels (px)"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Relative to the site's font size (rem)"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Relative to this text's font size (em)"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Percent (%)"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Percent of the screen's width (vw)"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:7
 msgid "Percent of the screen's height (vh)"
 msgstr ""
 
 #. translators: %s: Setting label, e.g. "Minimum height".
-#: build/editor/index.js:7
+#: build/editor/index.js:8
 #, js-format
 msgid "%s unit"
 msgstr ""
 
 #. translators: %s: The current size, e.g. "clamp(1rem, 4vw, 3rem)".
-#: build/editor/index.js:8
+#: build/editor/index.js:9
 #, js-format
 msgid "Now %s. Set a size to replace it."
 msgstr ""
 
-#: build/editor/index.js:9
+#: build/editor/index.js:10
 msgid "default"
 msgstr ""
 
 #. translators: 1: A size's short name, e.g. "SM". 2: Its full name, e.g. "Small".
-#: build/editor/index.js:10
+#: build/editor/index.js:11
 #, js-format
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:11
 msgid "Custom size"
 msgstr ""
 
 #. translators: %s: Setting with its device, e.g. "Padding (tablet), Top".
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 #, js-format
 msgid "%s, custom size"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "All sides"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Set all sides together"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Set each side"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Top left"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Top right"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Bottom right"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Bottom left"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "All corners"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Set all corners together"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Set each corner"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Top and bottom"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Left and right"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Set top and bottom together, and left and right together"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Set left and right together"
 msgstr ""
 
-#: build/editor/index.js:11
+#: build/editor/index.js:12
 msgid "Set top and bottom together"
 msgstr ""
 
 #. translators: 1: Setting name with its device, e.g. "Padding (tablet)". 2: Side or corner, e.g. "Top and bottom".
-#: build/editor/index.js:12
+#: build/editor/index.js:13
 #, js-format
 msgid "%1$s, %2$s"
 msgstr ""
 
-#: build/editor/index.js:12
+#: build/editor/index.js:13
 msgid "Double"
 msgstr ""
 
 #. translators: %s: The value used when nothing is chosen, e.g. "Solid".
-#: build/editor/index.js:13
-#: build/editor/index.js:16
+#: build/editor/index.js:14
+#: build/editor/index.js:21
 #, js-format
 msgid "Default (%s)"
 msgstr ""
 
 #. translators: %s: A border style, e.g. "Dashed".
-#: build/editor/index.js:14
+#: build/editor/index.js:15
 #, js-format
 msgid "Border style: %s"
 msgstr ""
 
-#: build/editor/index.js:14
+#: build/editor/index.js:15
 msgid "Border style"
 msgstr ""
 
 #. translators: %s: Setting name with its device, e.g. "Border (tablet)".
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 #, js-format
 msgid "%s width"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Solid Color"
 msgstr ""
 
-#: build/editor/index.js:15
 #: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Gradient"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Overlay gradient"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Overlay opacity (%)"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Available in Pro"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Pro"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "Learn more"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:16
 msgid "the shadow's own color"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:16
+msgid "Text contrast over this background can't be measured, because the image is on another site."
+msgstr ""
+
+#: build/editor/index.js:16
+msgid "Text contrast over this background can't be measured, because the image didn't load."
+msgstr ""
+
+#: build/editor/index.js:16
+msgid "Text contrast over this background can't be measured, because of how its gradient is written."
+msgstr ""
+
+#: build/editor/index.js:16
+msgid "Text contrast over this background can't be measured until the video loads."
+msgstr ""
+
+#. translators: %s: A contrast ratio, e.g. "4.5".
+#: build/editor/index.js:17
+#, js-format
+msgid "%s:1"
+msgstr ""
+
+#. translators: 1: The start of the text, e.g. "A home, and a future…". 2: Its contrast, e.g. "2.8:1". 3: The contrast it needs, e.g. "4.5:1".
+#: build/editor/index.js:18
+#, js-format
+msgid "Text is hard to read over this background. “%1$s” has %2$s contrast and needs at least %3$s."
+msgstr ""
+
+#. translators: %d: How many other pieces of text are also hard to read.
+#: build/editor/index.js:19
+#, js-format
+msgid "%d other piece of text is too."
+msgid_plural "%d other pieces of text are too."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/editor/index.js:19
+msgid "Try a stronger overlay, a different text color or another image."
+msgstr ""
+
+#. translators: %s: The lowest contrast of the text, e.g. "7.2:1".
+#: build/editor/index.js:20
+#, js-format
+msgid "Text contrast over this background: at least %s."
+msgstr ""
+
+#: build/editor/index.js:20
 msgid "Cover"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:20
 msgid "Contain"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:20
 msgid "Original size"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:20
 msgid "No repeat"
 msgstr ""
 
-#: build/editor/index.js:15
-#: build/editor/index.js:16
+#: build/editor/index.js:20
+#: build/editor/index.js:21
 msgid "Repeat"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:20
 msgid "Scrolls with the page"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:20
 msgid "Fixed"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:20
 msgid "Hide on desktop"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:20
 msgid "Hide on tablet"
 msgstr ""
 
-#: build/editor/index.js:15
+#: build/editor/index.js:20
 msgid "Hide on mobile"
 msgstr ""
 
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Border, radius and shadow"
 msgstr ""
 
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Radius"
 msgstr ""
 
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Background color"
 msgstr ""
 
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Background gradient"
 msgstr ""
 
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Attachment"
 msgstr ""
 
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Visibility"
 msgstr ""
 
-#: build/editor/index.js:16
+#: build/editor/index.js:21
 msgid "Shown while the pointer is over the block, and while its link has keyboard focus."
 msgstr ""
 
 #. translators: %s: An edge, "Top" or "Bottom".
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 #, js-format
 msgid "%s divider color"
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "white, the default"
 msgstr ""
 
-#: build/editor/index.js:17
-msgid "Height"
-msgstr ""
-
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Without one, it grows with the screen, from 3rem to 6rem."
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Stretch (%)"
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Wider than the block makes the shape gentler. The middle part shows."
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Flip horizontally"
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Invert"
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "The shape the other way around, a dip instead of a rise."
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "In front of the content"
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Drawn over the columns instead of behind them."
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "Dividers"
 msgstr ""
 
-#: build/editor/index.js:17
+#: build/editor/index.js:22
 msgid "More shapes, and a gentle drift animation."
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Arrows"
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Buttons that move to the previous and next slide."
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Dots"
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "One for each slide, the items in view at once, to jump to it."
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Play the slides on their own or fade between them."
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Settings"
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Styles"
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Advanced"
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
+msgid "A circle behind the icon. Set its color under Styles → Colors."
+msgstr ""
+
+#: build/editor/index.js:24
+msgid "Circle padding"
+msgstr ""
+
+#: build/editor/index.js:24
+msgid "The room between the icon and the edge of the circle. Leave empty for a third of the icon's size."
+msgstr ""
+
+#: build/editor/index.js:24
 msgid "Search icons"
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Icon style"
 msgstr ""
 
-#: build/editor/index.js:19
+#: build/editor/index.js:24
 msgid "Icon set"
 msgstr ""
 
 #. translators: %d: Number of icons shown.
-#: build/editor/index.js:20
+#: build/editor/index.js:25
 #, js-format
 msgid "%d icon"
 msgid_plural "%d icons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/editor/index.js:20
+#: build/editor/index.js:25
 msgid "No icons match."
 msgstr ""
 
-#: build/editor/index.js:20
+#: build/editor/index.js:25
 msgid "Choose an icon"
 msgstr ""
 
-#: build/editor/index.js:20
+#: build/editor/index.js:25
 msgid "URL"
 msgstr ""
 
-#: build/editor/index.js:20
+#: build/editor/index.js:25
 msgid "Email"
 msgstr ""
 
-#: build/editor/index.js:20
+#: build/editor/index.js:25
 msgid "Phone"
 msgstr ""
 
-#: build/editor/index.js:20
+#: build/editor/index.js:25
 msgid "Section on this page"
 msgstr ""
 
 #. translators: 1: A link address. 2: Its kind, e.g. "Email".
-#: build/editor/index.js:21
+#: build/editor/index.js:26
 #, js-format
 msgctxt "link address (link kind)"
 msgid "%1$s (%2$s)"
 msgstr ""
 
 #. translators: %d: Number of search results.
-#: build/editor/index.js:22
+#: build/editor/index.js:27
 #, js-format
 msgid "%d result found, use up and down arrow keys to navigate."
 msgid_plural "%d results found, use up and down arrow keys to navigate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/editor/index.js:22
+#: build/editor/index.js:27
 msgid "No results."
 msgstr ""
 
 #. translators: %d: Post ID.
-#: build/editor/index.js:23
+#: build/editor/index.js:28
 #, js-format
 msgid "Post %d"
 msgstr ""
 
-#: build/editor/index.js:23
+#: build/editor/index.js:28
 msgid "Paste a URL, email address or phone number, or type a title to search this site."
 msgstr ""
 
 #. translators: %s: The typed address and its kind, e.g. "name@example.com (Email)".
-#: build/editor/index.js:24
+#: build/editor/index.js:29
 #, js-format
 msgid "%s: saved when you press Enter or leave the field."
 msgstr ""
 
-#: build/editor/index.js:24
+#: build/editor/index.js:29
 msgid "Keep typing: this isn't a whole address yet, so it isn't saved."
 msgstr ""
 
-#: build/editor/index.js:24
+#: build/editor/index.js:29
 msgid "Searching…"
 msgstr ""
 
-#: build/editor/index.js:24
+#: build/editor/index.js:29
 msgid "No published posts match. To link to another site, type the whole address."
 msgstr ""
 
-#: build/editor/index.js:24
+#: build/editor/index.js:29
 msgid "Choose a result to link to it. Text typed here isn't saved on its own."
 msgstr ""
 
 #. translators: %s: Post type name, e.g. "Page".
-#: build/editor/index.js:25
+#: build/editor/index.js:30
 #, js-format
 msgid "Linked to this %s. The link updates if its address changes."
 msgstr ""
 
 #. translators: %s: The address and its kind, e.g. "name@example.com (Email)".
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 #, js-format
 msgid "Linked to %s."
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Optional: the HTML anchor of a block on the linked page, e.g. pricing. The link opens the page at that block."
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Optional: the ID of a section on that page, e.g. pricing. It's added to the address as #pricing."
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Optional: the HTML anchor of a block on this page, e.g. pricing. The link scrolls to that block."
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Link to"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Jump to a section"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Open in a new tab"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Mark as nofollow"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Mark as sponsored"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Edit link"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Remove link"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Done"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Thin"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Extra light"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Light"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Regular"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Semibold"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Bold"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Extra bold"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Black"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Uppercase"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Lowercase"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Capitalize"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Font size"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Font weight"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Line height"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Letter spacing"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Letter case"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Original"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Square (1:1)"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Landscape (3:2)"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Landscape (4:3)"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Wide (16:9)"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Portrait (2:3)"
 msgstr ""
 
-#: build/editor/index.js:26
+#: build/editor/index.js:31
 msgid "Portrait (3:4)"
 msgstr ""
 
@@ -3142,6 +3597,7 @@ msgid "statistic"
 msgstr ""
 
 #: build/blocks/count-up/block.json
+#: build/blocks/progress-bar/block.json
 msgctxt "block keyword"
 msgid "animated"
 msgstr ""
@@ -3202,12 +3658,12 @@ msgstr ""
 
 #: build/blocks/icon-list-item/block.json
 msgctxt "block title"
-msgid "Icon List Item"
+msgid "List Item"
 msgstr ""
 
 #: build/blocks/icon-list-item/block.json
 msgctxt "block description"
-msgid "One item of an Icon List: its text, and its own icon or link when it needs one."
+msgid "One item of a List with Icons: its text, and its own icon or link when it needs one."
 msgstr ""
 
 #: build/blocks/icon-list-item/block.json
@@ -3217,7 +3673,7 @@ msgstr ""
 
 #: build/blocks/icon-list/block.json
 msgctxt "block title"
-msgid "Icon List"
+msgid "List with Icons"
 msgstr ""
 
 #: build/blocks/icon-list/block.json
@@ -3285,6 +3741,46 @@ msgctxt "block keyword"
 msgid "pages"
 msgstr ""
 
+#: build/blocks/progress-bar/block.json
+msgctxt "block title"
+msgid "Progress Bar"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block description"
+msgid "A bar or circle that fills as it scrolls into view, with a label and the percentage. For skills, goals and results."
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "progress"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "bar"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "circle"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "skill"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "percent"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "goal"
+msgstr ""
+
 #: build/blocks/row/block.json
 msgctxt "block title"
 msgid "Row"
@@ -3296,6 +3792,7 @@ msgid "Columns side by side, up to six per line; more columns continue on the ne
 msgstr ""
 
 #: build/blocks/row/block.json
+#: build/blocks/table/block.json
 msgctxt "block keyword"
 msgid "columns"
 msgstr ""
@@ -3313,6 +3810,41 @@ msgstr ""
 #: build/blocks/tab/block.json
 msgctxt "block description"
 msgid "One tab of a Tabs block: its label, and the content that shows when it is selected."
+msgstr ""
+
+#: build/blocks/table/block.json
+msgctxt "block title"
+msgid "Table"
+msgstr ""
+
+#: build/blocks/table/block.json
+msgctxt "block description"
+msgid "Rows and columns of text with a header row, striped rows and lines, that scroll sideways or stack on small screens. For prices, specs, schedules and comparisons."
+msgstr ""
+
+#: build/blocks/table/block.json
+msgctxt "block keyword"
+msgid "table"
+msgstr ""
+
+#: build/blocks/table/block.json
+msgctxt "block keyword"
+msgid "rows"
+msgstr ""
+
+#: build/blocks/table/block.json
+msgctxt "block keyword"
+msgid "pricing"
+msgstr ""
+
+#: build/blocks/table/block.json
+msgctxt "block keyword"
+msgid "comparison"
+msgstr ""
+
+#: build/blocks/table/block.json
+msgctxt "block keyword"
+msgid "data"
 msgstr ""
 
 #: build/blocks/tabs/block.json

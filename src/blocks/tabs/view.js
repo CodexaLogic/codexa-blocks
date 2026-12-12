@@ -53,6 +53,8 @@ function setUp(root) {
 
 			tabs[position].setAttribute("aria-selected", String(open));
 			tabs[position].tabIndex = open ? 0 : -1;
+			// Only the open panel is a tab stop.
+			panel.tabIndex = open ? 0 : -1;
 
 			if (open) {
 				panel.removeAttribute("hidden");

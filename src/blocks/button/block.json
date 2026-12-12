@@ -90,6 +90,20 @@
 		"iconHoverColor": {
 			"type": "string"
 		},
+		"iconBackground": {
+			"type": "string",
+			"enum": ["none", "circle"],
+			"default": "none"
+		},
+		"iconBackgroundColor": {
+			"type": "string"
+		},
+		"iconBackgroundHoverColor": {
+			"type": "string"
+		},
+		"iconBackgroundPadding": {
+			"type": "object"
+		},
 		"iconSize": {
 			"type": "object"
 		},

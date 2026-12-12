@@ -77,6 +77,7 @@ final class Button {
 			$styles->classNames(),
 			'is-size-' . $size,
 			$iconHtml !== '' ? ($atEnd ? 'has-icon-end' : 'has-icon-start') : '',
+			$iconHtml !== '' ? Icons::backgroundClass($attributes) : '',
 			($attributes['fullWidthOnMobile'] ?? false) === true ? 'is-full-width-on-mobile' : '',
 			...DesignStyles::hiddenClasses($attributes),
 		]);
@@ -139,6 +140,9 @@ final class Button {
 			->box('button-padding', $attributes['buttonPadding'] ?? [], $length)
 			->add('button-icon-color', $single('iconColor'), $color)
 			->add('button-icon-hover-color', $single('iconHoverColor'), $color)
+			->add('button-icon-background', $single('iconBackgroundColor'), $color)
+			->add('button-icon-hover-background', $single('iconBackgroundHoverColor'), $color)
+			->add('button-icon-circle-padding', $attributes['iconBackgroundPadding'] ?? [], $length)
 			->add('button-icon-size', $attributes['iconSize'] ?? [], $length);
 
 		TypographyStyles::apply($styles, 'button', $attributes['buttonTypography'] ?? null);

@@ -30,7 +30,9 @@ const SCOPE = "codexa-blocks";
 const KEY = "inspectorTab";
 
 /**
- * A tab's title, its icon above its name.
+ * A tab's title, its icon above its name. Its own wrapper stacks them,
+ * whatever WordPress puts around a tab's title (WordPress 7.2 adds a label
+ * span inside the button).
  *
  * @param {Object} props      Component props.
  * @param {Object} props.icon An icon from WordPress's icon library.
@@ -39,10 +41,10 @@ const KEY = "inspectorTab";
  */
 function TabTitle({ icon, name }) {
 	return (
-		<>
+		<span className="codexa-inspector-tabs__title">
 			<Icon icon={icon} size={20} />
 			<span>{name}</span>
-		</>
+		</span>
 	);
 }
 

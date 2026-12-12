@@ -1,0 +1,192 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "codexa-blocks/table",
+	"title": "Table",
+	"category": "codexa-blocks",
+	"description": "Rows and columns of text with a header row, striped rows and lines, that scroll sideways or stack on small screens. For prices, specs, schedules and comparisons.",
+	"keywords": ["table", "rows", "columns", "pricing", "comparison", "data"],
+	"textdomain": "codexa-blocks",
+	"attributes": {
+		"anchor": {
+			"type": "string"
+		},
+		"head": {
+			"type": "array",
+			"default": []
+		},
+		"body": {
+			"type": "array",
+			"default": []
+		},
+		"foot": {
+			"type": "array",
+			"default": []
+		},
+		"columnAlign": {
+			"type": "array",
+			"default": []
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"default": false
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"showCaption": {
+			"type": "boolean",
+			"default": false
+		},
+		"fixedLayout": {
+			"type": "boolean",
+			"default": false
+		},
+		"mobileLayout": {
+			"type": "string",
+			"enum": ["scroll", "stack"],
+			"default": "scroll"
+		},
+		"striped": {
+			"type": "boolean",
+			"default": true
+		},
+		"lines": {
+			"type": "string",
+			"enum": ["all", "rows", "outer", "none"],
+			"default": "rows"
+		},
+		"lineWidth": {
+			"type": "object"
+		},
+		"cellPadding": {
+			"type": "object"
+		},
+		"lineColor": {
+			"type": "string"
+		},
+		"headerBackground": {
+			"type": "string"
+		},
+		"headerColor": {
+			"type": "string"
+		},
+		"bodyBackground": {
+			"type": "string"
+		},
+		"bodyColor": {
+			"type": "string"
+		},
+		"stripeColor": {
+			"type": "string"
+		},
+		"headerTypography": {
+			"type": "object"
+		},
+		"bodyTypography": {
+			"type": "object"
+		},
+		"captionColor": {
+			"type": "string"
+		},
+		"padding": {
+			"type": "object"
+		},
+		"margin": {
+			"type": "object"
+		},
+		"backgroundColor": {
+			"type": "string"
+		},
+		"backgroundGradient": {
+			"type": "string"
+		},
+		"borderWidth": {
+			"type": "object"
+		},
+		"borderStyle": {
+			"type": "string",
+			"enum": ["solid", "dashed", "dotted", "double"]
+		},
+		"borderColor": {
+			"type": "string"
+		},
+		"borderRadius": {
+			"type": "object"
+		},
+		"backgroundImage": {
+			"type": "object"
+		},
+		"backgroundPosition": {
+			"type": "object"
+		},
+		"backgroundSize": {
+			"type": "string",
+			"enum": ["cover", "contain", "auto"]
+		},
+		"backgroundRepeat": {
+			"type": "string",
+			"enum": ["no-repeat", "repeat"]
+		},
+		"backgroundAttachment": {
+			"type": "string",
+			"enum": ["scroll", "fixed"]
+		},
+		"overlayColor": {
+			"type": "object"
+		},
+		"overlayGradient": {
+			"type": "object"
+		},
+		"overlayOpacity": {
+			"type": "object"
+		},
+		"hideOn": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false
+	},
+	"example": {
+		"attributes": {
+			"head": [
+				{
+					"cells": [
+						{ "content": "Plan" },
+						{ "content": "Price" },
+						{ "content": "Storage" }
+					]
+				}
+			],
+			"body": [
+				{
+					"cells": [
+						{ "content": "Starter" },
+						{ "content": "$9" },
+						{ "content": "10 GB" }
+					]
+				},
+				{
+					"cells": [
+						{ "content": "Team" },
+						{ "content": "$29" },
+						{ "content": "100 GB" }
+					]
+				},
+				{
+					"cells": [
+						{ "content": "Business" },
+						{ "content": "$79" },
+						{ "content": "1 TB" }
+					]
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": ["codexa-blocks-common", "file:./style-index.css"]
+}

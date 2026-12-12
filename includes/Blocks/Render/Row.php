@@ -54,6 +54,18 @@ final class Row {
 	private const CONTENT_WIDTHS = ['wide', 'content', 'full', 'custom'];
 
 	/**
+	 * Where a grid narrower than the band sits, and the inline margins that
+	 * put it there. Must match CONTENT_MARGINS in edit.jsx.
+	 *
+	 * @var array<string, string>
+	 */
+	private const CONTENT_MARGINS = [
+		'start'  => '0 auto',
+		'center' => 'auto',
+		'end'    => 'auto 0',
+	];
+
+	/**
 	 * Vertical alignments the editor offers.
 	 *
 	 * @var string[]
@@ -76,6 +88,14 @@ final class Row {
 	 * @var string[]
 	 */
 	private const LINE_ALIGNS = ['stretch', 'start', 'center', 'end'];
+
+	/**
+	 * The heights equalLines() gives the Row's lines. Must match
+	 * LINE_HEIGHT_VALUES in edit.jsx.
+	 *
+	 * @var string[]
+	 */
+	private const LINE_HEIGHTS = ['1fr', 'auto'];
 
 	/**
 	 * Renders the block.
@@ -107,6 +127,7 @@ final class Row {
 			->add('column-gap', $attributes['columnGap'] ?? [], [Style::class, 'length'])
 			->add('row-gap', $attributes['rowGap'] ?? [], [Style::class, 'length'])
 			->add('content-width', $contentWidth === 'custom' ? ($attributes['customContentWidth'] ?? []) : [], [Style::class, 'length'])
+			->add('content-position', $contentWidth === 'full' ? [] : ($attributes['contentPosition'] ?? []), static fn(mixed $value): string => is_string($value) ? (self::CONTENT_MARGINS[$value] ?? '') : '')
 			->add('reverse', $reverse, [Style::class, 'flag']);
 
 		$columns       = $this->hiddenColumns($block);
@@ -125,6 +146,11 @@ final class Row {
 				'align-content',
 				$this->lineAlignment($attributes['columnLayout'] ?? [], $columns, $verticalAlign, !empty($attributes['equalHeight'])),
 				static fn($value): string => Style::oneOf($value, self::LINE_ALIGNS)
+			)
+			->add(
+				'auto-rows',
+				$this->equalLines($attributes['columnLayout'] ?? [], !empty($attributes['equalHeight'])),
+				static fn($value): string => Style::oneOf($value, self::LINE_HEIGHTS)
 			);
 
 		$innerClasses = [
@@ -244,6 +270,36 @@ final class Row {
 		}
 
 		return $alignment;
+	}
+
+	/**
+	 * The height of the Row's lines on each device, for Equal height: '1fr',
+	 * equal lines, where columns sit side by side, and 'auto' where they
+	 * stack one per line, so each stacked column keeps its own height. ''
+	 * where it matches the next larger device. Mirrors equalLines() in
+	 * layouts.js.
+	 *
+	 * @param  mixed                 $layouts     Saved columnLayout, a grid template per device.
+	 * @param  bool                  $equalHeight Whether the columns are equal height.
+	 * @return array<string, string> grid-auto-rows per device ('1fr', 'auto' or ''), empty without Equal height.
+	 */
+	private function equalLines(mixed $layouts, bool $equalHeight): array {
+		if (!$equalHeight) {
+			return [];
+		}
+
+		$lines    = [];
+		$previous = 'auto';
+
+		foreach (array_keys(ResponsiveStyles::DEVICES) as $device) {
+			$template = Style::gridTemplate(ResponsiveStyles::effectiveValue($layouts, $device));
+			$current  = $template !== '' && substr_count($template, ' ') > 0 ? '1fr' : 'auto';
+
+			$lines[$device] = $current === $previous ? '' : $current;
+			$previous       = $current;
+		}
+
+		return $lines;
 	}
 
 	/**

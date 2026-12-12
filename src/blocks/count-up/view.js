@@ -11,7 +11,8 @@
  *
  * Loaded by block.json "viewScript", only on pages that contain the block.
  */
-import { animateCount, formatNumber, prefersReducedMotion } from "./counter.js";
+import { animateCount, formatNumber } from "../../common/js/counter.js";
+import { prefersReducedMotion, whenInView } from "../../common/js/motion.js";
 
 const NUMBER = ".wp-block-codexa-blocks-count-up__number";
 const VALUE = ".wp-block-codexa-blocks-count-up__value";
@@ -66,33 +67,10 @@ function init() {
 		return;
 	}
 
-	const observer = new window.IntersectionObserver(
-		(entries) => {
-			for (const entry of entries) {
-				if (!entry.isIntersecting) {
-					continue;
-				}
+	const ready = numbers.filter((number) => number.querySelector(VALUE));
 
-				observer.unobserve(entry.target);
-
-				const value = entry.target.querySelector(VALUE);
-
-				animateCount(value, {
-					...readOptions(entry.target),
-					finalText: value.dataset.finalText,
-				});
-			}
-		},
-		{ threshold: 0.25 }
-	);
-
-	for (const number of numbers) {
+	for (const number of ready) {
 		const value = number.querySelector(VALUE);
-
-		if (!value) {
-			continue;
-		}
-
 		const options = readOptions(number);
 
 		addAccessibleCopy(number);
@@ -104,8 +82,16 @@ function init() {
 			options.decimalSeparator,
 			options.thousandsSeparator
 		);
-		observer.observe(number);
 	}
+
+	whenInView(ready, (number) => {
+		const value = number.querySelector(VALUE);
+
+		animateCount(value, {
+			...readOptions(number),
+			finalText: value.dataset.finalText,
+		});
+	});
 }
 
 if (document.readyState === "loading") {

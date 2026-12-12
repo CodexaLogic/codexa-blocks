@@ -43,7 +43,7 @@ $sides: (top, right, bottom, left);
 	// its own; with its own color and no hover color, it keeps it on hover.
 	--codexa-btn-icon-color: currentcolor;
 	--codexa-btn-icon-hover-color: var(--codexa-btn-icon-color);
-	--codexa-btn-icon-size: 1.25em;
+	--codexa-btn-icon-size: 1rem;
 
 	@include typography-defaults(--codexa-btn);
 
@@ -143,6 +143,18 @@ $sides: (top, right, bottom, left);
 	--codexa-btn-icon-hover-color
 );
 @include device-variable("button-icon-size", --codexa-btn-icon-size);
+@include device-variable(
+	"button-icon-background",
+	--codexa-btn-icon-background
+);
+@include device-variable(
+	"button-icon-hover-background",
+	--codexa-btn-icon-hover-background
+);
+@include device-variable(
+	"button-icon-circle-padding",
+	--codexa-btn-icon-circle-padding
+);
 @include corner-variables("button-border-radius", --codexa-btn-corner);
 @include typography-variables("button", --codexa-btn);
 
@@ -273,6 +285,22 @@ button#{$button} {
 	color: var(--codexa-btn-icon-hover-color);
 }
 
+// Icon background: Circle.
+#{$button}.has-icon-circle #{$button}__icon {
+	@include icon-circle(
+		--codexa-btn-icon-size,
+		--codexa-btn-icon-background,
+		--codexa-btn-icon-circle-padding
+	);
+}
+
+#{$button}.has-icon-circle:is(:hover, :focus-visible) #{$button}__icon {
+	background: var(
+		--codexa-btn-icon-hover-background,
+		var(--codexa-icon-circle)
+	);
+}
+
 // Arrows point the way the text reads.
 #{$button}__icon.is-directional:dir(rtl) {
 	transform: scaleX(-1);
@@ -293,7 +321,9 @@ button#{$button} {
 	}
 
 	#{$button}__icon {
-		transition: color var(--codexa-transition-fast);
+		transition:
+			background-color var(--codexa-transition-fast),
+			color var(--codexa-transition-fast);
 	}
 
 	#{$button}.is-style-underline::after {

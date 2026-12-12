@@ -9,13 +9,14 @@ import { BaseControl, ColorPalette } from "@wordpress/components";
 import { useColorPalette } from "../hooks/use-color-palette.js";
 
 /**
- * @param {Object}                            props          Component props.
- * @param {string}                            props.label    Setting label, e.g. "Text".
- * @param {string|undefined}                  props.value    Saved color.
- * @param {(value: string|undefined) => void} props.onChange Receives the color to save, or undefined to clear it.
+ * @param {Object}                            props             Component props.
+ * @param {string}                            props.label       Setting label, e.g. "Text".
+ * @param {string|undefined}                  props.value       Saved color.
+ * @param {(value: string|undefined) => void} props.onChange    Receives the color to save, or undefined to clear it.
+ * @param {boolean}                           [props.clearable] Whether the palette offers Clear (true by default).
  * @return {Element} The control.
  */
-export function ColorControl({ label, value, onChange }) {
+export function ColorControl({ label, value, onChange, clearable = true }) {
 	const { origins, allowCustom, toShown, toSaved } = useColorPalette();
 
 	return (
@@ -29,7 +30,7 @@ export function ColorControl({ label, value, onChange }) {
 				onChange={(color) => onChange(toSaved(color))}
 				disableCustomColors={!allowCustom}
 				enableAlpha
-				clearable
+				clearable={clearable}
 			/>
 		</fieldset>
 	);

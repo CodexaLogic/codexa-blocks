@@ -323,6 +323,36 @@ export function lineAlignment(layouts, count, vertical, equalHeight) {
 }
 
 /**
+ * The height of the Row's lines on each device, for Equal height: "1fr",
+ * equal lines, where columns sit side by side, and "auto" where they stack
+ * one per line, so each stacked column keeps its own height. "" where it
+ * matches the next larger device. Mirrors Row::equalLines() in PHP.
+ *
+ * @param {Object}  layouts     Grid template per device ({ desktop, tablet, mobile }).
+ * @param {boolean} equalHeight Whether the columns are equal height.
+ * @return {Object} grid-auto-rows per device ("1fr", "auto" or ""), empty without Equal height.
+ */
+export function equalLines(layouts, equalHeight) {
+	const lines = {};
+
+	if (!equalHeight) {
+		return lines;
+	}
+
+	let previous = "auto";
+
+	for (const { key } of DEVICES) {
+		const template = cssGridTemplate(effectiveValue(layouts, key));
+		const current = template && trackCount(template) > 1 ? "1fr" : "auto";
+
+		lines[key] = current === previous ? "" : current;
+		previous = current;
+	}
+
+	return lines;
+}
+
+/**
  * Names a stretched choice, e.g. "Two per line, first column full width".
  *
  * @param {string}  fill   "first" or "last".

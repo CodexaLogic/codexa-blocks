@@ -82,6 +82,7 @@ final class Column {
 		$styles = (new ResponsiveStyles())
 			->box('padding', $attributes['padding'] ?? [], [Style::class, 'length'])
 			->box('margin', $attributes['margin'] ?? [], [Style::class, 'length'])
+			->add('min-height', $attributes['minHeight'] ?? [], [Style::class, 'length'])
 			->add('text-align', $attributes['textAlign'] ?? [], static fn($value): string => Style::oneOf($value, self::TEXT_ALIGNS))
 			->add('content-align', $attributes['contentAlign'] ?? [], static fn($value): string => Style::oneOf($value, self::CONTENT_ALIGNS));
 

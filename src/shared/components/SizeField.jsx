@@ -1,6 +1,7 @@
 /**
  * Compact size field showing the device's value, such as "SM" or "24px".
- * Opens a preset picker with resolved sizes and None or Default first,
+ * Opens a preset picker with resolved sizes (a fluid size as its range,
+ * from sizeLabel()) and None or Default first,
  * followed by a custom number and unit control.
  *
  * Used for preset sizes in LengthControl and for each side or corner
@@ -20,7 +21,7 @@ import {
 import { __, sprintf } from "@wordpress/i18n";
 import { check, chevronDown } from "@wordpress/icons";
 
-import { samePreset } from "../utilities/presets.js";
+import { samePreset, sizeLabel } from "../utilities/presets.js";
 import { LengthInput } from "./LengthInput.jsx";
 
 /** What "None" saves. */
@@ -135,9 +136,9 @@ export function SizeField({
 									}
 									iconPosition="left"
 									suffix={
-										choice.size ? (
+										sizeLabel(choice.size) ? (
 											<span className="codexa-size-field__size">
-												{choice.size}
+												{sizeLabel(choice.size)}
 											</span>
 										) : undefined
 									}

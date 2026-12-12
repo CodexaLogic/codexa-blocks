@@ -23,7 +23,13 @@ import { useState } from "@wordpress/element";
 import { __, sprintf } from "@wordpress/i18n";
 
 import { useColorPalette } from "../hooks/use-color-palette.js";
-import { cssGradient, toSavedGradient } from "../utilities/gradient.js";
+import { toHex } from "../utilities/color.js";
+import {
+	cssGradient,
+	gradientStops,
+	toSavedGradient,
+	withStopColor,
+} from "../utilities/gradient.js";
 import { ColorControl } from "./ColorControl.jsx";
 
 /**
@@ -51,6 +57,7 @@ export const besideRow = (anchor) => ({
  * @param {HTMLElement|null}                  props.anchor          The row, which the popover opens beside.
  * @param {string}                            [props.inherited]     The color used while this one isn't set.
  * @param {string}                            [props.inheritedName] What the inherited color is, e.g. "same as normal".
+ * @param {boolean}                           [props.clearable]     Whether the palette offers Clear (true by default).
  * @return {Element} The circle and its popover.
  */
 export function ColorSwatch({
@@ -60,6 +67,7 @@ export function ColorSwatch({
 	anchor,
 	inherited,
 	inheritedName,
+	clearable,
 }) {
 	const { toShown, nameOf } = useColorPalette();
 	const shown = toShown(value) || toShown(inherited);
@@ -103,6 +111,7 @@ export function ColorSwatch({
 						label={label}
 						value={value}
 						onChange={onChange}
+						clearable={clearable}
 					/>
 				</div>
 			)}
@@ -134,9 +143,66 @@ export function ColorRow({ label, colors }) {
 }
 
 /**
+ * A circle for each stop of a gradient, which opens the theme's palette.
+ * WordPress's gradient picker only offers a custom color for a stop. The
+ * color is saved as hex, like the rest of the gradient.
+ *
+ * @param {Object}                  props          Component props.
+ * @param {string}                  props.value    Saved gradient.
+ * @param {(value: string) => void} props.onChange Receives the gradient to save.
+ * @return {Element|null} The row, or nothing while there is no gradient.
+ */
+function GradientStopColors({ value, onChange }) {
+	const { toShown, toSaved } = useColorPalette();
+	const stops = gradientStops(value);
+
+	if (!stops.length) {
+		return null;
+	}
+
+	// A stop matching a palette color is named by it. Others keep their own
+	// hex, which toSaved() would turn see-through white into black.
+	const shownStop = (color) => {
+		const saved = toSaved(color);
+
+		return saved?.startsWith("var(") ? saved : color;
+	};
+
+	return (
+		<ColorRows>
+			<ColorRow
+				label={__("Colors", "codexa-blocks")}
+				colors={stops.map(({ color, position }, index) => ({
+					label: sprintf(
+						/* translators: 1: A gradient color's number, e.g. 1. 2: Its position on the gradient, e.g. "50%". */
+						__("Color %1$d at %2$s", "codexa-blocks"),
+						index + 1,
+						position
+					),
+					value: shownStop(color),
+					clearable: false,
+					onChange: (next) => {
+						const saved = withStopColor(
+							value,
+							index,
+							toHex(toShown(next))
+						);
+
+						if (saved) {
+							onChange(saved);
+						}
+					},
+				}))}
+			/>
+		</ColorRows>
+	);
+}
+
+/**
  * A gradient as a row like ColorRow, saved as hex (gradient.js). The picker
  * opens beside the sidebar, since inside it a stop's color picker runs past the
- * window and shakes.
+ * window and shakes. Under the picker, GradientStopColors offers the theme's
+ * palette for each stop.
  *
  * @param {Object}                            props             Component props.
  * @param {string}                            props.label       The row's name, e.g. "Gradient".
@@ -211,6 +277,10 @@ export function GradientRow({
 										onChange(saved);
 									}
 								}}
+							/>
+							<GradientStopColors
+								value={shown}
+								onChange={onChange}
 							/>
 						</div>
 					)}

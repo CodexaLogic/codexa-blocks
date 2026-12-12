@@ -1,7 +1,7 @@
 /**
- * The Colors page sets the five brand colors every Codexa block starts
- * with, saved as one option through the REST API (/wp/v2/settings). Blocks
- * work out hover and open colors from these.
+ * The Colors page sets the brand colors every Codexa block starts with,
+ * saved as one option through the REST API (/wp/v2/settings). Blocks work
+ * out hover and open colors from these.
  *
  * Each color is a circle that opens the theme's palette and a picker. A
  * palette color is saved as "var(--wp--preset--color--slug, #hex)" so it
@@ -493,7 +493,7 @@ export function ColorsApp({
 					</h2>
 					<p className="codexa-colors__intro">
 						{__(
-							"The colors every Codexa block starts with on this site. Hover and open colors follow from them. A block's own color settings still take their place for that block.",
+							"The colors every Codexa block starts with on this site. Hover colors, and the colors of open accordion items and selected tabs, are made from them automatically. If you set a color on a single block, that block uses its own color instead.",
 							"codexa-blocks"
 						)}
 					</p>

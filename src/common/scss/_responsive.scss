@@ -52,6 +52,7 @@ $properties: (
 	"column-gap": column-gap,
 	"row-gap": row-gap,
 	"align-content": align-content,
+	"auto-rows": grid-auto-rows,
 	// Not CSS properties. The Row's columns read --codexa-reversed (1 or 0)
 	// to reverse their order, and the first and last read the spans as their
 	// grid-column.

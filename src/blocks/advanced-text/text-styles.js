@@ -7,6 +7,7 @@ import {
 	cssColor,
 	cssLength,
 	designStyles,
+	iconBackgroundClass,
 	parseIcon,
 	responsiveStyles,
 	typographyStyles,
@@ -58,6 +59,21 @@ export function advancedTextStyles(attributes, device) {
 			single("iconHoverColor"),
 			cssColor
 		)
+		.add(
+			"advanced-text-icon-background",
+			single("iconBackgroundColor"),
+			cssColor
+		)
+		.add(
+			"advanced-text-icon-hover-background",
+			single("iconBackgroundHoverColor"),
+			cssColor
+		)
+		.add(
+			"advanced-text-icon-circle-padding",
+			attributes.iconBackgroundPadding,
+			cssLength
+		)
 		.add("advanced-text-icon-size", attributes.iconSize, cssLength)
 		.add("advanced-text-icon-gap", attributes.iconGap, cssLength);
 
@@ -71,6 +87,7 @@ export function advancedTextStyles(attributes, device) {
 			styles.classNames(),
 			hasIcon &&
 				`has-icon-${attributes.iconPosition === "end" ? "end" : "start"}`,
+			hasIcon && iconBackgroundClass(attributes),
 			...editorClasses,
 		]
 			.filter(Boolean)

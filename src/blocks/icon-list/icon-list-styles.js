@@ -8,6 +8,7 @@ import {
 	cssColor,
 	cssLength,
 	effectiveValue,
+	iconBackgroundClass,
 	typographyStyles,
 } from "@codexa-blocks/editor";
 
@@ -83,7 +84,22 @@ export function iconListStyles(styles, attributes) {
 		.add("icon-list-icon-gap", attributes.iconGap, cssLength)
 		.add("icon-list-icon-size", attributes.iconSize, cssLength)
 		.add("icon-list-icon-color", single("iconColor"), cssColor)
-		.add("icon-list-icon-hover-color", single("iconHoverColor"), cssColor);
+		.add("icon-list-icon-hover-color", single("iconHoverColor"), cssColor)
+		.add(
+			"icon-list-icon-background",
+			single("iconBackgroundColor"),
+			cssColor
+		)
+		.add(
+			"icon-list-icon-hover-background",
+			single("iconBackgroundHoverColor"),
+			cssColor
+		)
+		.add(
+			"icon-list-icon-circle-padding",
+			attributes.iconBackgroundPadding,
+			cssLength
+		);
 
 	typographyStyles(styles, "icon-list-item", attributes.itemTypography);
 
@@ -95,6 +111,10 @@ export function iconListStyles(styles, attributes) {
 	classes.push(
 		`is-icon-${attributes.iconAlign === "center" ? "center" : "top"}`
 	);
+
+	if (iconBackgroundClass(attributes)) {
+		classes.push(iconBackgroundClass(attributes));
+	}
 
 	const divider = oneOf(DIVIDERS)(attributes.divider) || "none";
 

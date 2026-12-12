@@ -193,9 +193,13 @@ final class Tabs {
 				$tags->set_attribute('id', "{$id}-panel-{$panel}");
 				$tags->set_attribute('role', 'tabpanel');
 				$tags->set_attribute('aria-labelledby', "{$id}-tab-{$panel}");
-				$tags->set_attribute('tabindex', '0');
 
-				if ($panel !== $initial) {
+				// Only the open panel is a tab stop: a closed one is hidden
+				// but still focusable, so the keyboard would land on nothing.
+				if ($panel === $initial) {
+					$tags->set_attribute('tabindex', '0');
+				} else {
+					$tags->set_attribute('tabindex', '-1');
 					$tags->set_attribute('hidden', 'until-found');
 				}
 

@@ -19,6 +19,7 @@ export {
 	ColorRow,
 	ColorRows,
 	ColorSwatch,
+	GradientRow,
 	attributeColor,
 } from "./components/ColorRows.jsx";
 export {
@@ -46,6 +47,14 @@ export {
 	GallerySettingsSlot,
 } from "./components/GallerySettings.jsx";
 export { InspectorTabs } from "./components/InspectorTabs.jsx";
+export { TextContrastNotice } from "./components/TextContrastNotice.jsx";
+export { useTextContrast } from "./hooks/use-text-contrast.js";
+export {
+	ICON_BACKGROUNDS,
+	IconBackgroundControl,
+	hasIconCircle,
+	iconBackgroundClass,
+} from "./icons/IconBackgroundControl.jsx";
 export { IconPicker } from "./icons/IconPicker.jsx";
 export {
 	IconPickerActions,
@@ -72,6 +81,18 @@ export {
 	PostsSettingsSlot,
 } from "./components/PostsSettings.jsx";
 export { ProNote } from "./components/ProNote.jsx";
+export {
+	ProgressBarSettings,
+	ProgressBarSettingsSlot,
+	ProgressBarStyles,
+	ProgressBarStylesSlot,
+} from "./components/ProgressBarSettings.jsx";
+export {
+	TableSettings,
+	TableSettingsSlot,
+	TableStyles,
+	TableStylesSlot,
+} from "./components/TableSettings.jsx";
 export { ResponsiveControl } from "./components/ResponsiveControl.jsx";
 export { ShadowControl } from "./components/ShadowControl.jsx";
 export {

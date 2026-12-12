@@ -54,6 +54,7 @@ const VIEWPORT_HEIGHT = __(
  * - letter-spacing, may be negative, on the slider too
  * - icon, icon sizes
  * - border, border and line widths, in pixels only
+ * - thickness, bars such as the Progress Bar's
  * - radius, corner radius
  */
 export const LENGTH_UNITS = Object.freeze({
@@ -114,6 +115,13 @@ export const LENGTH_UNITS = Object.freeze({
 	},
 	border: {
 		units: [unit("px", PIXELS, 20, 1)],
+	},
+	thickness: {
+		units: [
+			unit("px", PIXELS, 64, 1, 1),
+			unit("rem", REM, 4, 0.125, 0.125),
+			unit("em", EM, 4, 0.125, 0.125),
+		],
 	},
 	radius: {
 		units: [

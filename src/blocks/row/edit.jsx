@@ -64,6 +64,7 @@ import {
 	MAX_COLUMNS,
 	MAX_PER_ROW,
 	equalLayout,
+	equalLines,
 	fillPlacement,
 	fillSpan,
 	layoutOptions,
@@ -81,6 +82,31 @@ const COLUMN = "codexa-blocks/column";
  * fallbacks of .is-content-wide and .is-content-content in style.scss.
  */
 const FALLBACK_WIDTHS = Object.freeze({ wide: "75rem", content: "45rem" });
+
+/**
+ * Where the content sits when it's narrower than the Row, and the inline
+ * margins that put it there. Must match Row::CONTENT_MARGINS in PHP.
+ */
+const CONTENT_MARGINS = Object.freeze({
+	start: "0 auto",
+	center: "auto",
+	end: "auto 0",
+});
+
+const CONTENT_POSITION_OPTIONS = [
+	{ label: __("Left", "codexa-blocks"), value: "start" },
+	{ label: __("Center", "codexa-blocks"), value: "center" },
+	{ label: __("Right", "codexa-blocks"), value: "end" },
+];
+
+/**
+ * The inline margins for a saved content position.
+ *
+ * @param {string|undefined} value Saved position.
+ * @return {string} The margins, or "".
+ */
+const contentMargin = (value) =>
+	Object.hasOwn(CONTENT_MARGINS, value) ? CONTENT_MARGINS[value] : "";
 
 /**
  * The Content width choices, each named with its size on this site, from
@@ -125,6 +151,44 @@ const contentWidthOptions = (wideSize, contentSize) => [
 	{ label: __("Full width of the row", "codexa-blocks"), value: "full" },
 	{ label: __("Custom", "codexa-blocks"), value: "custom" },
 ];
+
+/**
+ * The Row width choices: WordPress's own alignment, the same setting as the
+ * toolbar's, each named with its size on this site. Wide is offered when
+ * the theme has a wide width, as the toolbar does.
+ *
+ * @param {string|undefined} wideSize    The theme's wide width.
+ * @param {string|undefined} contentSize The theme's content width.
+ * @param {boolean}          alignWide   Whether a classic theme supports wide alignments.
+ * @return {Array<{label: string, value: string}>} Options.
+ */
+const rowWidthOptions = (wideSize, contentSize, alignWide) =>
+	[
+		{
+			label: contentSize
+				? sprintf(
+						/* translators: %s: The theme's content width, e.g. "645px". */
+						__("None (max %s)", "codexa-blocks"),
+						contentSize
+					)
+				: __("None", "codexa-blocks"),
+			value: "",
+		},
+		(wideSize || alignWide) && {
+			label: wideSize
+				? sprintf(
+						/* translators: %s: The theme's wide width, e.g. "1340px". */
+						__("Wide (max %s)", "codexa-blocks"),
+						wideSize
+					)
+				: __("Wide", "codexa-blocks"),
+			value: "wide",
+		},
+		{ label: __("Full width", "codexa-blocks"), value: "full" },
+	].filter(Boolean);
+
+/** The values equalLines() gives, as Row::LINE_HEIGHTS in PHP allows them. */
+const LINE_HEIGHT_VALUES = Object.freeze(["1fr", "auto"]);
 
 /** The values lineAlignment() gives, as Row::LINE_ALIGNS in PHP allows them. */
 const LINE_ALIGN_VALUES = Object.freeze(["stretch", "start", "center", "end"]);
@@ -227,6 +291,7 @@ export function Edit({ attributes, setAttributes, clientId, isSelected }) {
 		verticalAlignment,
 		contentWidth,
 		customContentWidth,
+		contentPosition,
 		tagName,
 		ariaLabel,
 		padding,
@@ -280,6 +345,24 @@ export function Edit({ attributes, setAttributes, clientId, isSelected }) {
 			).length > 0,
 		[clientId]
 	);
+	// Row width is offered where WordPress always allows Wide and Full: at the
+	// top of the page, or directly in Post Content while the template shows,
+	// with a theme that has a layout or supports wide alignments. Elsewhere
+	// the toolbar's control decides.
+	const { atTop, alignWide } = useSelect(
+		(select) => {
+			const { getBlockRootClientId, getBlockName, getSettings } =
+				select(blockEditorStore);
+			const root = getBlockRootClientId(clientId);
+
+			return {
+				atTop: !root || getBlockName(root) === "core/post-content",
+				alignWide: Boolean(getSettings().alignWide),
+			};
+		},
+		[clientId]
+	);
+	const showRowWidth = atTop && Boolean(alignWide || wideSize || contentSize);
 	const { replaceInnerBlocks } = useDispatch(blockEditorStore);
 
 	// Columns side by side on desktop, the desktop layout's tracks. A Row saved
@@ -412,11 +495,19 @@ export function Edit({ attributes, setAttributes, clientId, isSelected }) {
 			contentWidth === "custom" ? customContentWidth : undefined,
 			cssLength
 		)
+		.add(
+			"content-position",
+			contentWidth === "full" ? undefined : contentPosition,
+			contentMargin
+		)
 		.add("reverse", reverseOnSmallScreens, cssFlag)
 		.add("first-column-span", placement.first, cssGridSpan)
 		.add("last-column-span", placement.last, cssGridSpan)
 		.add("align-content", lines, (value) =>
 			LINE_ALIGN_VALUES.includes(value) ? value : ""
+		)
+		.add("auto-rows", equalLines(layouts, equalHeight), (value) =>
+			LINE_HEIGHT_VALUES.includes(value) ? value : ""
 		);
 
 	// Drag handles on desktop and tablet, where at least two columns sit
@@ -606,6 +697,10 @@ export function Edit({ attributes, setAttributes, clientId, isSelected }) {
 								<ToggleControl
 									__nextHasNoMarginBottom
 									label={__("Equal height", "codexa-blocks")}
+									help={__(
+										"Columns side by side match the tallest. Where they stack, each keeps its own height.",
+										"codexa-blocks"
+									)}
 									checked={equalHeight}
 									onChange={(next) =>
 										setAttributes({ equalHeight: next })
@@ -654,6 +749,34 @@ export function Edit({ attributes, setAttributes, clientId, isSelected }) {
 						</PanelBody>
 
 						<PanelBody title={__("Size", "codexa-blocks")}>
+							{showRowWidth && (
+								<SelectControl
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+									label={__("Row width", "codexa-blocks")}
+									help={__(
+										"How far the row reaches across the page.",
+										"codexa-blocks"
+									)}
+									value={
+										["wide", "full"].includes(
+											attributes.align
+										)
+											? attributes.align
+											: ""
+									}
+									options={rowWidthOptions(
+										wideSize,
+										contentSize,
+										alignWide
+									)}
+									onChange={(next) =>
+										setAttributes({
+											align: next || undefined,
+										})
+									}
+								/>
+							)}
 							<SelectControl
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
@@ -679,6 +802,41 @@ export function Edit({ attributes, setAttributes, clientId, isSelected }) {
 										})
 									}
 								/>
+							)}
+							{contentWidth !== "full" && (
+								<ResponsiveControl
+									label={__(
+										"Content position",
+										"codexa-blocks"
+									)}
+									help={__(
+										"Where the columns sit when they're narrower than the row.",
+										"codexa-blocks"
+									)}
+									value={contentPosition}
+									onChange={(next) =>
+										setAttributes({ contentPosition: next })
+									}
+								>
+									{({
+										label,
+										value,
+										inherited,
+										onChange,
+									}) => (
+										<SelectControl
+											__next40pxDefaultSize
+											__nextHasNoMarginBottom
+											label={label}
+											hideLabelFromVision
+											value={
+												value ?? inherited ?? "center"
+											}
+											options={CONTENT_POSITION_OPTIONS}
+											onChange={onChange}
+										/>
+									)}
+								</ResponsiveControl>
 							)}
 							<LengthControl
 								label={__("Minimum height", "codexa-blocks")}

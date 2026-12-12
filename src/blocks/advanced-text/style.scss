@@ -14,7 +14,7 @@
 $block: ".wp-block-codexa-blocks-advanced-text";
 
 :where(#{$block}) {
-	--codexa-adv-text-icon-size: 1.25em;
+	--codexa-adv-text-icon-size: 1rem;
 	--codexa-adv-text-icon-gap: 0.5em;
 
 	box-sizing: border-box;
@@ -30,6 +30,18 @@ $block: ".wp-block-codexa-blocks-advanced-text";
 	--codexa-adv-text-icon-size
 );
 @include device-variable("advanced-text-icon-gap", --codexa-adv-text-icon-gap);
+@include device-variable(
+	"advanced-text-icon-background",
+	--codexa-adv-text-icon-background
+);
+@include device-variable(
+	"advanced-text-icon-hover-background",
+	--codexa-adv-text-icon-hover-background
+);
+@include device-variable(
+	"advanced-text-icon-circle-padding",
+	--codexa-adv-text-icon-circle-padding
+);
 
 // Two classes, so a setting beats a theme's heading styles such as
 // ".entry-content h2".
@@ -72,6 +84,33 @@ $block: ".wp-block-codexa-blocks-advanced-text";
 
 #{$block}.has-codexa-advanced-text-icon-color #{$block}__icon {
 	color: var(--codexa-advanced-text-icon-color);
+}
+
+// Icon background: Circle, lined up with the first line of the text.
+#{$block}.has-icon-circle {
+	#{$block}__icon {
+		@include icon-circle(
+			--codexa-adv-text-icon-size,
+			--codexa-adv-text-icon-background,
+			--codexa-adv-text-icon-circle-padding
+		);
+	}
+
+	@include icon-circle-first-line(
+		--codexa-adv-text-icon-size,
+		--codexa-adv-text-icon-circle-padding,
+		#{$block}__icon,
+		#{$block}__text
+	);
+}
+
+#{$block}.has-icon-circle
+	> a#{$block}__content:is(:hover, :focus-visible)
+	#{$block}__icon {
+	background: var(
+		--codexa-adv-text-icon-hover-background,
+		var(--codexa-icon-circle)
+	);
 }
 
 // Arrows point the way the text reads.
@@ -121,8 +160,13 @@ $block: ".wp-block-codexa-blocks-advanced-text";
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	a#{$block}__content,
-	#{$block}__icon {
+	a#{$block}__content {
 		transition: color var(--codexa-transition-fast);
+	}
+
+	#{$block}__icon {
+		transition:
+			background-color var(--codexa-transition-fast),
+			color var(--codexa-transition-fast);
 	}
 }

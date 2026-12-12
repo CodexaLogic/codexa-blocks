@@ -14,6 +14,7 @@ import {
 	BACKGROUND_SIZES,
 } from "../utilities/design-styles.js";
 import { DEVICES } from "../utilities/responsive-styles.js";
+import { hasBackgroundVideo } from "./BackgroundVideo.jsx";
 import { BackgroundImageControl } from "./BackgroundImageControl.jsx";
 import { BackgroundVideoControl } from "./BackgroundVideoControl.jsx";
 import { BorderControl } from "./BorderControl.jsx";
@@ -28,6 +29,7 @@ import { ProNote } from "./ProNote.jsx";
 import { RadiusControl } from "./RadiusControl.jsx";
 import { ShadowControl } from "./ShadowControl.jsx";
 import { ShadowSettingsSlot } from "./ShadowSettings.jsx";
+import { TextContrastNotice } from "./TextContrastNotice.jsx";
 
 const LABELS = {
 	cover: __("Cover", "codexa-blocks"),
@@ -78,6 +80,7 @@ const optionsFor = (values, initial) => [
  * @param {boolean}                      [props.withMedia]           Show the background image, video and overlay (true by default). Off for blocks with a solid background only, such as Advanced Text.
  * @param {boolean}                      [props.withShadow]          Show a shadow (false by default). On for blocks whose block.json has shadow and shadowColor.
  * @param {boolean}                      [props.withHoverShadow]     Also show a hover shadow, for blocks whose block.json has hoverShadow and hoverShadowColor.
+ * @param {boolean}                      [props.withTextContrast]    Show the text contrast check (true by default). Off for blocks that show it in a Colors panel of their own.
  * @return {Element} The panels.
  */
 export function DesignControls({
@@ -89,8 +92,9 @@ export function DesignControls({
 	withMedia = true,
 	withShadow = false,
 	withHoverShadow = false,
+	withTextContrast = true,
 }) {
-	const { name: blockName } = useBlockEditContext();
+	const { name: blockName, clientId } = useBlockEditContext();
 	const {
 		textColor,
 		linkColor,
@@ -136,6 +140,22 @@ export function DesignControls({
 		withMedia &&
 		Object.values(backgroundImage ?? {}).some((image) => image !== "none");
 
+	// The text contrast check goes with the background when the block has an
+	// image, video, gradient or overlay of its own, otherwise with the text
+	// colors.
+	const isSet = (value) =>
+		Object.values(value ?? {}).some(
+			(part) => part && part !== "none" && part !== "transparent"
+		);
+	const hasOwnMedia =
+		hasImage ||
+		Boolean(backgroundGradient) ||
+		(withMedia && hasBackgroundVideo(backgroundVideo)) ||
+		(withMedia && (isSet(overlayColor) || isSet(overlayGradient)));
+	const contrast = withTextContrast && (
+		<TextContrastNotice clientId={clientId} />
+	);
+
 	return (
 		<>
 			{withColors && (
@@ -167,6 +187,7 @@ export function DesignControls({
 							]}
 						/>
 					</ColorRows>
+					{!hasOwnMedia && contrast}
 				</PanelBody>
 			)}
 
@@ -295,6 +316,8 @@ export function DesignControls({
 						onChange={setAttributes}
 					/>
 				)}
+
+				{(hasOwnMedia || !withColors) && contrast}
 			</PanelBody>
 		</>
 	);

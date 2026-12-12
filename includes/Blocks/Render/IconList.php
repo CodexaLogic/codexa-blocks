@@ -9,6 +9,7 @@ namespace CodexaBlocks\Blocks\Render;
 
 use CodexaBlocks\Utilities\Anchor;
 use CodexaBlocks\Utilities\DesignStyles;
+use CodexaBlocks\Utilities\Icons;
 use CodexaBlocks\Utilities\ResponsiveImages;
 use CodexaBlocks\Utilities\ResponsiveStyles;
 use CodexaBlocks\Utilities\Style;
@@ -142,7 +143,10 @@ final class IconList {
 			->add('icon-list-icon-gap', $attributes['iconGap'] ?? [], $length)
 			->add('icon-list-icon-size', $attributes['iconSize'] ?? [], $length)
 			->add('icon-list-icon-color', $single('iconColor'), $color)
-			->add('icon-list-icon-hover-color', $single('iconHoverColor'), $color);
+			->add('icon-list-icon-hover-color', $single('iconHoverColor'), $color)
+			->add('icon-list-icon-background', $single('iconBackgroundColor'), $color)
+			->add('icon-list-icon-hover-background', $single('iconBackgroundHoverColor'), $color)
+			->add('icon-list-icon-circle-padding', $attributes['iconBackgroundPadding'] ?? [], $length);
 
 		TypographyStyles::apply($styles, 'icon-list-item', $attributes['itemTypography'] ?? null);
 
@@ -154,6 +158,10 @@ final class IconList {
 		}
 
 		$classes[] = 'is-icon-' . (Style::oneOf($attributes['iconAlign'] ?? '', self::ICON_ALIGNMENTS) ?: 'top');
+
+		if (Icons::backgroundClass($attributes) !== '') {
+			$classes[] = Icons::backgroundClass($attributes);
+		}
 
 		$divider = Style::oneOf($attributes['divider'] ?? '', self::DIVIDERS) ?: 'none';
 

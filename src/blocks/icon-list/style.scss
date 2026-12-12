@@ -27,7 +27,7 @@ $divider: var(--codexa-list-divider-width) var(--codexa-list-divider-style)
 	--codexa-list-align: start;
 	--codexa-list-gap: var(--codexa-space-2);
 	--codexa-list-icon-gap: var(--codexa-space-2);
-	--codexa-list-icon-size: 1.25em;
+	--codexa-list-icon-size: 1rem;
 	--codexa-list-icon-color: var(--codexa-primary);
 	--codexa-list-icon-hover-color: var(--codexa-list-icon-color);
 	--codexa-list-divider-style: solid;
@@ -67,8 +67,26 @@ $divider: var(--codexa-list-divider-width) var(--codexa-list-divider-style)
 );
 @include typography-variables("icon-list-item", --codexa-list-item);
 
-// An item's own icon color, on the item, so only it changes.
+@include device-variable(
+	"icon-list-icon-background",
+	--codexa-list-icon-background
+);
+@include device-variable(
+	"icon-list-icon-hover-background",
+	--codexa-list-icon-hover-background
+);
+@include device-variable(
+	"icon-list-icon-circle-padding",
+	--codexa-list-icon-circle-padding
+);
+
+// An item's own icon color and icon background, on the item, so only it
+// changes.
 @include device-variable("icon-list-item-icon-color", --codexa-list-icon-color);
+@include device-variable(
+	"icon-list-item-icon-background",
+	--codexa-list-icon-background
+);
 
 /**
  * The layout a device shows. Stacked, one column, is the default above.
@@ -169,6 +187,33 @@ $divider: var(--codexa-list-divider-width) var(--codexa-list-divider-style)
 	color: var(--codexa-list-icon-hover-color);
 }
 
+// Icon background: Circle, lined up with the first line of the text.
+#{$list}.has-icon-circle #{$item}__icon {
+	@include icon-circle(
+		--codexa-list-icon-size,
+		--codexa-list-icon-background,
+		--codexa-list-icon-circle-padding
+	);
+}
+
+#{$list}.has-icon-circle.is-icon-top {
+	@include icon-circle-first-line(
+		--codexa-list-icon-size,
+		--codexa-list-icon-circle-padding,
+		#{$item}__icon,
+		#{$item}__text
+	);
+}
+
+#{$list}.has-icon-circle
+	#{$item}__link:is(:hover, :focus-visible)
+	#{$item}__icon {
+	background: var(
+		--codexa-list-icon-hover-background,
+		var(--codexa-icon-circle)
+	);
+}
+
 // Arrows point the way the text reads.
 #{$item}__icon.is-directional:dir(rtl) {
 	transform: scaleX(-1);
@@ -188,6 +233,8 @@ $divider: var(--codexa-list-divider-width) var(--codexa-list-divider-style)
 
 @media (prefers-reduced-motion: no-preference) {
 	#{$item}__icon {
-		transition: color var(--codexa-transition-fast);
+		transition:
+			background-color var(--codexa-transition-fast),
+			color var(--codexa-transition-fast);
 	}
 }

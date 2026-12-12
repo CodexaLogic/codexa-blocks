@@ -38,11 +38,14 @@ import {
 /** The context the list gives its items, its icon. */
 const ICON_CONTEXT = "codexa-blocks/iconListIcon";
 
+/** The list's Icon background, from block context. */
+const ICON_BACKGROUND_CONTEXT = "codexa-blocks/iconListIconBackground";
+
 /**
  * @param {Object}                       props               Block edit props.
  * @param {Object}                       props.attributes    Block attributes.
  * @param {(attributes: Object) => void} props.setAttributes Updates attributes.
- * @param {Object}                       props.context       Block context, the list's icon.
+ * @param {Object}                       props.context       Block context, the list's icon and Icon background.
  * @param {(forward: boolean) => void}   props.mergeBlocks   Joins this item to the one before or after.
  * @param {(forward: boolean) => void}   props.onRemove      Removes this item.
  * @return {Element} The editor view.
@@ -60,11 +63,17 @@ export function Edit({
 	const shownIcon = hasOwnIcon ? icon : context[ICON_CONTEXT];
 	const [previewDevice] = useDevice();
 
-	const styles = responsiveStyles().add(
-		"icon-list-item-icon-color",
-		{ desktop: attributes.iconColor },
-		cssColor
-	);
+	const styles = responsiveStyles()
+		.add(
+			"icon-list-item-icon-color",
+			{ desktop: attributes.iconColor },
+			cssColor
+		)
+		.add(
+			"icon-list-item-icon-background",
+			{ desktop: attributes.iconBackgroundColor },
+			cssColor
+		);
 	const blockProps = useBlockProps({
 		className: [
 			styles.classNames(),
@@ -162,6 +171,26 @@ export function Edit({
 										),
 									]}
 								/>
+								{context[ICON_BACKGROUND_CONTEXT] ===
+									"circle" && (
+									<ColorRow
+										label={__(
+											"Icon background",
+											"codexa-blocks"
+										)}
+										colors={[
+											attributeColor(
+												attributes,
+												setAttributes,
+												"iconBackgroundColor",
+												__(
+													"Icon background",
+													"codexa-blocks"
+												)
+											),
+										]}
+									/>
+								)}
 							</ColorRows>
 						</PanelBody>
 					)

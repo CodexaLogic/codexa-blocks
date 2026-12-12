@@ -12,6 +12,7 @@ import {
 	ColorRow,
 	ColorRows,
 	DesignControls,
+	IconBackgroundControl,
 	IconPicker,
 	InspectorTabs,
 	LengthControl,
@@ -82,6 +83,8 @@ export function Edit({ attributes, setAttributes }) {
 		itemGap,
 		iconGap,
 		iconSize,
+		iconBackground,
+		iconBackgroundPadding,
 		divider,
 		dividerWidth,
 		itemTypography,
@@ -236,6 +239,18 @@ export function Edit({ attributes, setAttributes }) {
 									setAttributes({ iconAlign: next })
 								}
 							/>
+							<IconBackgroundControl
+								value={iconBackground}
+								padding={iconBackgroundPadding}
+								onPaddingChange={(next) =>
+									setAttributes({
+										iconBackgroundPadding: next,
+									})
+								}
+								onChange={(next) =>
+									setAttributes({ iconBackground: next })
+								}
+							/>
 						</PanelBody>
 
 						<PanelBody
@@ -301,11 +316,35 @@ export function Edit({ attributes, setAttributes }) {
 										),
 									]}
 								/>
+								{iconBackground === "circle" && (
+									<ColorRow
+										label={__(
+											"Icon background",
+											"codexa-blocks"
+										)}
+										colors={[
+											color(
+												"iconBackgroundColor",
+												__(
+													"Icon background",
+													"codexa-blocks"
+												)
+											),
+											color(
+												"iconBackgroundHoverColor",
+												__(
+													"Hover icon background, on linked items",
+													"codexa-blocks"
+												)
+											),
+										]}
+									/>
+								)}
 							</ColorRows>
 							<LengthControl
 								label={__("Icon size", "codexa-blocks")}
 								help={__(
-									"Leave empty for 1.25em: a little larger than the text, and growing with it.",
+									"Leave empty for 1rem.",
 									"codexa-blocks"
 								)}
 								presets={false}
