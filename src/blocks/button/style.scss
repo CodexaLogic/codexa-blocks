@@ -171,8 +171,14 @@ $sides: (top, right, bottom, left);
 
 #{$button} {
 	align-items: center;
-	background: var(--codexa-btn-background);
-	border-color: var(--codexa-btn-border-color);
+
+	@include control-colors(
+		$background: var(--codexa-btn-background),
+		$color: var(--codexa-btn-color),
+		$border-color: var(--codexa-btn-border-color),
+		$text-decoration: var(--codexa-btn-text-decoration)
+	);
+
 	border-radius: corners(--codexa-btn-corner);
 	border-style: solid;
 	border-width: var(--codexa-btn-border-width-top)
@@ -180,7 +186,6 @@ $sides: (top, right, bottom, left);
 		var(--codexa-btn-border-width-bottom)
 		var(--codexa-btn-border-width-left);
 	box-sizing: border-box;
-	color: var(--codexa-btn-color);
 	cursor: pointer;
 	display: inline-flex;
 	font-family: inherit;
@@ -192,7 +197,6 @@ $sides: (top, right, bottom, left);
 	padding: var(--codexa-btn-padding-top) var(--codexa-btn-padding-right)
 		var(--codexa-btn-padding-bottom) var(--codexa-btn-padding-left);
 	text-align: center;
-	text-decoration: var(--codexa-btn-text-decoration);
 	text-underline-offset: 0.2em;
 
 	&:focus-visible {
@@ -213,10 +217,12 @@ $sides: (top, right, bottom, left);
 
 	&:hover,
 	&:focus-visible {
-		background: var(--codexa-btn-hover-background);
-		border-color: var(--codexa-btn-hover-border-color);
-		color: var(--codexa-btn-hover-color);
-		text-decoration: var(--codexa-btn-text-decoration);
+		@include control-colors(
+			$background: var(--codexa-btn-hover-background),
+			$color: var(--codexa-btn-hover-color),
+			$border-color: var(--codexa-btn-hover-border-color),
+			$text-decoration: var(--codexa-btn-text-decoration)
+		);
 	}
 }
 

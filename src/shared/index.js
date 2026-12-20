@@ -164,6 +164,7 @@ export {
 	toSavedGradient,
 } from "./utilities/gradient.js";
 export { fromJustifyToolbar, toJustifyToolbar } from "./utilities/justify.js";
+export { startingBlocks } from "./utilities/starting-blocks.js";
 export {
 	DIVIDER_EDGES,
 	DIVIDER_STRETCH,

@@ -26,11 +26,15 @@ import {
 	InspectorTabs,
 	VisibilityControls,
 	hiddenInEditor,
+	startingBlocks,
 	useDevice,
 } from "@codexa-blocks/editor";
 import { TITLE_TAGS } from "../accordion/item-styles.js";
 
 const CLASS = "wp-block-codexa-blocks-accordion-item";
+
+/** An empty paragraph to start with. */
+export const TEMPLATE = [["core/paragraph"]];
 
 /**
  * @param {Object}                       props               Block edit props.
@@ -76,7 +80,7 @@ export function Edit({ attributes, setAttributes, clientId, context }) {
 	});
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: `${CLASS}__content` },
-		{ template: [["core/paragraph"]] }
+		startingBlocks(TEMPLATE)
 	);
 
 	/**

@@ -48,6 +48,7 @@ import {
 	cssLength,
 	designStyles,
 	responsiveStyles,
+	startingBlocks,
 	useDevice,
 } from "@codexa-blocks/editor";
 
@@ -64,6 +65,12 @@ const TAB = "codexa-blocks/tab";
 const defaultLabel = (index) =>
 	/* translators: %d: tab number. */
 	sprintf(__("Tab %d", "codexa-blocks"), index + 1);
+
+/** Two tabs to start with. */
+export const TEMPLATE = [
+	[TAB, { label: defaultLabel(0) }],
+	[TAB, { label: defaultLabel(1) }],
+];
 
 const ORIENTATION_LABELS = {
 	horizontal: __("Across the top", "codexa-blocks"),
@@ -183,10 +190,7 @@ export function Edit({ attributes, setAttributes, clientId }) {
 		{ className: "wp-block-codexa-blocks-tabs__panels" },
 		{
 			allowedBlocks: [TAB],
-			template: [
-				[TAB, { label: defaultLabel(0) }],
-				[TAB, { label: defaultLabel(1) }],
-			],
+			...startingBlocks(TEMPLATE),
 			renderAppender: false,
 		}
 	);

@@ -81,7 +81,7 @@ function arrow(document, name, label) {
 	const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
 
 	button.type = "button";
-	button.className = `${PREFIX}__arrow is-${name}`;
+	button.className = `${PREFIX}__arrow is-${name} codexa-control`;
 	button.setAttribute("aria-label", label);
 	svg.setAttribute("viewBox", "0 0 24 24");
 	svg.setAttribute("aria-hidden", "true");
@@ -288,7 +288,7 @@ export function setupCarousel(carousel, { arrows, dots, labels, ...options }) {
 				const dot = document.createElement("button");
 
 				dot.type = "button";
-				dot.className = `${PREFIX}__dot`;
+				dot.className = `${PREFIX}__dot codexa-control`;
 				dot.setAttribute(
 					"aria-label",
 					format(labels.slide, [number + 1, slides])

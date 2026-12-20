@@ -37,12 +37,13 @@ final class Style {
 	private const GRADIENT_STOP = '#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8}) \d{1,3}(?:\.\d+)?%';
 
 	/**
-	 * A saved gradient, linear with an optional angle or radial, with 2 to 20
-	 * stops. Must match SAVED_GRADIENT in gradient.js.
+	 * A saved gradient, linear with an optional angle or radial with an
+	 * optional shape and center, with 2 to 20 stops. Must match
+	 * SAVED_GRADIENT in gradient.js.
 	 *
 	 * @var string
 	 */
-	private const GRADIENT = '/^(?:linear-gradient\((?:\d{1,3}deg,)?|radial-gradient\()' . self::GRADIENT_STOP . '(?:,' . self::GRADIENT_STOP . '){1,19}\)$/';
+	private const GRADIENT = '/^(?:linear-gradient\((?:\d{1,3}deg,)?|radial-gradient\((?:circle,|(?:circle )?at \d{1,3}% \d{1,3}%,)?)' . self::GRADIENT_STOP . '(?:,' . self::GRADIENT_STOP . '){1,19}\)$/';
 
 	/**
 	 * Validates a length, a plain size such as "24px", a sizing function built

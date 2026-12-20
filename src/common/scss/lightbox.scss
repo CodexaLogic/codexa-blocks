@@ -117,11 +117,16 @@ $lightbox: ".codexa-lightbox";
 #{$lightbox}__previous,
 #{$lightbox}__next {
 	align-items: center;
-	background: rgb(0 0 0 / 50%);
 	block-size: 2.75rem;
-	border: 1px solid rgb(255 255 255 / 35%);
+	border: 1px solid;
+
+	@include control-colors(
+		$background: rgb(0 0 0 / 50%),
+		$color: inherit,
+		$border-color: rgb(255 255 255 / 35%)
+	);
+
 	border-radius: 50%;
-	color: inherit;
 	cursor: pointer;
 	display: flex;
 	inline-size: 2.75rem;
@@ -130,7 +135,7 @@ $lightbox: ".codexa-lightbox";
 	position: absolute;
 
 	&:hover {
-		background: rgb(0 0 0 / 80%);
+		@include control-colors($background: rgb(0 0 0 / 80%));
 	}
 
 	&:focus-visible {

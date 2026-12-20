@@ -155,7 +155,7 @@ final class Tabs {
 
 		foreach ($labels as $index => $label) {
 			$buttons .= sprintf(
-				'<button type="button" role="tab" class="wp-block-codexa-blocks-tabs__tab" id="%1$s" aria-controls="%2$s" aria-selected="%3$s" tabindex="%4$d">%5$s</button>',
+				'<button type="button" role="tab" class="wp-block-codexa-blocks-tabs__tab codexa-control" id="%1$s" aria-controls="%2$s" aria-selected="%3$s" tabindex="%4$d">%5$s</button>',
 				esc_attr("{$id}-tab-{$index}"),
 				esc_attr("{$id}-panel-{$index}"),
 				$index === $initial ? 'true' : 'false',

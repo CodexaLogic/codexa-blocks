@@ -34,7 +34,12 @@ export function formatNumber(
 	decimalSeparator,
 	thousandsSeparator
 ) {
-	const fixed = Math.abs(value).toFixed(decimals);
+	// Clamped, as toFixed() throws above 100 and PHP keeps 0 to MAX_DECIMALS.
+	const places = Math.min(
+		Math.max(Math.trunc(decimals) || 0, 0),
+		MAX_DECIMALS
+	);
+	const fixed = Math.abs(value).toFixed(places);
 	const [whole, fraction] = fixed.split(".");
 	const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousandsSeparator);
 	const sign = value < 0 && Number(fixed) !== 0 ? "-" : "";

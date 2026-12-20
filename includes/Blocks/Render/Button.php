@@ -10,6 +10,7 @@ namespace CodexaBlocks\Blocks\Render;
 use CodexaBlocks\Utilities\Anchor;
 use CodexaBlocks\Utilities\DesignStyles;
 use CodexaBlocks\Utilities\Icons;
+use CodexaBlocks\Utilities\InlineText;
 use CodexaBlocks\Utilities\Link;
 use CodexaBlocks\Utilities\ResponsiveStyles;
 use CodexaBlocks\Utilities\Style;
@@ -42,23 +43,13 @@ final class Button {
 	private const SIZES = ['small', 'medium', 'large'];
 
 	/**
-	 * Inline tags allowed in the text (the editor offers bold and italic).
-	 *
-	 * @var array<string, array>
-	 */
-	private const TEXT_INLINE_TAGS = [
-		'strong' => [],
-		'em'     => [],
-	];
-
-	/**
 	 * Renders the block.
 	 *
 	 * @param  array  $attributes Block attributes.
 	 * @return string Block HTML, or '' when the button has no text.
 	 */
 	public function render(array $attributes): string {
-		$text = trim(wp_kses((string) ($attributes['text'] ?? ''), self::TEXT_INLINE_TAGS));
+		$text = InlineText::clean($attributes['text'] ?? '');
 
 		if ($text === '') {
 			return '';
@@ -80,6 +71,8 @@ final class Button {
 			$iconHtml !== '' ? Icons::backgroundClass($attributes) : '',
 			($attributes['fullWidthOnMobile'] ?? false) === true ? 'is-full-width-on-mobile' : '',
 			...DesignStyles::hiddenClasses($attributes),
+			// Its colors over a theme's button styles (_controls.scss).
+			$hasLink ? '' : 'codexa-control',
 		]);
 
 		$attributesHtml = [

@@ -152,10 +152,14 @@ $overlay-classes: ();
 
 .codexa-background-video__toggle {
 	align-items: center;
-	background: color-mix(in srgb, var(--codexa-body) 65%, transparent);
 	border: 0;
+
+	@include control-colors(
+		$background: color-mix(in srgb, var(--codexa-body) 65%, transparent),
+		$color: var(--codexa-white)
+	);
+
 	border-radius: 50%;
-	color: var(--codexa-white);
 	cursor: pointer;
 	display: flex;
 	height: 2.25rem;
@@ -169,7 +173,9 @@ $overlay-classes: ();
 	z-index: 1;
 
 	&:hover {
-		background: color-mix(in srgb, var(--codexa-body) 85%, transparent);
+		@include control-colors(
+			$background: color-mix(in srgb, var(--codexa-body) 85%, transparent)
+		);
 	}
 
 	&:focus-visible {

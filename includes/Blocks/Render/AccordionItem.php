@@ -9,6 +9,7 @@ namespace CodexaBlocks\Blocks\Render;
 
 use CodexaBlocks\Utilities\Anchor;
 use CodexaBlocks\Utilities\DesignStyles;
+use CodexaBlocks\Utilities\InlineText;
 use CodexaBlocks\Utilities\Style;
 
 if (!defined('ABSPATH')) {
@@ -23,16 +24,6 @@ if (!defined('ABSPATH')) {
  * item that holds a match. The Accordion names each item (Accordion::group()).
  */
 final class AccordionItem {
-
-	/**
-	 * Inline tags allowed in the title (the editor offers bold and italic).
-	 *
-	 * @var array<string, array>
-	 */
-	private const TITLE_INLINE_TAGS = [
-		'strong' => [],
-		'em'     => [],
-	];
 
 	/**
 	 * Elements the title can be. A <summary> may hold only inline text or
@@ -53,7 +44,7 @@ final class AccordionItem {
 	 * @return string    Block HTML.
 	 */
 	public function render(array $attributes, string $content, \WP_Block $block): string {
-		$title = trim(wp_kses((string) ($attributes['title'] ?? ''), self::TITLE_INLINE_TAGS));
+		$title = InlineText::clean($attributes['title'] ?? '');
 
 		if ($title === '') {
 			$title = esc_html__('Details', 'codexa-blocks');

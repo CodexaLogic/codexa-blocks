@@ -10,6 +10,7 @@ namespace CodexaBlocks\Blocks\Render;
 use CodexaBlocks\Utilities\Anchor;
 use CodexaBlocks\Utilities\BackgroundVideo;
 use CodexaBlocks\Utilities\DesignStyles;
+use CodexaBlocks\Utilities\Html;
 use CodexaBlocks\Utilities\Link;
 use CodexaBlocks\Utilities\ResponsiveStyles;
 use CodexaBlocks\Utilities\Style;
@@ -220,14 +221,7 @@ final class Column {
 			'aria-label' => $name,
 		]);
 
-		$html = '';
-
-		foreach ($attributesHtml as $attribute => $value) {
-			// href is escaped as a URL above; esc_attr() leaves it unchanged.
-			$html .= sprintf(' %s="%s"', $attribute, $attribute === 'href' ? $value : esc_attr($value));
-		}
-
-		return '<a' . $html . '></a>';
+		return '<a' . Html::attributes($attributesHtml) . '></a>';
 	}
 
 	/**

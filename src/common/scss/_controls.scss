@@ -1,0 +1,18 @@
+/**
+ * Keeps the colors of the plugins' buttons (.codexa-control) over a
+ * theme's button styles. A control sets them with control-colors()
+ * (_mixins.scss).
+ *
+ * The rule sits in a cascade layer: an !important rule in a layer beats
+ * every !important rule outside one, whatever its specificity, so one
+ * class is enough.
+ */
+@layer codexa {
+	.codexa-control {
+		background: var(--codexa-control-background, transparent) !important;
+		border-color: var(--codexa-control-border-color, currentcolor) !important;
+		box-shadow: var(--codexa-control-shadow, none) !important;
+		color: var(--codexa-control-color, currentcolor) !important;
+		text-decoration: var(--codexa-control-text-decoration, none) !important;
+	}
+}

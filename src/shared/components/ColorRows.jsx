@@ -27,6 +27,7 @@ import { toHex } from "../utilities/color.js";
 import {
 	cssGradient,
 	gradientStops,
+	keepRadialShape,
 	toSavedGradient,
 	withStopColor,
 } from "../utilities/gradient.js";
@@ -274,7 +275,7 @@ export function GradientRow({
 									const saved = toSavedGradient(next);
 
 									if (saved) {
-										onChange(saved);
+										onChange(keepRadialShape(saved, shown));
 									}
 								}}
 							/>

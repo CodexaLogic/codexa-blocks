@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Codexa Blocks 1.0.3\n"
+"Project-Id-Version: Codexa Blocks 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/codexa-blocks\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,6 +52,7 @@ msgstr ""
 #: build/blocks/icon-list-item/index.js:1
 #: build/blocks/table/index.js:1
 #: build/editor/index.js:2
+#: build/editor/index.js:16
 #: build/editor/index.js:21
 msgid "Colors"
 msgstr ""
@@ -97,7 +98,7 @@ msgstr ""
 
 #: includes/Admin/AdminPage.php:306
 #: includes/Blocks/Render/AdvancedText.php:94
-#: includes/Blocks/Render/Button.php:105
+#: includes/Blocks/Render/Button.php:98
 #: includes/Blocks/Render/IconListItem.php:85
 #: build/editor/index.js:16
 msgid "(opens in a new tab)"
@@ -274,12 +275,12 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
-#: includes/Blocks/Render/AccordionItem.php:59
+#: includes/Blocks/Render/AccordionItem.php:50
 msgid "Details"
 msgstr ""
 
 #. translators: %s: The link's name, e.g. "Our services".
-#: includes/Blocks/Render/Column.php:210
+#: includes/Blocks/Render/Column.php:211
 #: includes/Blocks/Render/Gallery.php:322
 #, php-format
 msgid "%s (opens in a new tab)"
@@ -313,18 +314,18 @@ msgid "The excerpt as the Posts block shows it, at most 100 words."
 msgstr ""
 
 #. translators: %s: A whole number from 0 to 100. Keep %% for the percent sign.
-#: includes/Blocks/Render/ProgressBar.php:290
+#: includes/Blocks/Render/ProgressBar.php:281
 #: build/blocks/progress-bar/index.js:3
 #, php-format,js-format
 msgid "%s%%"
 msgstr ""
 
-#: includes/Blocks/Render/ProgressBar.php:305
+#: includes/Blocks/Render/ProgressBar.php:296
 #: build/blocks/progress-bar/index.js:3
 msgid "Progress"
 msgstr ""
 
-#: includes/Blocks/Render/Tab.php:60
+#: includes/Blocks/Render/Tab.php:51
 msgid "Tab"
 msgstr ""
 
@@ -813,6 +814,7 @@ msgid "Type"
 msgstr ""
 
 #: build/blocks/accordion/index.js:1
+#: build/editor/index.js:16
 msgid "Position"
 msgstr ""
 
@@ -1227,6 +1229,7 @@ msgid "Bottom"
 msgstr ""
 
 #: build/blocks/column/index.js:1
+#: build/editor/index.js:16
 msgid "Direction"
 msgstr ""
 
@@ -1959,6 +1962,7 @@ msgid "No published posts match these settings, so the page shows nothing here."
 msgstr ""
 
 #: build/blocks/progress-bar/index.js:1
+#: build/editor/index.js:16
 #: build/editor/index.js:24
 msgid "Circle"
 msgstr ""
@@ -2040,6 +2044,7 @@ msgid "Bar"
 msgstr ""
 
 #: build/blocks/progress-bar/index.js:3
+#: build/editor/index.js:16
 msgid "Shape"
 msgstr ""
 
@@ -2906,6 +2911,14 @@ msgstr ""
 #: build/editor/index.js:16
 #, js-format
 msgid "%s width"
+msgstr ""
+
+#: build/editor/index.js:16
+msgid "Gradient center"
+msgstr ""
+
+#: build/editor/index.js:16
+msgid "Oval"
 msgstr ""
 
 #: build/editor/index.js:16

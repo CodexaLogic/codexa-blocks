@@ -1,6 +1,6 @@
 {
 	"name": "codexa-blocks",
-	"version": "1.0.3",
+	"version": "1.1.0",
 	"private": true,
 	"description": "Create beautiful, cohesive pages with accessible blocks, flexible layouts, engaging content and effortless styling for desktop, tablet and mobile.",
 	"author": "Codexa (https://codexalogic.com)",
@@ -38,10 +38,11 @@
 	"devDependencies": {
 		"@eslint/js": "^9.39.5",
 		"@wordpress/dependency-extraction-webpack-plugin": "^6.57.0",
-		"@wordpress/env": "^11.17.0",
+		"@wordpress/env": "^12.3.0",
 		"@wordpress/eslint-plugin": "^27.1.0",
 		"@wordpress/icons": "^18.0.0",
-		"@wordpress/scripts": "^36.1.0",
+		"@wordpress/scripts": "^37.3.0",
+		"@wordpress/stylelint-config": "^27.3.0",
 		"archiver": "^8.0.0",
 		"concurrently": "^10.0.6",
 		"eslint": "^9.39.5",
@@ -49,5 +50,13 @@
 		"prettier": "^3.9.10",
 		"sass": "^1.105.2",
 		"vite": "^8.3.4"
+	},
+	"overrides": {
+		"ws": "^8.23.2",
+		"qs": "^6.17.2",
+		"smol-toml": "^1.9.1",
+		"markdownlint-cli": {
+			"js-yaml": "^5.6.0"
+		}
 	}
 }

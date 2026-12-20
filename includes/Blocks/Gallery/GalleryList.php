@@ -7,6 +7,8 @@
 
 namespace CodexaBlocks\Blocks\Gallery;
 
+use CodexaBlocks\Utilities\Html;
+
 if (!defined('ABSPATH')) {
 	exit;
 }
@@ -56,12 +58,6 @@ final class GalleryList {
 
 		unset($extra['class']);
 
-		$html = ' class="' . esc_attr(trim(implode(' ', $classes))) . '"';
-
-		foreach ($extra as $name => $value) {
-			$html .= $value === true ? ' ' . $name : sprintf(' %s="%s"', $name, esc_attr($value));
-		}
-
-		return $html;
+		return Html::attributes(['class' => implode(' ', $classes)] + $extra);
 	}
 }

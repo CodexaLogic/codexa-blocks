@@ -5,6 +5,11 @@
  */
 import { useBlockProps, useInnerBlocksProps } from "@wordpress/block-editor";
 
+import { startingBlocks } from "@codexa-blocks/editor";
+
+/** An empty paragraph to start with. */
+export const TEMPLATE = [["core/paragraph"]];
+
 /**
  * @param {Object} props          Block edit props.
  * @param {string} props.clientId This block's editor ID.
@@ -19,7 +24,7 @@ export function Edit({ clientId, context }) {
 	});
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: "wp-block-codexa-blocks-tab__panel" },
-		{ template: [["core/paragraph"]] }
+		startingBlocks(TEMPLATE)
 	);
 
 	return (

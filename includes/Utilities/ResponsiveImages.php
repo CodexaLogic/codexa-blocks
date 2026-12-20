@@ -84,4 +84,16 @@ final class ResponsiveImages {
 			$width('desktop')
 		);
 	}
+
+	/**
+	 * A registered image size, or the fallback for a size the site doesn't
+	 * have (a theme that registered it may be gone).
+	 *
+	 * @param  mixed  $value    The imageSize attribute, e.g. "large".
+	 * @param  string $fallback Size to use instead.
+	 * @return string The size's name.
+	 */
+	public static function size(mixed $value, string $fallback): string {
+		return Style::oneOf($value, [...get_intermediate_image_sizes(), 'full']) ?: $fallback;
+	}
 }

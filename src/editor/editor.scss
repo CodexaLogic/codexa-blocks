@@ -557,7 +557,9 @@
 
 .codexa-gallery-images__note {
 	@include help-text;
-	margin: 4px 0 0;
+	// Padding: the block sidebar sets a p's top margin to 0.
+	margin: 0;
+	padding-block-start: 4px;
 }
 
 // The Links panel's rows (ImageLinks.jsx), each a button that opens the
@@ -627,6 +629,18 @@
 	justify-content: center;
 	line-height: 16px;
 	padding-inline: 4px;
+}
+
+// WordPress 7.2 shades a hovered tab with a box inset 12px, which only
+// covers part of these narrow tabs. Matched like WordPress's rule, plus
+// one class, so it wins whichever stylesheet loads last. The tab's text
+// still darkens on hover, and its focus outline (also ::before) stays.
+.codexa-inspector-tabs
+	.components-tab-panel__tabs
+	.components-tab-panel__tabs-item.components-button:is(:hover, :active):not(
+		[aria-selected="true"]
+	)::before {
+	background-color: transparent;
 }
 
 // Icon above name (TabTitle).
@@ -752,6 +766,26 @@
 .codexa-color-swatch__popover {
 	padding: 16px;
 	width: 260px;
+}
+
+// A linear gradient's direction, under its row (GradientAngleControl.jsx).
+.codexa-gradient-angle {
+	margin-bottom: 16px;
+}
+
+// A radial gradient's position grid beside its shape (RadialGradientControl.jsx).
+.codexa-radial-gradient {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 16px;
+	align-items: start;
+	margin-bottom: 16px;
+}
+
+.codexa-radial-gradient__position {
+	margin: 0;
+	padding: 0;
+	border: 0;
 }
 
 // A gradient's stop colors, under the picker. Many stops wrap.
@@ -977,7 +1011,7 @@
 		}
 	}
 
-	// The unit's dropdown, borderless inside the field.
+	// The unit's dropdown, inside the field.
 	.components-select-control {
 		flex: 0 0 auto;
 	}
@@ -993,13 +1027,6 @@
 		padding-left: 4px;
 		width: 52px;
 	}
-
-	// WordPress styles the dropdown's border with generated classes, so
-	// this names the select control too, to outrank them.
-	.components-select-control
-		.components-input-control__backdrop.components-input-control__backdrop {
-		border-color: transparent;
-	}
 }
 
 // The only unit, as a label where a dropdown would be (border widths).
@@ -1013,7 +1040,9 @@
 
 .codexa-length-input__note {
 	@include help-text;
-	margin: 8px 0 0;
+	// Padding: the block sidebar sets a p's top margin to 0.
+	margin: 0;
+	padding-block-start: 8px;
 }
 
 // Shadow presets as a row of buttons, each a small tile wearing its
@@ -1074,7 +1103,9 @@
 .codexa-divider-control__chosen {
 	@include help-text;
 
-	margin: 6px 0 0;
+	// Padding: the block sidebar sets a p's top margin to 0.
+	margin: 0;
+	padding-block-start: 6px;
 }
 
 // The Dividers panel (DividerControls.jsx), each edge's shapes as buttons
@@ -1131,7 +1162,7 @@
 
 // The shape fills the lower part of its button, the way it sits on an
 // edge; a top divider's is turned upside down, at the top.
-.codexa-divider-control__shape.codexa-divider-control__shape {
+.codexa-divider-control__shape {
 	fill: currentcolor;
 	height: 55%;
 	inset-inline: 0;

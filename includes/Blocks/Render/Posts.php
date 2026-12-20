@@ -430,7 +430,7 @@ final class Posts {
 			'more'       => $show('showReadMore', false),
 			'level'      => Style::oneOf($attributes['titleLevel'] ?? '', self::TITLE_LEVELS) ?: 'h3',
 			'words'      => self::number($attributes['excerptLength'] ?? null, self::EXCERPT, 20),
-			'size'       => is_string($attributes['imageSize'] ?? null) && $attributes['imageSize'] !== '' ? $attributes['imageSize'] : 'medium_large',
+			'size'       => ResponsiveImages::size($attributes['imageSize'] ?? '', 'medium_large'),
 			'sizes'      => ResponsiveImages::sizes($attributes['columns'] ?? [], 3, self::MAX_COLUMNS),
 			'fallbackId' => absint($attributes['fallbackImageId'] ?? 0),
 			'moreText'   => is_string($attributes['readMoreText'] ?? null) && trim($attributes['readMoreText']) !== ''

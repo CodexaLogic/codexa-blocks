@@ -7,10 +7,15 @@
  * preview switches every Codexa control. One switch for everything.
  *
  * Editors without that preview (such as the widgets screen) fall back to a
- * local switch that only changes which values the controls show.
+ * switch of our own. It changes which values the controls show and, since
+ * the blocks there can't be resized, which device's styles they show
+ * (device-emulation.js). It is kept here, outside any component, so every
+ * control and toolbar on the screen shares it, the same as the preview.
  */
 import { useDispatch, useSelect } from "@wordpress/data";
-import { useState } from "@wordpress/element";
+import { useSyncExternalStore } from "@wordpress/element";
+
+import { emulateDevice } from "../utilities/device-emulation.js";
 
 /** WordPress's device names => ours. */
 const FROM_WORDPRESS = Object.freeze({
@@ -26,11 +31,41 @@ const TO_WORDPRESS = Object.freeze({
 	mobile: "Mobile",
 });
 
+/** The fallback switch's device, and who to tell when it changes. */
+let localDevice = "desktop";
+const listeners = new Set();
+
+/**
+ * @param {() => void} listener Called when the fallback device changes.
+ * @return {() => void} Stops calling it.
+ */
+const subscribe = (listener) => {
+	listeners.add(listener);
+
+	return () => listeners.delete(listener);
+};
+
+/** @return {string} The fallback device. */
+const getLocalDevice = () => localDevice;
+
+/**
+ * @param {string} device "desktop", "tablet" or "mobile"; anything else is ignored.
+ */
+const setLocalDevice = (device) => {
+	if (!TO_WORDPRESS[device] || device === localDevice) {
+		return;
+	}
+
+	localDevice = device;
+	emulateDevice(device);
+	listeners.forEach((listener) => listener());
+};
+
 /**
  * @return {[string, (device: string) => void]} The current device and a setter.
  */
 export function useDevice() {
-	const [localDevice, setLocalDevice] = useState("desktop");
+	const local = useSyncExternalStore(subscribe, getLocalDevice);
 
 	const editorDevice = useSelect(
 		(select) => select("core/editor")?.getDeviceType?.(),
@@ -39,7 +74,7 @@ export function useDevice() {
 	const editor = useDispatch("core/editor");
 
 	if (!editorDevice || !editor?.setDeviceType) {
-		return [localDevice, setLocalDevice];
+		return [local, setLocalDevice];
 	}
 
 	return [

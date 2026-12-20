@@ -409,23 +409,44 @@ function drawGradient(context, value, box) {
 		return true;
 	}
 
-	// Radial: a circle or ellipse at the center, to its closest side or
-	// farthest corner. Other shapes and positions aren't measured.
-	const shape = /^(circle|ellipse)?\s*(closest-side|farthest-corner)?$/.exec(
-		args[0]
-	);
+	// Radial: a circle or ellipse at a percentage position (the center by
+	// default), to its closest side or farthest corner. Other sizes and
+	// positions aren't measured.
+	const shape =
+		/^(circle|ellipse)?\s*(closest-side|farthest-corner)?\s*(?:at (\d+(?:\.\d+)?)% (\d+(?:\.\d+)?)%)?$/.exec(
+			args[0]
+		);
 	const isColor = !shape || !args[0];
-	const kind = isColor ? "" : args[0];
-	const circle = kind.includes("circle");
-	const closest = kind.includes("closest-side");
-	let rx = closest ? width / 2 : (width / 2) * Math.SQRT2;
-	let ry = closest ? height / 2 : (height / 2) * Math.SQRT2;
+	const [, kind = "", size = "", left = "50", top = "50"] = isColor
+		? []
+		: shape;
+	const cx = (width * Number(left)) / 100;
+	const cy = (height * Number(top)) / 100;
+	const nearX = Math.min(cx, width - cx);
+	const nearY = Math.min(cy, height - cy);
+	const farX = Math.max(cx, width - cx);
+	const farY = Math.max(cy, height - cy);
+	let rx;
+	let ry;
 
-	if (circle) {
-		rx = closest
-			? Math.min(width, height) / 2
-			: Math.hypot(width / 2, height / 2);
+	if (size === "closest-side" && kind === "circle") {
+		rx = Math.min(nearX, nearY);
 		ry = rx;
+	} else if (size === "closest-side") {
+		rx = nearX;
+		ry = nearY;
+	} else if (kind === "circle") {
+		rx = Math.hypot(farX, farY);
+		ry = rx;
+	} else if (nearX && nearY) {
+		// Through the farthest corner, shaped like the closest-side ellipse.
+		const ratio = nearX / nearY;
+
+		ry = Math.hypot(farX / ratio, farY);
+		rx = ratio * ry;
+	} else {
+		rx = farX * Math.SQRT2;
+		ry = farY * Math.SQRT2;
 	}
 
 	const stops = colorStops(isColor ? args : args.slice(1), rx);
@@ -435,17 +456,12 @@ function drawGradient(context, value, box) {
 	}
 
 	context.save();
-	context.translate(width / 2, height / 2);
+	context.translate(cx, cy);
 	context.scale(1, ry / rx);
 	gradient = context.createRadialGradient(0, 0, 0, 0, 0, rx);
 	stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
 	context.fillStyle = gradient;
-	context.fillRect(
-		-width / 2,
-		(-height / 2) * (rx / ry),
-		width,
-		height * (rx / ry)
-	);
+	context.fillRect(-cx, -cy * (rx / ry), width, height * (rx / ry));
 	context.restore();
 
 	return true;

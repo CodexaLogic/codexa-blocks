@@ -9,6 +9,7 @@ namespace CodexaBlocks\Blocks\Render;
 
 use CodexaBlocks\Utilities\Anchor;
 use CodexaBlocks\Utilities\DesignStyles;
+use CodexaBlocks\Utilities\InlineText;
 use CodexaBlocks\Utilities\ResponsiveStyles;
 use CodexaBlocks\Utilities\Style;
 use CodexaBlocks\Utilities\TypographyStyles;
@@ -63,16 +64,6 @@ final class CountUp {
 	 * @var string[]
 	 */
 	private const TITLE_TAGS = ['div', 'h2', 'h3', 'h4', 'h5', 'h6'];
-
-	/**
-	 * Inline tags allowed in the title (the editor offers bold and italic).
-	 *
-	 * @var array<string, array>
-	 */
-	private const TITLE_INLINE_TAGS = [
-		'strong' => [],
-		'em'     => [],
-	];
 
 	/**
 	 * Renders the block.
@@ -197,7 +188,7 @@ final class CountUp {
 	 * @return string The title element, or '' when it is hidden or empty.
 	 */
 	private function title(array $attributes): string {
-		$text = trim(wp_kses((string) ($attributes['title'] ?? ''), self::TITLE_INLINE_TAGS));
+		$text = InlineText::clean($attributes['title'] ?? '');
 
 		if (empty($attributes['displayTitle']) || $text === '') {
 			return '';

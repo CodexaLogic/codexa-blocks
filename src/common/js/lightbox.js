@@ -75,7 +75,7 @@ function iconButton(name, label) {
 	const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
 
 	button.type = "button";
-	button.className = `codexa-lightbox__${name}`;
+	button.className = `codexa-lightbox__${name} codexa-control`;
 	button.setAttribute("aria-label", label);
 	svg.setAttribute("viewBox", "0 0 24 24");
 	svg.setAttribute("aria-hidden", "true");
@@ -316,11 +316,6 @@ function open(link) {
 	show(links.indexOf(link));
 	viewer.dialog.showModal();
 }
-
-// The links say they open a dialog.
-document.querySelectorAll(`${GROUP} ${LINK}`).forEach((link) => {
-	link.setAttribute("aria-haspopup", "dialog");
-});
 
 // One listener for every group. A click with a modifier key, or the
 // middle button, still opens the file as the browser normally would.

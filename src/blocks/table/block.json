@@ -115,33 +115,6 @@
 		"borderRadius": {
 			"type": "object"
 		},
-		"backgroundImage": {
-			"type": "object"
-		},
-		"backgroundPosition": {
-			"type": "object"
-		},
-		"backgroundSize": {
-			"type": "string",
-			"enum": ["cover", "contain", "auto"]
-		},
-		"backgroundRepeat": {
-			"type": "string",
-			"enum": ["no-repeat", "repeat"]
-		},
-		"backgroundAttachment": {
-			"type": "string",
-			"enum": ["scroll", "fixed"]
-		},
-		"overlayColor": {
-			"type": "object"
-		},
-		"overlayGradient": {
-			"type": "object"
-		},
-		"overlayOpacity": {
-			"type": "object"
-		},
 		"hideOn": {
 			"type": "object"
 		}

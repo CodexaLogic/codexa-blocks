@@ -190,8 +190,13 @@ $vertical-below: 30rem;
 #{$tabs}__tab,
 #{$tab}__header {
 	appearance: none;
-	background: var(--codexa-tabs-tab-background);
-	border-color: var(--codexa-tabs-tab-border-color);
+
+	@include control-colors(
+		$background: var(--codexa-tabs-tab-background),
+		$color: var(--codexa-tabs-tab-color),
+		$border-color: var(--codexa-tabs-tab-border-color)
+	);
+
 	border-radius: corners(--codexa-tabs-tab-corner);
 	border-style: solid;
 	border-width: var(--codexa-tabs-tab-border-width-top)
@@ -199,7 +204,6 @@ $vertical-below: 30rem;
 		var(--codexa-tabs-tab-border-width-bottom)
 		var(--codexa-tabs-tab-border-width-left);
 
-	color: var(--codexa-tabs-tab-color);
 	cursor: pointer;
 	font: inherit;
 
@@ -220,15 +224,19 @@ $vertical-below: 30rem;
 // Three states, normal (above), hover and active. Hover comes first, so a
 // hovered active tab keeps the active colors.
 #{$tabs}__tab:hover {
-	background: var(--codexa-tabs-tab-hover-background);
-	border-color: var(--codexa-tabs-tab-hover-border-color);
-	color: var(--codexa-tabs-tab-hover-color);
+	@include control-colors(
+		$background: var(--codexa-tabs-tab-hover-background),
+		$color: var(--codexa-tabs-tab-hover-color),
+		$border-color: var(--codexa-tabs-tab-hover-border-color)
+	);
 }
 
 #{$tabs}__tab:is([aria-selected="true"], .is-active) {
-	background: var(--codexa-tabs-tab-active-background);
-	border-color: var(--codexa-tabs-tab-active-border-color);
-	color: var(--codexa-tabs-tab-active-color);
+	@include control-colors(
+		$background: var(--codexa-tabs-tab-active-background),
+		$color: var(--codexa-tabs-tab-active-color),
+		$border-color: var(--codexa-tabs-tab-active-border-color)
+	);
 }
 
 .is-tabs-align-center > #{$tabs}__list {

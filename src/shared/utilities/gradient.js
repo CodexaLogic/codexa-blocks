@@ -13,17 +13,31 @@
 const STOP = "#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8}) \\d{1,3}(?:\\.\\d+)?%";
 
 /**
- * A saved gradient, linear with an optional angle or radial, with 2 to 20
- * stops. Must match Style::GRADIENT in PHP.
+ * A saved radial gradient's start: a circle and a center other than the
+ * middle are written, an oval and the middle (CSS's defaults) aren't.
+ */
+const RADIAL_START =
+	/^radial-gradient\((?:(circle),|(circle )?at (\d{1,3})% (\d{1,3})%,)?/;
+
+/**
+ * A saved gradient, linear with an optional angle or radial with an
+ * optional shape and center, with 2 to 20 stops. Must match
+ * Style::GRADIENT in PHP.
  */
 const SAVED_GRADIENT = new RegExp(
-	`^(?:linear-gradient\\((?:\\d{1,3}deg,)?|radial-gradient\\()${STOP}(?:,${STOP}){1,19}\\)$`
+	`^(?:linear-gradient\\((?:\\d{1,3}deg,)?|radial-gradient\\((?:circle,|(?:circle )?at \\d{1,3}% \\d{1,3}%,)?)${STOP}(?:,${STOP}){1,19}\\)$`
 );
 
 /** Every color stop of a saved gradient, its color and its position. */
 const STOPS = /(#[0-9a-f]{3,8}) (\d{1,3}(?:\.\d+)?%)/g;
 
 const RGB = /rgba?\((\d{1,3}),(\d{1,3}),(\d{1,3})(?:,([\d.]+))?\)/g;
+
+/** A linear gradient's start and its angle, when it has one. */
+const LINEAR_START = /^linear-gradient\((?:(\d{1,3})deg,)?/;
+
+/** The angle of a linear gradient saved without one, top to bottom (CSS's default). */
+const DEFAULT_ANGLE = 180;
 
 /**
  * Two hex digits for a channel from 0 to 255.
@@ -96,6 +110,108 @@ export function gradientStops(value) {
 	return [...cssGradient(value).matchAll(STOPS)].map(
 		([, color, position]) => ({ color, position })
 	);
+}
+
+/**
+ * A saved gradient's direction.
+ *
+ * @param {string|undefined} value Saved gradient.
+ * @return {number|undefined} The angle in degrees, or undefined for a radial gradient or a value that isn't a saved gradient.
+ */
+export function gradientAngle(value) {
+	const start = cssGradient(value).match(LINEAR_START);
+
+	if (!start) {
+		return undefined;
+	}
+
+	return start[1] === undefined ? DEFAULT_ANGLE : Number(start[1]);
+}
+
+/**
+ * A saved linear gradient with its direction changed.
+ *
+ * @param {string} value Saved gradient.
+ * @param {number} angle Degrees, any number; 360 and above wrap to 0.
+ * @return {string|undefined} The gradient to save, or undefined when it isn't linear or the angle isn't a number.
+ */
+export function withGradientAngle(value, angle) {
+	if (gradientAngle(value) === undefined || !Number.isFinite(angle)) {
+		return undefined;
+	}
+
+	const degrees = ((Math.round(angle) % 360) + 360) % 360;
+
+	return (
+		cssGradient(
+			value.replace(LINEAR_START, `linear-gradient(${degrees}deg,`)
+		) || undefined
+	);
+}
+
+/**
+ * A saved radial gradient's shape and center.
+ *
+ * @param {string|undefined} value Saved gradient.
+ * @return {{circle: boolean, x: number, y: number}|undefined} The shape and the center in percent, or undefined for a linear gradient or a value that isn't a saved gradient.
+ */
+export function radialShape(value) {
+	const start = cssGradient(value).match(RADIAL_START);
+
+	if (!start) {
+		return undefined;
+	}
+
+	const [, circle, circleAt, x = "50", y = "50"] = start;
+
+	return { circle: Boolean(circle || circleAt), x: Number(x), y: Number(y) };
+}
+
+/**
+ * A saved radial gradient with its shape or center changed.
+ *
+ * @param {string}                                     value Saved gradient.
+ * @param {{circle?: boolean, x?: number, y?: number}} shape What to change; the rest is kept.
+ * @return {string|undefined} The gradient to save, or undefined when it isn't radial or the center isn't 0–100.
+ */
+export function withRadialShape(value, shape) {
+	const current = radialShape(value);
+
+	if (!current) {
+		return undefined;
+	}
+
+	const { circle, x, y } = { ...current, ...shape };
+
+	if (![x, y].every((n) => Number.isInteger(n) && n >= 0 && n <= 100)) {
+		return undefined;
+	}
+
+	const at = x === 50 && y === 50 ? "" : `at ${x}% ${y}%`;
+	const start = [circle ? "circle" : "", at].filter(Boolean).join(" ");
+
+	return (
+		cssGradient(
+			value.replace(
+				RADIAL_START,
+				`radial-gradient(${start ? `${start},` : ""}`
+			)
+		) || undefined
+	);
+}
+
+/**
+ * Keeps a radial gradient's shape and center when the gradient picker
+ * changes it, since the picker writes radial gradients without them.
+ *
+ * @param {string}           next     Saved gradient from the picker.
+ * @param {string|undefined} previous Saved gradient before the change.
+ * @return {string} next, with previous's shape and center when both are radial.
+ */
+export function keepRadialShape(next, previous) {
+	const shape = radialShape(previous);
+
+	return (shape && radialShape(next) && withRadialShape(next, shape)) || next;
 }
 
 /**

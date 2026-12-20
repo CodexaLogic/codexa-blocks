@@ -269,7 +269,7 @@ final class Gallery {
 		// One query for every attachment, instead of one per image.
 		_prime_post_caches(array_column($images, 'id'), false, true);
 
-		$size     = is_string($attributes['imageSize'] ?? null) && $attributes['imageSize'] !== '' ? $attributes['imageSize'] : 'large';
+		$size     = ResponsiveImages::size($attributes['imageSize'] ?? '', 'large');
 		$linkTo   = self::linkTo($attributes);
 		$captions = Style::oneOf($attributes['captions'] ?? '', self::CAPTIONS) ?: 'below';
 		$sizes    = ResponsiveImages::sizes($attributes['columns'] ?? [], 3, self::COLUMNS['max']);

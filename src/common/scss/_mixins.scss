@@ -300,6 +300,52 @@ $image-shapes: (
 	outline-offset: $offset;
 }
 
+/**
+ * A control's colors. Sets each one, and the --codexa-control-* variable
+ * that .codexa-control (_controls.scss) applies over a theme's button
+ * styles. A variable can't hold inherit (it would copy the parent's
+ * variable), so inherit is passed on as currentcolor, which matches it.
+ *
+ * @param {string} $background      The background, e.g. transparent.
+ * @param {string} $color           The text color.
+ * @param {string} $border-color    The border color.
+ * @param {string} $text-decoration The text decoration, e.g. none.
+ */
+@mixin control-colors(
+	$background: null,
+	$color: null,
+	$border-color: null,
+	$text-decoration: null
+) {
+	@if $background {
+		--codexa-control-background: #{$background};
+
+		background: $background;
+	}
+
+	@if $color {
+		@if $color == inherit {
+			--codexa-control-color: currentcolor;
+		} @else {
+			--codexa-control-color: #{$color};
+		}
+
+		color: $color;
+	}
+
+	@if $border-color {
+		--codexa-control-border-color: #{$border-color};
+
+		border-color: $border-color;
+	}
+
+	@if $text-decoration {
+		--codexa-control-text-decoration: #{$text-decoration};
+
+		text-decoration: $text-decoration;
+	}
+}
+
 // Hidden on screen but read by screen readers, e.g. "opens in a new tab".
 @mixin visually-hidden {
 	block-size: 1px;

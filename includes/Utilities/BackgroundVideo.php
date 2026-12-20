@@ -114,7 +114,7 @@ final class BackgroundVideo {
 		return sprintf(
 			'<div class="codexa-background-video">'
 				. '<video class="codexa-background-video__media" data-src="%1$s" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>'
-				. '<button type="button" class="codexa-background-video__toggle" aria-pressed="false" aria-label="%2$s" hidden>%3$s</button>'
+				. '<button type="button" class="codexa-background-video__toggle codexa-control" aria-pressed="false" aria-label="%2$s" hidden>%3$s</button>'
 				. '</div>',
 			esc_url($url),
 			esc_attr__('Pause background video', 'codexa-blocks'),

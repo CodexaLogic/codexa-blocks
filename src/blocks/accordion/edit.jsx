@@ -33,6 +33,7 @@ import {
 	cssLength,
 	designStyles,
 	responsiveStyles,
+	startingBlocks,
 	useDevice,
 } from "@codexa-blocks/editor";
 
@@ -44,6 +45,9 @@ import {
 } from "./item-styles.js";
 
 const ITEM = "codexa-blocks/accordion-item";
+
+/** Two items to start with. */
+export const TEMPLATE = [[ITEM], [ITEM]];
 
 const ICON_LABELS = {
 	chevron: __("Chevron", "codexa-blocks"),
@@ -109,7 +113,7 @@ export function Edit({ attributes, setAttributes, clientId }) {
 
 	const innerBlocksProps = useInnerBlocksProps(blockProps, {
 		allowedBlocks: [ITEM],
-		template: [[ITEM], [ITEM]],
+		...startingBlocks(TEMPLATE),
 		renderAppender: () => (
 			<Button
 				variant="secondary"

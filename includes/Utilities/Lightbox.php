@@ -105,8 +105,8 @@ final class Lightbox {
 	}
 
 	/**
-	 * The data attributes the script reads from an image's link, the full-size
-	 * image, its sizes, dimensions and caption.
+	 * The attributes of an image's link: the data the script reads (the
+	 * full-size image, its sizes, dimensions and caption) and aria-haspopup.
 	 *
 	 * @param  int    $id      Attachment ID.
 	 * @param  string $caption The caption, or '' for none. HTML is removed.
@@ -121,18 +121,14 @@ final class Lightbox {
 
 		$attributes = array_filter([
 			'data-lightbox-src'     => esc_url($image[0]),
-			'data-lightbox-srcset'  => esc_attr((string) wp_get_attachment_image_srcset($id, 'full')),
+			'data-lightbox-srcset'  => (string) wp_get_attachment_image_srcset($id, 'full'),
 			'data-lightbox-width'   => (string) absint($image[1]),
 			'data-lightbox-height'  => (string) absint($image[2]),
-			'data-lightbox-caption' => esc_attr(trim(wp_strip_all_tags($caption))),
+			'data-lightbox-caption' => trim(wp_strip_all_tags($caption)),
+			// Printed here, so links added later (Load more) have it too.
+			'aria-haspopup'         => 'dialog',
 		], static fn(string $value): bool => $value !== '' && $value !== '0');
 
-		$html = '';
-
-		foreach ($attributes as $name => $value) {
-			$html .= sprintf(' %s="%s"', $name, $value);
-		}
-
-		return $html;
+		return Html::attributes($attributes);
 	}
 }

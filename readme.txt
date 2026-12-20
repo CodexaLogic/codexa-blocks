@@ -4,7 +4,7 @@ Tags: gutenberg blocks, page builder, accordion, tabs, layout
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,16 @@ Yes. Every label can be translated at translate.wordpress.org.
 Ask in the [support forum](https://wordpress.org/support/plugin/codexa-blocks/). Include the system check from **Codexa Blocks > Overview**, the steps that cause the problem, and your theme. Guides for each block are in the [documentation](https://codexalogic.com/documentation/).
 
 == Changelog ==
+
+= 1.1.0 =
+* New: Set a linear overlay gradient's direction with a number and a dial, and a radial one's center and shape with a grid, without opening the gradient picker.
+* New: On screens without WordPress's device preview, such as Widgets, choosing Tablet or Mobile in a block's settings shows the blocks' tablet or mobile styles.
+* Improved: Buttons, tabs, lightbox and carousel controls, and the background video button keep their colors when a theme styles every button on the page.
+* Improved: Lightbox links tell screen readers that they open a dialog, including images added after the page loads.
+* Fixed: In WordPress 7.2, blocks that start with inner blocks, such as Accordion, Buttons and Tabs, no longer log a warning in the browser console.
+* Fixed: A Count Up block set to more than 100 decimal places no longer breaks the editor. Up to 5 decimal places are shown.
+* Fixed: Posts and Gallery use a standard image size when the saved size no longer exists, for example after switching themes.
+* Fixed: The unit menu beside length settings, such as px or %, is the right size again in WordPress 7.2.
 
 = 1.0.3 =
 * New: Progress Bar block. Show skill levels, goals and results as a line, circle or half circle that fills as it scrolls into view.

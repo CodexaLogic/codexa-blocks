@@ -175,6 +175,8 @@ export function LengthInput({
 						<SelectControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
+							// Borderless inside the field.
+							variant="minimal"
 							label={sprintf(
 								/* translators: %s: Setting label, e.g. "Minimum height". */
 								__("%s unit", "codexa-blocks"),

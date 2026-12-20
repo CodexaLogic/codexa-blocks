@@ -24,6 +24,7 @@ import {
 	cssLength,
 	designStyles,
 	responsiveStyles,
+	startingBlocks,
 	useDevice,
 } from "@codexa-blocks/editor";
 
@@ -59,7 +60,7 @@ const DIVIDER_LABELS = {
 };
 
 /** Three items to start with, so the list looks like one. */
-const TEMPLATE = [
+export const TEMPLATE = [
 	[ITEM, { text: __("First item", "codexa-blocks") }],
 	[ITEM, { text: __("Second item", "codexa-blocks") }],
 	[ITEM, { text: __("Third item", "codexa-blocks") }],
@@ -108,7 +109,7 @@ export function Edit({ attributes, setAttributes }) {
 	});
 	const innerBlocksProps = useInnerBlocksProps(blockProps, {
 		allowedBlocks: [ITEM],
-		template: TEMPLATE,
+		...startingBlocks(TEMPLATE),
 		// Where the drop indicator goes when an item is dragged.
 		orientation: shownLayout === "inline" ? "horizontal" : "vertical",
 	});

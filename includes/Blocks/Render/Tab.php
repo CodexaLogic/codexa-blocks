@@ -8,6 +8,7 @@
 namespace CodexaBlocks\Blocks\Render;
 
 use CodexaBlocks\Utilities\Anchor;
+use CodexaBlocks\Utilities\InlineText;
 
 if (!defined('ABSPATH')) {
 	exit;
@@ -21,16 +22,6 @@ if (!defined('ABSPATH')) {
  * and gives the panel its ID and starting state (Tabs::link()).
  */
 final class Tab {
-
-	/**
-	 * Inline tags allowed in the label (the editor offers bold and italic).
-	 *
-	 * @var array<string, array>
-	 */
-	private const LABEL_INLINE_TAGS = [
-		'strong' => [],
-		'em'     => [],
-	];
 
 	/**
 	 * Renders the block.
@@ -55,7 +46,7 @@ final class Tab {
 	 * @return string The label, or "Tab" when it is empty.
 	 */
 	public static function label(array $attributes): string {
-		$label = trim(wp_kses((string) ($attributes['label'] ?? ''), self::LABEL_INLINE_TAGS));
+		$label = InlineText::clean($attributes['label'] ?? '');
 
 		return $label !== '' ? $label : esc_html__('Tab', 'codexa-blocks');
 	}

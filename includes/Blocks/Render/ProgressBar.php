@@ -9,6 +9,7 @@ namespace CodexaBlocks\Blocks\Render;
 
 use CodexaBlocks\Utilities\Anchor;
 use CodexaBlocks\Utilities\DesignStyles;
+use CodexaBlocks\Utilities\InlineText;
 use CodexaBlocks\Utilities\ResponsiveStyles;
 use CodexaBlocks\Utilities\Style;
 use CodexaBlocks\Utilities\TypographyStyles;
@@ -54,16 +55,6 @@ final class ProgressBar {
 	private const SHAPES = ['line', 'circle', 'half-circle'];
 
 	/**
-	 * Inline tags allowed in the label (the editor offers bold and italic).
-	 *
-	 * @var array<string, array>
-	 */
-	private const LABEL_INLINE_TAGS = [
-		'strong' => [],
-		'em'     => [],
-	];
-
-	/**
 	 * Renders the block.
 	 *
 	 * @param  array     $attributes Block attributes.
@@ -77,7 +68,7 @@ final class ProgressBar {
 		$value     = min($max, max(0.0, $this->number($attributes['value'] ?? 0)));
 		$share     = $this->share($value, $max);
 		$percent   = (int) round($share);
-		$label     = trim(wp_kses((string) ($attributes['label'] ?? ''), self::LABEL_INLINE_TAGS));
+		$label     = InlineText::clean($attributes['label'] ?? '');
 		$showLabel = !empty($attributes['showLabel']) && $label !== '';
 		$showValue = !empty($attributes['showValue']);
 		$inside    = $showValue && ($attributes['valuePosition'] ?? 'label') === 'inside';

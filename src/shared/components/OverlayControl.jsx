@@ -15,13 +15,17 @@
  * (DesignStyles, design-styles.js, _design.scss). The type shown follows
  * what's saved, so undo works. Choosing a type saves a starting value so
  * the canvas matches. Gradient colors are saved as hex (gradient.js). The
- * gradient opens beside the sidebar, like the color (GradientRow).
+ * gradient opens beside the sidebar, like the color (GradientRow). Below
+ * it, a linear one's direction (GradientAngleControl) or a radial one's
+ * position and shape (RadialGradientControl).
  */
 import { RangeControl, SelectControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 
 import { DEVICES } from "../utilities/responsive-styles.js";
 import { ColorRow, ColorRows, GradientRow } from "./ColorRows.jsx";
+import { GradientAngleControl } from "./GradientAngleControl.jsx";
+import { RadialGradientControl } from "./RadialGradientControl.jsx";
 import { ResponsiveControl } from "./ResponsiveControl.jsx";
 
 /** Saved when Solid Color is chosen, black. */
@@ -153,15 +157,25 @@ function OverlayFields({ label, device, value, inherited, onChange }) {
 			)}
 
 			{type === "gradient" && (
-				<ColorRows>
-					<GradientRow
-						label={__("Gradient", "codexa-blocks")}
-						title={__("Overlay gradient", "codexa-blocks")}
+				<>
+					<ColorRows>
+						<GradientRow
+							label={__("Colors", "codexa-blocks")}
+							title={__("Overlay gradient", "codexa-blocks")}
+							value={shown.gradient}
+							clearable={false}
+							onChange={(next) => update({ gradient: next })}
+						/>
+					</ColorRows>
+					<GradientAngleControl
 						value={shown.gradient}
-						clearable={false}
 						onChange={(next) => update({ gradient: next })}
 					/>
-				</ColorRows>
+					<RadialGradientControl
+						value={shown.gradient}
+						onChange={(next) => update({ gradient: next })}
+					/>
+				</>
 			)}
 
 			{type !== "none" && (

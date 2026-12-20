@@ -43,6 +43,15 @@ final class EditorAssets {
 	public const PRO_URL = 'https://codexalogic.com/products/codexa-blocks-pro';
 
 	/**
+	 * The WordPress version that reads a block's starting inner blocks from
+	 * its block type, and warns about the useInnerBlocksProps option
+	 * (starting-blocks.js).
+	 *
+	 * @var string
+	 */
+	private const TYPE_TEMPLATES_SINCE = '7.2';
+
+	/**
 	 * Registers the bundle's script and, when the build has one, its
 	 * stylesheet. Runs on init.
 	 *
@@ -104,8 +113,9 @@ final class EditorAssets {
 
 	/**
 	 * Loads the bundle in the block editor, with the data it reads from window
-	 * (icon sets, post sources, divider shapes and the Pro page). Runs on
-	 * enqueue_block_editor_assets, after add-ons have added theirs.
+	 * (icon sets, post sources, divider shapes, the Pro page and where
+	 * starting inner blocks go). Runs on enqueue_block_editor_assets, after
+	 * add-ons have added theirs.
 	 *
 	 * @return void
 	 */
@@ -116,7 +126,8 @@ final class EditorAssets {
 				. 'window.codexaBlocksPostSources = ' . wp_json_encode(Posts::editorSources()) . ';'
 				. 'window.codexaBlocksPostSourcesExtended = ' . wp_json_encode(Posts::sourcesExtended()) . ';'
 				. 'window.codexaBlocksDividerShapes = ' . wp_json_encode(Dividers::editorShapes()) . ';'
-				. 'window.codexaBlocksProUrl = ' . wp_json_encode(esc_url_raw(self::PRO_URL)) . ';',
+				. 'window.codexaBlocksProUrl = ' . wp_json_encode(esc_url_raw(self::PRO_URL)) . ';'
+				. 'window.codexaBlocksTypeTemplates = ' . wp_json_encode(is_wp_version_compatible(self::TYPE_TEMPLATES_SINCE)) . ';',
 			'before'
 		);
 

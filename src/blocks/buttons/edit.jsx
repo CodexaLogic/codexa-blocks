@@ -24,6 +24,7 @@ import {
 	hiddenInEditor,
 	responsiveStyles,
 	setDeviceValue,
+	startingBlocks,
 	toJustifyToolbar,
 	useDevice,
 } from "@codexa-blocks/editor";
@@ -31,6 +32,9 @@ import {
 import { ALIGNMENTS, LAYOUTS, buttonsStyles } from "./buttons-styles.js";
 
 const BUTTON = "codexa-blocks/button";
+
+/** One button to start with. */
+export const TEMPLATE = [[BUTTON]];
 
 // Named left and right, like the toolbar; saved as start and end.
 const ALIGN_LABELS = {
@@ -69,7 +73,7 @@ export function Edit({ attributes, setAttributes }) {
 	});
 	const innerBlocksProps = useInnerBlocksProps(blockProps, {
 		allowedBlocks: [BUTTON],
-		template: [[BUTTON]],
+		...startingBlocks(TEMPLATE),
 		// Where the drop indicator goes when a button is dragged.
 		orientation:
 			effectiveValue(buttonLayout, device) === "stack"

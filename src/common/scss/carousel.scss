@@ -79,9 +79,14 @@ $carousel: ".codexa-carousel";
 
 #{$carousel}__arrow,
 #{$carousel}__dot {
-	background: transparent;
 	border: 0;
-	color: inherit;
+
+	@include control-colors(
+		$background: transparent,
+		$color: inherit,
+		$border-color: currentcolor
+	);
+
 	cursor: pointer;
 	display: grid;
 	flex: none;
@@ -117,7 +122,9 @@ $carousel: ".codexa-carousel";
 	}
 
 	&:hover:not([aria-disabled="true"]) {
-		background: color-mix(in srgb, currentcolor 10%, transparent);
+		@include control-colors(
+			$background: color-mix(in srgb, currentcolor 10%, transparent)
+		);
 	}
 
 	&[aria-disabled="true"] {
